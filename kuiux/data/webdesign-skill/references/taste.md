@@ -1,112 +1,115 @@
-# Rules
+# القواعد
 
-Each rule is something you can check against your own work. If a rule and a reference disagree, the reference wins only when you can say why in one sentence.
+كل قاعدة هنا شيء تفحص به عملك. وإن تعارضت قاعدة مع مرجع، فالمرجع يغلب، بشرط أن تقول لماذا في جملة واحدة.
 
-## Space
+## المسافة
 
-- **Pick one unit and stay on it.** 4 or 8. Every margin, padding and gap is a multiple of it. A 13px gap means no unit was picked, and the page will feel slightly wrong everywhere without anyone being able to say where.
-- **Two gaps, not six.** One for the space inside a group, one for the space between groups. The second is at least double the first. A page with gaps of 16, 18, 20, 24 and 28 has no rhythm, only noise.
-- **A heading sits closer to its own text than to what came before.** 24px below a heading and 32px above it makes the section read as one grey block. Reverse those numbers and the same content organises itself.
-- **Padding inside a card is equal on all sides** unless there is a reason you can name. 24 top and 40 bottom is not a style, it is a slip.
-- **Fix the spacing before adding decoration.** If a block feels wrong, the border, the gradient and the icon will not save it. The gap is usually the problem.
+- **اختر وحدة واحدة والزمها.** 4 أو 8. كل هامش وحشوة وفراغ من مضاعفاتها. فراغ 13 بكسل يعني أنك لم تختر وحدة، وستبدو الصفحة خاطئة في كل مكان دون أن يعرف أحد أين.
+- **فراغان، لا ستة.** واحد للمسافة داخل المجموعة، وواحد بين المجموعات، والثاني ضعف الأول على الأقل. صفحة فيها فراغات 16 و18 و20 و24 و28 لا إيقاع لها، بل ضجيج.
+- **العنوان أقرب إلى نصه منه إلى ما قبله.** 24 بكسل تحت العنوان و32 فوقه يجعل القسم كتلة رمادية واحدة. اعكس الرقمين، فينتظم المحتوى نفسه.
+- **الحشوة داخل البطاقة متساوية من الجهات الأربع** إلا لسبب تسمّيه. 24 من أعلى و40 من أسفل ليس أسلوبا، بل سهو.
+- **أصلح المسافات قبل أن تضيف زخرفة.** إن بدت الكتلة خاطئة، فلن ينقذها الإطار ولا التدرج ولا الأيقونة. الفراغ هو المشكلة في الغالب.
 
-## Type
+## الخط
 
-- **Two families.** One for display, one for text. A third only for code.
-- **Body 17 to 18px on a phone.** 16 is the floor. Below that is a decision to be unreadable.
-- **Line height 1.5 to 1.65 for body, 1.02 to 1.12 for a heading over 48px.** Long lines with tight leading are the two most common faults on a landing page, and both are one number away from being fine.
-- **Measure 45 to 75 characters.** Set `max-width: 60ch` on paragraphs instead of a pixel width, so the line length survives a font change.
-- **Weight and space before size.** Three text sizes carry most pages. Eight sizes mean none of them signals anything.
-- **Numbers in a column get `font-variant-numeric: tabular-nums`** and align on the decimal. Ragged digits read as sloppy in a price table and nobody knows why.
-- **No letter-spacing on Arabic.** It severs the joins and the word stops being a word. A Latin label in small caps can take 0.06em. Arabic takes none.
-- **One alignment per block.** A centred paragraph longer than two lines is hard to read. Centre the heading, start the paragraph.
+- **عائلتان.** واحدة للعرض وواحدة للنص. والثالثة للكود فقط.
+- **نص المتن 17 إلى 18 بكسل على الهاتف.** و16 هو الحد الأدنى. ما دونه قرار بأن يكون النص غير مقروء.
+- **تباعد الأسطر 1.7 إلى 1.9 للعربية، و1.02 إلى 1.12 لعنوان فوق 48 بكسل.** عند 1.5 تجلس نقاط السطر على السطر الذي تحته، والصفحة تبدو مزدحمة وإن كانت المسافات مضبوطة في اللاتيني.
+- **طول السطر 45 إلى 75 حرفا.** ضع `max-width: 60ch` على الفقرات بدل عرض بالبكسل، فيبقى طول السطر سليما لو تغيّر الخط.
+- **الوزن والمساحة قبل الحجم.** ثلاثة أحجام نص تحمل معظم الصفحات. ثمانية أحجام تعني أن أيا منها لا يعني شيئا.
+- **الأرقام في عمود تأخذ `font-variant-numeric: tabular-nums`** وتصطف على الفاصلة العشرية. الأرقام المتعرجة تبدو إهمالا في جدول أسعار ولا أحد يعرف السبب.
+- **لا تباعد حروف في العربية.** يقطع الوصلات فيكف الحرف عن كونه كلمة. العنوان اللاتيني الصغير قد يحتمل 0.06em، والعربي لا يحتمل شيئا.
+- **محاذاة واحدة لكل كتلة.** فقرة في الوسط أطول من سطرين تُتعب القارئ. وسط العنوان، وابدأ الفقرة من الحافة.
+- **الأرقام العربية الهندية قرار لا افتراض.** إن كتبتها ١٢٣ فاكتبها في كل الصفحة، بما فيها الأسعار والتواريخ، ولا تخلطها بالأرقام اللاتينية في الجدول نفسه.
 
-## Colour and light
+## اللون والضوء
 
-- **One accent.** It marks the action you want taken. Three accents means the eye has nothing to follow.
-- **Contrast 4.5:1 for body text, 3:1 for large text and for the border of a control.** Check the two hex values in a contrast checker. The eye lies, especially on dark backgrounds.
-- **A light version is the dark design recoloured, not redrawn.** Same layout, same weights, same shadow direction, same illustration, different palette. If the light version needed new drawings, it is a second design, and the mismatch shows the moment someone toggles it.
-- **Off-black on off-white reads calmer than pure black on pure white.** #111 on #f7f7f7 at small sizes. #000 on #fff is loud before anyone reads a word.
-- **Two shadows read as light, one reads as a sticker.** A tight shadow for contact, a wide soft one for depth. One hard grey blur does neither.
-- **Never colour text to carry meaning alone.** A red label with no word is invisible to a good number of readers. Pair the colour with a word or an icon.
+- **لون واحد صارخ.** يعلّم الفعل الذي تريده. ثلاثة ألوان صارخة تعني أن العين لا شيء تتبعه.
+- **التباين 4.5:1 لنص المتن، و3:1 للنص الكبير ولإطار أي عنصر تحكم.** افحص القيمتين السداسيتين في أداة تباين. العين تكذب، خصوصا على الخلفيات الغامقة.
+- **النسخة الفاتحة هي التصميم الغامق بلوحة أخرى، لا مرسوم من جديد.** التخطيط نفسه، والأوزان نفسها، واتجاه الظل نفسه، والرسم نفسه، ولوحة مختلفة. إن احتاجت النسخة الفاتحة رسوما جديدة فهي تصميم ثانٍ، والاختلاف يظهر في اللحظة التي يبدّل فيها أحد الوضع.
+- **الأسود المائل على الأبيض المائل أهدأ من الأسود الصافي على الأبيض الصافي.** #111 على #f7f7f7 في الأحجام الصغيرة. و#000 على #fff صارخ قبل أن يقرأ أحد كلمة.
+- **ظلان يُقرآن ضوءا، وظل واحد يُقرأ ملصقا.** ظل ضيق للتلامس، وظل واسع ناعم للعمق. تمويه رمادي واحد حاد لا يفعل أيا منهما.
+- **لا تحمل الكلمة معناها باللون وحده.** تسمية حمراء بلا كلمة لا يراها عدد كبير من القراء. اقرن اللون بكلمة أو أيقونة.
 
-## Cards, edges, glow, glass
+## البطاقات والحواف والتوهج والزجاج
 
-- **A set of cards carries the same visual weight.** One card with a big 3D scene next to two flat ones looks broken, even when each card is fine alone. Balance mass, not pixel count: the busy card gets more padding and a quieter background, not a bigger picture.
-- **Shadow inside the card as well as under it.** A 1px inset highlight along the top edge plus a soft outer shadow. A card with only an outer shadow looks pasted onto the page rather than sitting on it.
-- **Edge glow is medium.** You should be able to see it and not be able to point at where it ends. A visible start and stop means too strong; nothing visible on a dark card means too weak. A 1px bright top edge plus roughly 40px of soft spread is usually the whole recipe.
-- **Blur alone is not glass.** Real glass bends what is behind it: a bright inner top border, a rim at the corners, a soft shadow underneath, and something with contrast behind it to bend. If refraction is not possible, ship a solid frosted panel and stop calling it glass. The word is what makes it look fake.
-- **One radius scale** for cards, buttons, inputs and pills, in descending size. Two radii on the same element is an accident.
-- **One border treatment everywhere.** 1px, 8% white on dark, 8% black on light. A border that changes weight between sections reads as a rendering bug.
-- **A hover state changes one thing.** Colour, or lift, or glow. All three at once looks nervous.
+- **مجموعة البطاقات تحمل الوزن البصري نفسه.** بطاقة فيها مشهد ثلاثي الأبعاد كبير بجانب بطاقتين مسطحتين تبدو مكسورة، وإن كانت كل واحدة سليمة وحدها. وازن الكتلة لا عدد البكسلات: البطاقة المزدحمة تأخذ حشوة أكبر وخلفية أهدأ، لا صورة أكبر.
+- **الظل داخل البطاقة وتحتها.** خط لامع بسماكة 1 بكسل على الحافة العليا، وظل خارجي ناعم. البطاقة التي لها ظل خارجي وحده تبدو ملصقة على الصفحة لا جالسة عليها.
+- **توهج الحافة متوسط.** يجب أن تراه ولا تستطيع أن تشير إلى أين ينتهي. بداية ونهاية مرئيتان تعنيان أنه قوي جدا، ولا شيء مرئي على بطاقة غامقة يعني أنه ضعيف جدا. حافة عليا لامعة 1 بكسل مع انتشار ناعم نحو 40 بكسل هي الوصفة كاملة في الغالب.
+- **الضبابية وحدها ليست زجاجا.** الزجاج الحقيقي يكسر ما خلفه: إطار داخلي لامع من أعلى، وحافة عند الأركان، وظل ناعم تحته، وشيء فيه تباين خلفه ليُكسر. وإن لم يكن الانكسار ممكنا، فاشحن لوحا مصنفرا صلبا وتوقف عن تسميته زجاجا. الاسم وحده هو ما يجعله يبدو مزيفا.
+- **مقياس استدارة واحد** للبطاقات والأزرار والحقول والكبسولات، بترتيب تنازلي. استدارتان على العنصر نفسه حادث.
+- **معالجة إطار واحدة في كل مكان.** 1 بكسل، 8% أبيض على الغامق و8% أسود على الفاتح. الإطار الذي يتغير سماكته بين الأقسام يُقرأ عطلا في العرض.
+- **حالة التحويم تغيّر شيئا واحدا.** اللون، أو الرفع، أو التوهج. الثلاثة معا تبدو قلقة.
 
-## Depth
+## العمق
 
-- **Depth is hierarchy, not decoration.** One object in focus, one light direction, one shadow. A hero with one well lit object reads as expensive; six props read as a student scene.
-- **An object with no shadow under it looks pasted on.** A blurred ellipse behind it is the cheap version and it is enough for most pages.
-- **Layers read as depth only when they differ in more than one way.** Size, brightness and offset together. A stack of identical planes shifted a few pixels is a shadow, not a third dimension.
-- **A tilted plane needs thickness.** Two or three planes behind the top one, darker and slightly smaller, give the edge that turns a screenshot into an object.
-- **Nothing in 3D may block the page.** No scene delays the heading, the button or the scroll. The page is usable before the object arrives.
-- **If the scene cannot run, the still image is the design.** Check the still. If it is a grey box, the fallback is not done.
-- **CSS 3D beats a WebGL scene when the depth is decoration.** Reach for a real scene when the object is the product, and for transforms when the depth is the mood. `3d.md` has the decision and the numbers.
+- **العمق ترتيب هرمي، لا زخرفة.** جسم واحد في البؤرة، واتجاه ضوء واحد، وظل واحد. واجهة فيها جسم واحد مضاء جيدا تُقرأ غالية، وستة أجسام تُقرأ مشهد طالب.
+- **جسم بلا ظل تحته يبدو ملصقا.** قطع ناقص مموّه خلفه هو النسخة الرخيصة، ويكفي معظم الصفحات.
+- **الطبقات تُقرأ عمقا حين تختلف في أكثر من شيء.** الحجم والسطوع والإزاحة معا. رصف ألواح متطابقة أُزيحت بكسلات هو ظل، لا بعد ثالث.
+- **اللوح المائل يحتاج سماكة.** لوحان أو ثلاثة خلف اللوح الأعلى، أغمق وأصغر قليلا، يعطيان الحافة التي تحوّل لقطة شاشة إلى جسم.
+- **لا شيء في البعد الثالث يحجب الصفحة.** لا مشهد يؤخر العنوان ولا الزر ولا التمرير. الصفحة صالحة قبل أن يصل الجسم.
+- **إن تعذّر تشغيل المشهد، فالصورة الثابتة هي التصميم.** افحص الثابتة. إن كانت مربعا رماديا فالبديل غير جاهز.
+- **CSS ثلاثي الأبعاد يغلب مشهد WebGL حين يكون العمق زخرفة.** اذهب إلى مشهد حقيقي حين يكون الجسم هو المنتج، وإلى التحويلات حين يكون العمق هو المزاج. والقرار والأرقام في `3d.md`.
 
-## Motion
+## الحركة
 
-- **Everything that enters eases.** Linear entry reads as broken, because nothing in the world arrives at a constant speed. Ease-out to arrive, ease-in to leave. `cubic-bezier(0.22, 1, 0.36, 1)` is a safe default for arrivals.
-- **Duration by distance.** 150 to 250ms for a button, a tooltip, a tab. 400 to 700ms for a section reveal. Over a second only for an ambient loop that never resolves.
-- **Stagger 60 to 120ms.** A 500ms stagger makes a page feel slow even when every item is fast.
-- **Motion follows the scroll or ignores it.** An element drifting up while the page moves down is a fight, and it loses: it reads as lag.
-- **A marquee runs on its own clock at a steady speed.** Tied to scroll speed it jumps the moment someone flicks and stops dead when they stop.
-- **Orderly, not random.** A group moving together follows one path at a steady rhythm, evenly spaced. Random directions and random delays read as a bug, not as energy.
-- **Transform and opacity only.** Animating width, height, top, box-shadow or filter on a large element drops frames on a phone, every time.
-- **Respect reduced motion.** Under `prefers-reduced-motion: reduce`, turn off parallax, autoplay, loops and long transitions, and keep short opacity fades.
-- **Nothing moves without a reason.** Decoration that loops forever competes with the content and wins, which is the wrong thing to win.
+- **كل ما يدخل يتسارع بلطف.** الدخول الخطي يُقرأ عطلا، لأن لا شيء في العالم يصل بسرعة ثابتة. تسارع خارجي للدخول، وداخلي للخروج. و`cubic-bezier(0.22, 1, 0.36, 1)` بديل آمن للدخول.
+- **المدة بحسب المسافة.** 150 إلى 250 مللي ثانية للزر والتلميح والتبويب. و400 إلى 700 لقسم يظهر. وفوق الثانية لحلقة محيطة لا تنتهي.
+- **التتابع 60 إلى 120 مللي ثانية.** تتابع 500 مللي ثانية يجعل الصفحة تبدو بطيئة وإن كان كل عنصر فيها سريعا.
+- **الحركة تتبع التمرير أو تتجاهله.** عنصر ينزلق صاعدا بينما الصفحة تهبط صراع، ويخسره: يُقرأ تأخرا.
+- **الشريط المتحرك يمشي بساعته وبسرعة ثابتة.** مربوطا بسرعة التمرير يقفز في اللحظة التي يمرر فيها أحد بسرعة، ويتوقف تماما حين يتوقف.
+- **منظم لا عشوائي.** مجموعة تتحرك معا تسلك طريقا واحدا بإيقاع ثابت وبمسافات متساوية. الاتجاهات العشوائية والتأخيرات العشوائية تُقرأ عطلا، لا طاقة.
+- **التحويل والشفافية فقط.** تحريك العرض أو الارتفاع أو `top` أو `box-shadow` أو `filter` على عنصر كبير يفقد الإطارات على الهاتف، في كل مرة.
+- **احترم تقليل الحركة.** تحت `prefers-reduced-motion: reduce`، أوقف البارالاكس والتشغيل التلقائي والحلقات والانتقالات الطويلة، وأبق التلاشي القصير في الشفافية.
+- **لا شيء يتحرك بلا سبب.** الزخرفة التي تدور إلى الأبد تنافس المحتوى وتفوز، وهذا هو الشيء الخطأ في الفوز.
 
-## Scroll
+## التمرير
 
-- **Pin a section only when there is a story across the pin.** A pin that holds while one caption fades is three seconds of nothing.
-- **Never take over the wheel or the touch gesture.** Custom scroll physics break trackpads, phones and every assistive path at once.
-- **Scroll the whole page before calling it smooth.** Jank shows up in the middle, not at the top.
+- **ثبّت قسما فقط حين توجد حكاية عبر التثبيت.** تثبيت يمسك بينما يتلاشى عنوان واحد هو ثلاث ثوان من لا شيء.
+- **لا تسرق عجلة الفأرة ولا إيماءة اللمس.** فيزياء تمرير خاصة تكسر لوحات اللمس والهواتف وكل مسار مساعد في آن واحد.
+- **مرّر الصفحة كلها قبل أن تسميها سلسة.** التقطيع يظهر في الوسط، لا في الأعلى.
 
-## Weight and speed
+## الوزن والسرعة
 
-- **Images: correct size, modern format, `width` and `height` set, lazy below the fold.**
-- **Fonts: subset, preload the one above the fold, `font-display: swap`,** and check the fallback does not jump the layout when the real face lands.
-- **One WebGL canvas.** Two contexts on one page is a stutter generator.
-- **Reserve space for anything that arrives late.** Layout shift is the cheapest fault to avoid and the most obvious when you do not.
-- **Test with the CPU throttled 4x on a slow connection.** If a frame drops, fix the cause. Deleting the section is not a fix.
-- **The page is usable before the last image lands.** Text, layout and the main action work first; the decoration fills in.
+- **الصور: مقاس صحيح، وصيغة حديثة، و`width` و`height` محددان، وتحميل مؤجل تحت الطية.**
+- **الخطوط: مقتطعة، والمستخدم فوق الطية محمّل مسبقا، و`font-display: swap`،** وافحص أن البديل لا يزيح التخطيط عند وصول الخط الحقيقي.
+- **لوحة WebGL واحدة.** سياقان في صفحة واحدة مصنع تقطيع.
+- **احجز مكان كل ما يصل متأخرا.** إزاحة التخطيط أرخص عطل تتجنبه وأوضحه حين تتجاهله.
+- **اختبر بخفض المعالج أربع مرات وعلى اتصال بطيء.** إن فقد إطار، فأصلح السبب. حذف القسم ليس إصلاحا.
+- **الصفحة صالحة قبل أن تصل الصورة الأخيرة.** النص والتخطيط والفعل الأساسي يعملون أولا، والزخرفة تكتمل بعدهم.
 
-## Content and copy
+## المحتوى والكتابة
 
-- **No invented numbers, logos, testimonials, names or avatars.** If the page needs proof and there is none, design around the gap instead of filling it with fiction.
-- **Name the thing, then say what it does.** "Turn a sprite sheet into frames" beats "Empower your creative workflow".
-- **Cut the words that only fill space.** "We are passionate about", "in today's world", "seamlessly". They cost the reader time and buy nothing.
-- **Real text in the design from the first screenshot.** Lorem ipsum hides every problem worth finding: length, wrapping, awkward words, empty states.
-- **A link says where it goes.** "Read the docs", not "click here".
+- **لا أرقام ولا شعارات ولا شهادات ولا أسماء ولا صور أشخاص مُختلقة.** إن احتاجت الصفحة دليلا ولا يوجد، فصمّم حول الفراغ بدل أن تملأه بخيال.
+- **سمِّ الشيء ثم قل ما يفعله.** "حوّل ورقة الرسوم إلى إطارات" أفضل من "أطلق العنان لإبداعك".
+- **احذف الكلمات التي تملأ المكان فقط.** "نحن شغوفون بـ"، "في عالم اليوم"، "بسلاسة". تستهلك وقت القارئ ولا تشتري شيئا.
+- **نص حقيقي في التصميم من أول صورة.** النص البديل يخفي كل عطل يستحق أن يُوجد: الطول، والانكسار، والكلمات الصعبة، والحالات الفارغة.
+- **الرابط يقول إلى أين يذهب.** "اقرأ التوثيق"، لا "اضغط هنا".
+- **الكتابة العربية بلا حشو.** الجملة العربية القصيرة تحمل أكثر من الطويلة المترجمة حرفيا من الإنجليزية. اكتب ما تقوله لصديق، ثم احذف الثلث.
 
-## Widths
+## العروض
 
-- **Four widths, four compositions.** 360, 768, 1024, 1440. A single column at 1440 is a page that never used the screen; four columns at 360 is a page that never met a thumb. 1024 is a tablet held sideways and it is where a two column layout usually breaks, so it gets its own pass rather than being assumed from its neighbours.
-- **It sizes itself without being asked.** Never ask about breakpoints, devices, or a mobile version. The page responds because that is the job, not because someone chose it.
-- **A section that only works at one width is not finished.** The wide version has to hold its measure and the narrow one has to hold its touch targets, and both are decisions.
-- **1024 is its own design.** Two columns at 1024 either get a narrower measure or they stop being two columns. Check which one your layout does, and whether the answer was chosen.
-- **Touch has no hover.** Anything that appears on hover does not exist on a phone. The same content needs a visible state or a tap.
-- **Desktop has three states, and they all matter.** Hover, pointer and keyboard focus. Focus is as visible as hover, and the tab order follows the visual order.
-- **Measure at 1440, not at 360.** Set the paragraph width in `ch` and check it at the widest screen the design targets. 45 to 75 characters is the range.
-- **Tap targets at 360.** 44 by 44 minimum, with space between them, and nothing important within a thumb's width of the screen edge.
-- **A hero is not one composition.** Split at 1440, stacked at 360, and both designed. The mobile version is not the desktop version with a smaller heading.
+- **أربعة عروض، أربعة تكوينات.** 360 و768 و1024 و1440. عمود واحد على 1440 صفحة لم تستخدم الشاشة، وأربعة أعمدة على 360 صفحة لم تقابل إبهاما. و1024 جهاز لوحي ممسوك بالعرض، وهو المكان الذي ينكسر فيه العمودان عادة، فيأخذ جولته بدل أن يُفترض من جاريه.
+- **تتجاوب دون أن تُسأل.** لا تسأل عن نقاط الانكسار ولا عن الأجهزة ولا عن نسخة للموبايل. الصفحة تتجاوب لأن ذلك هو العمل، لا لأن أحدا اختارها.
+- **القسم الذي يعمل على عرض واحد لم ينته.** العريض يحفظ طول السطر، والضيق يحفظ مساحة اللمس، وكلاهما قرار.
+- **1024 تصميم قائم بذاته.** العمودان على 1024 إما يأخذان قياسا أضيق أو يكفان عن كونهما عمودين. افحص أيهما يفعل تخطيطك، وهل كان الجواب اختيارا.
+- **اللمس لا يعرف التحويم.** كل ما يظهر عند التحويم غير موجود على الهاتف. المحتوى نفسه يحتاج حالة مرئية أو لمسة.
+- **سطح المكتب ثلاث حالات، وكلها تهم.** التحويم والمؤشر وتركيز لوحة المفاتيح. التركيز مرئي كالتحويم، وترتيب التنقل يتبع الترتيب البصري.
+- **قس على 1440، لا على 360.** اضبط عرض الفقرة بـ`ch` وافحصه على أوسع شاشة يستهدفها التصميم. المدى 45 إلى 75 حرفا.
+- **مساحة اللمس على 360.** 44 في 44 على الأقل، وبينها مسافة، ولا شيء مهم في حدود عرض الإبهام من حافة الشاشة.
+- **الواجهة ليست تكوينا واحدا.** منقسمة على 1440، مرصوفة على 360، وكلتاهما مصممة. نسخة الهاتف ليست نسخة سطح المكتب بعنوان أصغر.
 
-## The last five minutes
+## الدقائق الخمس الأخيرة
 
-Run this list on the built page before you report it done.
+مرّ على هذه القائمة في الصفحة المبنية قبل أن تقول إنها انتهت.
 
-1. At 360, 768, 1024 and 1440: no horizontal scrollbar, nothing clipped, nothing stretched past its measure.
-2. Tap targets at least 44 by 44, with space between them.
-3. Contrast checked on the real colours, not the intended ones.
-4. A visible focus ring on every control, and tab order that follows the eye.
-5. Every image that carries meaning has alt text; every decorative one has an empty alt.
-6. The sticky header does not cover the first heading after an anchor jump.
-7. Empty, loading and error states exist for anything that fetches.
-8. Reduced motion: the page with the loop stopped, and the scene replaced by a still that is worth looking at.
-9. Four screenshots, 360, 768, 1024 and 1440, looked at side by side with the reference.
+1. على 360 و768 و1024 و1440: لا شريط تمرير أفقي، ولا شيء مقصوص، ولا شيء ممطوط خارج قياسه.
+2. مساحات اللمس 44 في 44 على الأقل، وبينها مسافة.
+3. التباين مفحوص على الألوان الحقيقية، لا على المقصودة.
+4. حلقة تركيز مرئية على كل عنصر تحكم، وترتيب تنقل يتبع العين.
+5. كل صورة تحمل معنى لها نص بديل، وكل زخرفة لها نص بديل فارغ.
+6. الرأس اللاصق لا يغطي أول عنوان بعد الانتقال إلى مرساة.
+7. الحالات الفارغة والتحميل والخطأ موجودة لكل ما يجلب بيانات.
+8. تقليل الحركة: الصفحة والحلقة متوقفة، والمشهد بديله صورة ثابتة تستحق النظر.
+9. أربع صور، 360 و768 و1024 و1440، تُنظر إليها بجانب المرجع.
+10. العربية: `dir` و`lang`، ولا `left` ولا `right`، والمقاطع اللاتينية معزولة، وعلامات الترقيم في مكانها.

@@ -1,149 +1,152 @@
-# Process
+# العملية
 
-## 1. Brief
+## 1. الملخص
 
-One paragraph, written down before anything opens: who the page is for, the single action it should produce, and what the visitor already knows when they land.
+فقرة واحدة، تُكتب قبل أن يُفتح أي شيء: لمن الصفحة، والفعل الواحد الذي تنتجه، وما يعرفه الزائر بالفعل حين يصل.
 
-If the action cannot be said in one sentence, the page has no job, and no amount of design can be judged as good or bad. Fix the sentence first.
+إن لم تستطع قول الفعل في جملة واحدة، فلا وظيفة للصفحة، ولا تصميم يمكن الحكم عليه بالجيد أو السيئ. أصلح الجملة أولا.
 
-## 2. Look, and deconstruct
+## 2. انظر، وفكّك
 
-Open three to five references from `where-to-look.md`, or better, from your own search in the same product category. Then fill this worksheet for each one in `design-notes.md`. Numbers and values, not adjectives.
+افتح ثلاثة إلى خمسة مراجع من `where-to-look.md`، أو أفضل، من بحثك أنت في المجال نفسه. ثم املأ هذه الورقة لكل مرجع في `design-notes.md`. أرقام وقيم، لا صفات.
 
 ```
-Reference: <url>
-What it is: <a checkout, a portfolio hero, a pricing block>
-Grid: <12 columns centred at 1200, or 4 columns, or full bleed>
-Spacing unit: <4 or 8>   Inside gap: <24>   Between gap: <80>
-Type:  display <family, 74px desktop, 40px phone, line height 0.98, tracking -0.035em>
-       text    <family, 18px desktop, 17px phone, line height 1.6, measure 44ch>
-Palette: bg <#08090b> surface <#12151a> text <#f3f5f4> muted <#9aa3a8> accent <#8ef0b4> line <9% white>
-Radius: <18px card, 999px button, 13px chip>   Border: <1px at 9% white>
-Shadow / glow: <inset 0 1px 0 at 22% white, 0 34px 70px -30px black, 0 0 80px -20px accent at 40%>
-Motion: <what moves> | trigger <load, scroll into view, pointer> | duration <520ms> | easing <cubic-bezier(0.22, 1, 0.36, 1)> | stagger <80ms>
-Depth: <CSS 3D, WebGL, or none> | <perspective 1300, rotateX 54, layer gap 26>
+المرجع: <الرابط>
+ما هو: <صفحة دفع، واجهة معرض أعمال، كتلة أسعار>
+الشبكة: <12 عمودا في الوسط عند 1200، أو 4 أعمدة، أو بعرض الشاشة>
+وحدة المسافة: <4 أو 8>   الفراغ الداخلي: <24>   الفراغ بين المجموعات: <80>
+الخط:  العرض <العائلة، 74 بكسل على المكتب، 40 على الهاتف، تباعد 0.98، تقارب -0.035em>
+       النص   <العائلة، 18 على المكتب، 17 على الهاتف، تباعد 1.9، قياس 44ch>
+اللوحة: خلفية <#08090b> سطح <#12151a> نص <#f3f5f4> هادئ <#9aa3a8> صارخ <#8ef0b4> خط <9% أبيض>
+الاستدارة: <18 للبطاقة، 999 للزر، 13 للشريحة>   الإطار: <1 بكسل عند 9% أبيض>
+الظل / التوهج: <داخلي 0 1px 0 عند 22% أبيض، 0 34px 70px -30px أسود، 0 0 80px -20px الصارخ عند 40%>
+الحركة: <ما يتحرك> | المشغّل <تحميل، دخول للشاشة، مؤشر> | المدة <520ms> | المنحنى <cubic-bezier(0.22, 1, 0.36, 1)> | التتابع <80ms>
+العمق: <CSS ثلاثي الأبعاد، WebGL، أو لا شيء> | <منظور 1300، rotateX 54، فراغ الطبقات 26>
 ```
 
-Rules for this step:
+قواعد هذه الخطوة:
 
-- Every line gets a value. "Clean and modern" is not a finding, and neither is "nice use of whitespace".
-- If you cannot fill a line, you have not looked at that part of the page. Go back to it.
-- Measure in the browser, not by eye: the inspector gives you the real sizes, the real gaps and the real curve.
-- At least one reference for layout, one for the kind of block you are building, one for motion if the page has motion, and one for depth if the page has depth.
-- At least one should be a product in the same category. A portfolio is not a reference for a checkout.
-- Screenshot each reference and keep it. A live page changes; your comparison should not.
+- كل سطر يأخذ قيمة. "نظيف وحديث" ليست نتيجة، ولا "استخدام جميل للفراغ".
+- إن لم تستطع ملء سطر، فأنت لم تنظر إلى ذلك الجزء من الصفحة. ارجع إليه.
+- قس في المتصفح لا بالعين: أداة الفحص تعطيك الأحجام الحقيقية والفراغات الحقيقية والمنحنى الحقيقي.
+- مرجع واحد على الأقل للتخطيط، وواحد لنوع الكتلة التي تبنيها، وواحد للحركة إن كان في الصفحة حركة، وواحد للعمق إن كان فيها عمق.
+- واحد منها على الأقل منتج في المجال نفسه. معرض أعمال ليس مرجعا لصفحة دفع.
+- صوّر كل مرجع واحفظ صورته. الصفحة الحية تتغير، ومقارنتك يجب ألا تتغير.
 
-## 3. Plan before code
+وفي الصفحة العربية، أضف إلى كل مرجع: كيف يعالج الاتجاه، وأي خط عربي استخدم، وهل الأرقام عربية هندية أم لاتينية، وكيف عزل المقاطع اللاتينية.
 
-Same file, below the references:
+## 3. الخطة قبل الكود
 
-- Sections in order, one line each, with the job of each in a few words.
-- Motion list: what moves, when it starts, how long, which easing.
-- Palette: hex values with the role (background, surface, raised surface, text, muted text, accent, border).
-- Type: two families, and the scale at phone and at desktop.
-- Spacing unit, the inside gap, the between gap.
-- The one effect the page is built around.
-- If the page has depth: the route from `3d.md`, and the numbers that go with it (perspective, angles, layer count, light direction, object budget).
+في الملف نفسه، تحت المراجع:
 
-No code until this exists. The plan reuses the numbers you measured, adjusted to this project's content: the same structure where it fits, a different size only when the content demands it, and the difference written down. The plan is what you hold the build against when you stop being able to see the page clearly.
+- الأقسام بالترتيب، سطر لكل واحد، ووظيفته في كلمات.
+- قائمة الحركة: ما يتحرك، ومتى يبدأ، وكم يستمر، وبأي منحنى.
+- اللوحة: قيم سداسية مع الدور (خلفية، سطح، سطح مرتفع، نص، نص هادئ، صارخ، إطار).
+- الخط: عائلتان، والمقياس على الهاتف وعلى المكتب.
+- وحدة المسافة، والفراغ الداخلي، والفراغ بين المجموعات.
+- التأثير الواحد الذي بُنيت حوله الصفحة.
+- إن كان في الصفحة عمق: الطريق من `3d.md`، والأرقام التي معه (المنظور، والزوايا، وعدد الطبقات، واتجاه الضوء، وميزانية الجسم).
 
-## 4. Stop and ask
+لا كود قبل أن يوجد هذا. والخطة تعيد استخدام الأرقام التي قستها، معدلة على محتوى هذا المشروع: البنية نفسها حيث تصلح، وحجم مختلف فقط حين يفرضه المحتوى، والفرق مكتوب. والخطة هي ما تحاسب عليه البناء حين تكف عن رؤية الصفحة بوضوح.
 
-Stop when the open question is taste rather than fact:
+## 4. توقف واسأل
 
-- Two directions both fit the brief and only the person paying for it can pick.
-- The content is missing and the layout depends on it: a photo, a logo, a real number, the actual product name.
-- The brand colour fails contrast and the fix changes the brand.
-- The brief names a reference you cannot open: a screenshot, a private link, "like that site".
-- The page has to make a claim, and the true claim is not in front of you.
+توقف حين يكون السؤال في الذوق لا في الحقيقة:
 
-Ask with a choice, not a question mark. "Two directions. A is a dark full-width scene with the text over it, B is a light split with the product on the right. A carries the mood you described; B is easier to read on a phone. I would build A and check it on the phone first."
+- اتجاهان يناسبان الملخص، والذي يدفع وحده يستطيع الاختيار.
+- المحتوى ناقص والتخطيط يعتمد عليه: صورة، أو شعار، أو رقم حقيقي، أو اسم المنتج الفعلي.
+- لون العلامة يفشل في التباين، والإصلاح يغيّر العلامة.
+- الملخص يذكر مرجعا لا تستطيع فتحه: لقطة، أو رابطا خاصا، أو "مثل ذلك الموقع".
+- الصفحة يجب أن تقول ادعاء، والادعاء الصحيح ليس أمامك.
 
-A concrete pair is answered in ten seconds. "What do you want it to feel like" is answered next week.
+اسأل بخيار، لا بعلامة استفهام. "اتجاهان. أ: مشهد غامق بعرض الشاشة والنص فوقه، ب: صفحة فاتحة منقسمة والمنتج على اليمين. أ يحمل المزاج الذي وصفته، وب أسهل قراءة على الهاتف. سأبني أ وأفحصه على الهاتف أولا."
 
-## 5. Build one section first
+الزوج المحدد يُجاب في عشر ثوان. و"ما الشعور الذي تريده" يُجاب الأسبوع القادم.
 
-Start with the section that sets the system: usually the hero, or the first content block if the hero is simple.
+## 5. ابنِ قسما واحدا أولا
 
-Build it at two widths from the start: 360 and 1440. Not phone first and not desktop first, because those are two compositions and one does not scale into the other, and 768 and 1024 are two more that will be checked before the page is done. At 360 the hierarchy has to be real, because there is no room to hide a weak idea beside a wide column. At 1440 the measure has to hold, or the paragraph becomes a wall.
+ابدأ بالقسم الذي يضع النظام: الواجهة عادة، أو أول كتلة محتوى إن كانت الواجهة بسيطة.
 
-The first section fixes the type scale, the spacing unit, the radius, the shadow, the accent and the border. Every later section reuses those. A new colour or a new size halfway down the page is a decision, so add it to the plan before you use it.
+ابنِه على عرضين من البداية: 360 و1440. لا الهاتف أولا ولا المكتب أولا، لأنهما تكوينان ولا يتدرج أحدهما إلى الآخر، و768 و1024 تكوينان آخران سيُفحصان قبل انتهاء الصفحة. على 360 يجب أن يكون الترتيب الهرمي حقيقيا، لأنه لا مساحة لإخفاء فكرة ضعيفة بجانب عمود عريض. وعلى 1440 يجب أن يصمد طول السطر، وإلا صارت الفقرة جدارا.
 
-## 6. Screenshot and compare
+القسم الأول يثبّت مقياس الخط، ووحدة المسافة، والاستدارة، والظل، واللون الصارخ، والإطار. وكل قسم بعده يعيد استخدامها. لون جديد أو حجم جديد في منتصف الصفحة قرار، فأضفه إلى الخطة قبل أن تستخدمه.
 
-Render at 360, 768, 1024 and 1440. Save the images. Put the reference beside them and read the pair, not the page.
+## 6. صوّر وقارن
 
-What to look for, in this order:
+صوّر على 360 و768 و1024 و1440. احفظ الصور. ضع المرجع بجانبها واقرأ الاثنين، لا الصفحة.
 
-1. The gap between groups. Is it clearly bigger than the gap inside them.
-2. Heading to its text, compared with heading to the block above.
-3. Line length at 1440. Anything over about 80 characters is a wall.
-4. Contrast on the muted text, which is the text most often too light.
-5. The accent: is it doing one job.
-6. The cards, if there are cards: do they carry the same weight.
-7. The first screen at 360 and at 1440: what is visible before scrolling, and whether the main action is in it.
+ما تبحث عنه، بهذا الترتيب:
 
-Fix, then shoot again. Two rounds is the minimum. The first screenshot always shows something, and that something is usually the thing you would have shipped.
+1. الفراغ بين المجموعات. هل هو أكبر بوضوح من الفراغ داخلها.
+2. العنوان إلى نصه، مقارنة بالعنوان إلى الكتلة التي فوقه.
+3. طول السطر على 1440. أي شيء فوق 80 حرفا جدار.
+4. التباين على النص الهادئ، وهو النص الذي يكون فاتحا أكثر من اللازم في الغالب.
+5. اللون الصارخ: هل يقوم بوظيفة واحدة.
+6. البطاقات، إن وُجدت: هل تحمل الوزن نفسه.
+7. الشاشة الأولى على 360 وعلى 1440: ما المرئي قبل التمرير، وهل الفعل الأساسي فيه.
 
-## 7. Build the rest
+أصلح، ثم صوّر مرة أخرى. جولتان هي الحد الأدنى. الصورة الأولى تُظهر شيئا دائما، وذلك الشيء هو غالبا ما كنت ستشحنه.
 
-Same system, reused. If a section needs a new component, build it from the same tokens: same radius, same border, same gap, same shadow recipe. Consistency is not a style, it is what stops a page looking assembled from parts.
+## 7. ابنِ الباقي
 
-## 8. Width pass
+النظام نفسه، معاد استخدامه. إن احتاج قسم مكوّنا جديدا، فابنِه من الرموز نفسها: الاستدارة نفسها، والإطار نفسه، والفراغ نفسه، ووصفة الظل نفسها. الاتساق ليس أسلوبا، بل هو ما يمنع الصفحة من أن تبدو مجمعة من قطع.
 
-Four widths, every time: 360, 768, 1024 and 1440. Each one has its own decisions, and none of them is another one scaled. Never ask whether a mobile version is wanted; it is part of the page.
+## 8. جولة العروض
 
-**360, the phone.**
+أربعة عروض في كل مرة: 360 و768 و1024 و1440. لكل واحد قراراته، ولا واحد منها نسخة أخرى محجّمة. ولا تسأل إن كانت نسخة الموبايل مطلوبة؛ هي جزء من الصفحة.
 
-- No horizontal scroll. Check `document.documentElement.scrollWidth` against `clientWidth`, do not eyeball it.
-- Tap targets 44 by 44 minimum, and not touching each other.
-- No state that only appears on hover. Anything hidden until hover does not exist here.
-- The sticky header does not cover the first heading after an anchor jump.
-- Text over an image has a scrim or a solid panel behind it, always, not only where it happens to look fine on your screen.
-- Long words, URLs and email addresses wrap instead of overflowing.
-- The page works with the keyboard open: no field hides behind it.
+**360، الهاتف.**
 
-**768, the middle.**
+- لا تمرير أفقي. افحص `document.documentElement.scrollWidth` مقابل `clientWidth`، لا بالعين.
+- مساحات اللمس 44 في 44 على الأقل، ولا تتلامس.
+- لا حالة تظهر عند التحويم فقط. كل ما يخفى حتى التحويم غير موجود هنا.
+- الرأس اللاصق لا يغطي أول عنوان بعد الانتقال إلى مرساة.
+- النص فوق صورة له حجاب أو لوح صلب خلفه دائما، لا حيث يبدو مقبولا على شاشتك وحدها.
+- الكلمات الطويلة والروابط والبريد تنكسر إلى سطر جديد بدل أن تفيض.
+- الصفحة تعمل ولوحة المفاتيح مفتوحة: لا حقل يختفي تحتها.
 
-- Two columns is the trap here. Check that the type scale is not the desktop one squeezed into a narrower box, and that a three card row has not become three slivers.
-- The measure holds without the sidebar, and the sidebar does not become a second page.
-- The navigation still works: a full menu that no longer fits is a broken menu.
+**768، الوسط.**
 
-**1024, the tablet on its side.**
+- العمودان هما الفخ هنا. افحص أن مقياس الخط ليس مقياس المكتب مضغوطا في صندوق أضيق، وأن صف البطاقات الثلاث لم يصر ثلاث شرائح.
+- القياس يصمد بلا الشريط الجانبي، والشريط لا يصير صفحة ثانية.
+- التنقل ما زال يعمل: قائمة كاملة لم تعد تتسع قائمة مكسورة.
 
-- A two column layout usually breaks here. Check whether the columns still earn their width, or whether the page should be one column with a wider measure.
-- A sidebar at 1024 is usually a mistake. A three card row is usually a squeeze.
-- The navigation is the other casualty: a full menu at 1024 either fits or it needs a different form, and a menu that half fits is worse than either.
+**1024، اللوحي بالعرض.**
 
-**1440, the desktop.**
+- تخطيط العمودين ينكسر هنا عادة. افحص هل ما زال العمودان يستحقان عرضهما، أم يجب أن تكون الصفحة عمودا واحدا بقياس أوسع.
+- الشريط الجانبي على 1024 خطأ في الغالب، وصف البطاقات الثلاث ضغط في الغالب.
+- التنقل هو الخسارة الأخرى: قائمة كاملة على 1024 إما تتسع أو تحتاج شكلا آخر، والقائمة التي تتسع نصف اتساع أسوأ من الاثنين.
 
-- The measure stays between 45 and 75 characters. A paragraph running the full width of a 1440 screen is the most common fault on a large display.
-- Hover, pointer and active states exist, and each changes one thing.
-- Keyboard focus is visible on every control, and the tab order follows the visual order.
-- The content does not stretch to the window edge: a max width with a centred column, or a grid with a real second column.
-- Empty space is placed, not left over. At 1440 a section with everything pushed into one corner reads as unfinished.
+**1440، المكتب.**
 
-**All four.** A section that only works at one width is not finished. If the hero is a split at 1440 and a stack at 360, that is two compositions, and both were designed. One shrunk into the other is how a page looks broken on a phone.
+- القياس يبقى بين 45 و75 حرفا. الفقرة التي تجري بعرض شاشة 1440 هي أشيع عطل على شاشة كبيرة.
+- حالات التحويم والمؤشر والنشاط موجودة، وكل واحدة تغيّر شيئا واحدا.
+- تركيز لوحة المفاتيح مرئي على كل عنصر تحكم، وترتيب التنقل يتبع الترتيب البصري.
+- المحتوى لا يمتد إلى حافة النافذة: عرض أقصى بعمود في الوسط، أو شبكة بعمود ثانٍ حقيقي.
+- الفراغ موضوع، لا متبقٍ. على 1440 القسم الذي حُشر كله في زاوية يُقرأ غير منته.
 
-## 9. Performance pass
+**الأربعة معا.** القسم الذي يعمل على عرض واحد لم ينته. إن كانت الواجهة منقسمة على 1440 ومرصوفة على 360، فهذان تكوينان، وكلاهما مصمم. أحد التكوينين محجّم إلى الآخر هو كيف تبدو الصفحة مكسورة على الهاتف.
 
-- Throttle the CPU 4x, on a slow network, and scroll the whole page.
-- Check that the largest element on screen is not a full-bleed image and not a heading waiting on a font.
-- No layout shift when images and fonts land. Give media a size, give the font a metric-matched fallback.
-- Count WebGL canvases and cap the pixel ratio at 2. A 3x canvas on a phone renders three times the pixels for a difference nobody sees.
-- If something is heavy, compress it, subset it, lower its resolution, or move it below the fold. Do not delete it and do not tell yourself it was optional.
+## 9. جولة الأداء
 
-## 10. Final pass
+- اخفض المعالج أربع مرات، على شبكة بطيئة، ومرّر الصفحة كلها.
+- افحص أن أكبر عنصر على الشاشة ليس صورة بعرض الشاشة ولا عنوانا ينتظر خطا.
+- لا إزاحة تخطيط عند وصول الصور والخطوط. أعط الوسائط مقاسا، وأعط الخط بديلا مطابقا في المقاييس.
+- عدّ لوحات WebGL واقصر نسبة البكسل على 2. لوحة بثلاثة أضعاف على الهاتف ترسم ثلاثة أضعاف البكسلات لفرق لا يراه أحد.
+- إن كان شيء ثقيلا، فاضغطه، أو اقتطعه، أو أنزل دقته، أو انقله تحت الطية. لا تحذفه ولا تقل لنفسك إنه كان اختياريا.
 
-- Every number, name and logo on the page is real, or it is not on the page.
-- Focus ring visible on every control, tab order follows the visual order.
-- Alt text on the images that carry meaning, empty alt on the ones that do not.
-- Hover, active and disabled states on everything clickable.
-- Empty, loading and error states for anything that fetches.
-- One last look at all four screenshots with fresh eyes, next to the reference.
+## 10. الجولة الأخيرة
 
-## 11. Hand off
+- كل رقم واسم وشعار على الصفحة حقيقي، أو ليس على الصفحة.
+- حلقة التركيز مرئية على كل عنصر تحكم، وترتيب التنقل يتبع الترتيب البصري.
+- نص بديل للصور التي تحمل معنى، ونص بديل فارغ لغيرها.
+- حالات التحويم والنشاط والتعطيل على كل ما يُنقر.
+- حالات فارغة وتحميل وخطأ لكل ما يجلب بيانات.
+- نظرة أخيرة على الصور الأربع بعينين جديدتين، بجانب المرجع.
+- العربية: `dir` و`lang`، ولا `left` ولا `right`، والمقاطع اللاتينية معزولة، وعلامات الترقيم في مكانها، وطول السطر يتحمل الكلمة العربية الطويلة.
 
-Report four things: what was built, the references and what was taken from each, what is still open, and what was not done.
+## 11. التسليم
 
-If something was cut for time, say so. A page that looks finished and is missing a section is worse than a page that says what it is missing.
+أبلغ بأربعة أشياء: ما بُني، والمراجع وما أُخذ من كل واحد، وما بقي مفتوحا، وما لم يُفعل.
+
+إن حُذف شيء لضيق الوقت، فقل ذلك. صفحة تبدو منتهية وينقصها قسم أسوأ من صفحة تقول ما ينقصها.

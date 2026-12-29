@@ -26,40 +26,40 @@ FOLDER = ROOT / "webdesign-skill"
 # The rules from taste.md that change the most decisions, by their bold title.
 # If a title disappears from taste.md, the build fails instead of going stale.
 CORE = [
-    "Pick one unit and stay on it.",
-    "Two gaps, not six.",
-    "A heading sits closer to its own text than to what came before.",
-    "Two families.",
-    "Body 17 to 18px on a phone.",
-    "Measure 45 to 75 characters.",
-    "One accent.",
-    "A light version is the dark design recoloured, not redrawn.",
-    "A set of cards carries the same visual weight.",
-    "Edge glow is medium.",
-    "Blur alone is not glass.",
-    "Depth is hierarchy, not decoration.",
-    "Everything that enters eases.",
-    "Stagger 60 to 120ms.",
-    "Motion follows the scroll or ignores it.",
-    "Four widths, four compositions.",
-    "A section that only works at one width is not finished.",
-    "It sizes itself without being asked.",
-    "1024 is its own design.",
-    "Touch has no hover.",
-    "Images: correct size, modern format, `width` and `height` set, lazy below the fold.",
-    "No invented numbers, logos, testimonials, names or avatars.",
+    "اختر وحدة واحدة والزمها.",
+    "فراغان، لا ستة.",
+    "العنوان أقرب إلى نصه منه إلى ما قبله.",
+    "عائلتان.",
+    "نص المتن 17 إلى 18 بكسل على الهاتف.",
+    "طول السطر 45 إلى 75 حرفا.",
+    "لون واحد صارخ.",
+    "النسخة الفاتحة هي التصميم الغامق بلوحة أخرى، لا مرسوم من جديد.",
+    "مجموعة البطاقات تحمل الوزن البصري نفسه.",
+    "توهج الحافة متوسط.",
+    "الضبابية وحدها ليست زجاجا.",
+    "العمق ترتيب هرمي، لا زخرفة.",
+    "كل ما يدخل يتسارع بلطف.",
+    "التتابع 60 إلى 120 مللي ثانية.",
+    "الحركة تتبع التمرير أو تتجاهله.",
+    "أربعة عروض، أربعة تكوينات.",
+    "القسم الذي يعمل على عرض واحد لم ينته.",
+    "تتجاوب دون أن تُسأل.",
+    "1024 تصميم قائم بذاته.",
+    "اللمس لا يعرف التحويم.",
+    "الصور: مقاس صحيح، وصيغة حديثة، و`width` و`height` محددان، وتحميل مؤجل تحت الطية.",
+    "لا أرقام ولا شعارات ولا شهادات ولا أسماء ولا صور أشخاص مُختلقة.",
 ]
 
 
 # The six rules as one line each, for the root file. Checked against the count
 # of rules found in SKILL.md, so a seventh rule fails the build.
 AGENTS_ONE = [
-    "Three references minimum, deconstructed into numbers before any code.",
-    "Study lane: deconstruct and rebuild the technique, take no code and no asset. Reuse lane: only with an explicit licence, credit kept, licence recorded.",
-    "Render at 360, 768, 1024 and 1440, and look at all four before saying done.",
-    "One motion idea with correct easing and timing. Delete the other four.",
-    "No invented numbers, logos, testimonials, names or placeholders.",
-    "Smooth on a mid-range phone without deleting what made the page worth looking at.",
+    "ثلاثة مراجع عربية، مفككة إلى أرقام قبل أي كود.",
+    "مسار الدراسة: فكّك وأعد البناء، بلا كود ولا أصل. مسار إعادة الاستخدام: برخصة صريحة، والحق محفوظ، والرخصة مسجلة.",
+    "صوّر على 360 و768 و1024 و1440، وانظر إلى الأربعة قبل أن تقول انتهت.",
+    "فكرة حركة واحدة بمنحنى صحيح وتوقيت صحيح. احذف الأربع الأخرى.",
+    "لا أرقام ولا شعارات ولا شهادات ولا أسماء ولا نصوص بديلة مُختلقة.",
+    "سلسة على هاتف متوسط بلا حذف ما جعل الصفحة تستحق النظر.",
 ]
 
 
@@ -109,7 +109,7 @@ def core_rules(taste):
 
 def anti_patterns(anti):
     tests = ""
-    marker = "Two tests before the list."
+    marker = "فحصان قبل القائمة."
     if marker in anti:
         start = anti.index(marker) + len(marker)
         end = anti.index("\n## 1.")
@@ -136,20 +136,20 @@ def main():
     taste = read(FOLDER / "references" / "taste.md")
     anti = read(FOLDER / "references" / "anti-patterns.md")
 
-    rules = section(skill, "Rules")
-    order = section(skill, "Order of work")
-    files = section(skill, "Files")
+    rules = section(skill, "القواعد")
+    order = section(skill, "ترتيب العمل")
+    files = section(skill, "الملفات")
     blocks = rule_blocks(rules)
     core = core_rules(taste)
     tests, titles = anti_patterns(anti)
 
     lane_test = next(
-        (line.strip() for line in rules.splitlines() if line.startswith("The test that separates them")),
+        (line.strip() for line in rules.splitlines() if line.startswith("الفحص الذي يفصل بينهما")),
         "",
     )
     width_line = next(
         (sentence.strip() for sentence in re.split(r"(?<=\.)\s+", rules)
-         if sentence.strip().startswith("A section that only works at one width")),
+         if sentence.strip().startswith("القسم الذي يعمل على عرض واحد")),
         "",
     )
 

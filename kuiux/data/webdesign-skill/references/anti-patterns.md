@@ -1,163 +1,172 @@
-# Marks of a machine-made page
+# علامات الصفحة المصنوعة آليا
 
-You can see most of these in a screenshot, without reading a word. That is the point: they are the shapes that make a page feel assembled rather than designed, and a visitor decides the page is generic before they decide anything else.
+معظم هذه العلامات تراها في صورة واحدة دون أن تقرأ كلمة. وهذا هو المقصود: أشكال تجعل الصفحة تبدو مجمَّعة لا مصمَّمة، والزائر يحكم أنها عامة قبل أن يحكم على أي شيء آخر.
 
-Two tests before the list.
+فحصان قبل القائمة.
 
-**The cover test.** Cover the logo and the product name. If the page could belong to any product in the category, it is a template.
+**فحص الغلاف.** غطِّ الشعار واسم المنتج. إن كانت الصفحة تصلح لأي منتج في المجال، فهي قالب.
 
-**The squint test.** Blur the page until the text is unreadable. If it turns into three equal grey rectangles stacked evenly, there is no hierarchy, and the page has no argument.
+**فحص التحديق.** ضبّب الصفحة حتى يصير النص غير مقروء. إن تحولت إلى ثلاثة مستطيلات رمادية متساوية مرصوصة بالتساوي، فلا ترتيب هرمي فيها، ولا حجة لها.
 
-## 1. Everything centred
+## 1. كل شيء في الوسط
 
-**What you see:** the heading centred, the paragraph centred, the buttons centred, the section centred, and the next section the same.
-**Why it reads machine-made:** centring is the default alignment of a container. Choosing it for every block means nothing was decided about reading flow, and the eye has no edge to follow down the page.
-**The fix:** centre the hero if you must, then start-align the body. Left-align a heading over the text it introduces. Keep one alignment per block, and make the page's spine visible.
+**ما تراه:** العنوان في الوسط، والفقرة في الوسط، والأزرار في الوسط، والقسم في الوسط، والقسم التالي كذلك.
+**لماذا تُقرأ مصنوعة آليا:** التوسيط هو محاذاة الحاوية الافتراضية. اختياره لكل كتلة يعني أن شيئا لم يُقرَّر في مسار القراءة، ولا حافة للعين تتبعها نازلة.
+**الإصلاح:** وسّط الواجهة إن لزم، ثم ابدأ المتن من الحافة. ضع العنوان فوق نصه محاذى له. محاذاة واحدة لكل كتلة، واجعل عمود الصفحة مرئيا.
 
-## 2. Three equal cards with the same icon in three colours
+## 2. ثلاث بطاقات متساوية بالرمز نفسه بثلاثة ألوان
 
-**What you see:** a row of three features, each with a circular or rounded-square icon, in purple, blue and green.
-**Why it reads machine-made:** the three colours imply three categories that do not exist, and the identical weight implies the three features matter equally, which is never true. It is the first layout any generator reaches for.
-**The fix:** cut to two features, or make one of them the large one. If all three matter, drop the icons and let the words carry it. One accent for all three, so the colour is not inventing meaning.
+**ما تراه:** صف من ثلاث ميزات، لكل واحدة أيقونة دائرية أو مربعة الاستدارة، بنفسجي وأزرق وأخضر.
+**لماذا تُقرأ مصنوعة آليا:** الألوان الثلاثة توحي بثلاث فئات غير موجودة، والوزن المتطابق يوحي بأن الميزات الثلاث متساوية الأهمية، وهذا لا يكون صحيحا. وهو أول تخطيط يصل إليه أي مولّد.
+**الإصلاح:** اقتصر على ميزتين، أو اجعل واحدة كبيرة. وإن كانت الثلاث مهمة، فاحذف الأيقونات ودع الكلمات تحملها. لون صارخ واحد للثلاث، حتى لا يخترع اللون معنى.
 
-## 3. The purple to blue gradient hero
+## 3. واجهة بتدرج بنفسجي إلى أزرق
 
-**What you see:** a dark background with a violet to indigo bloom behind the headline.
-**Why it reads machine-made:** it was the house style of a thousand generated landing pages, and the gradient is doing the work a photograph or an object should be doing. It says "startup" and nothing about the product.
-**The fix:** pick the accent from the product, not from the trend. Put one real thing on the screen: a screenshot, an object, a piece of the interface. A gradient can stay as a background, at half the strength, once something real is in front of it.
+**ما تراه:** خلفية غامقة وتوهج بنفسجي نيلي خلف العنوان.
+**لماذا تُقرأ مصنوعة آليا:** كانت أسلوب بيت لألف صفحة مولدة، والتدرج يقوم بعمل يجب أن تقوم به صورة أو جسم. يقول "شركة ناشئة" ولا يقول شيئا عن المنتج.
+**الإصلاح:** خذ اللون الصارخ من المنتج لا من الموجة. ضع شيئا حقيقيا على الشاشة: لقطة، أو جسما، أو قطعة من الواجهة. ويمكن أن يبقى التدرج خلفية بنصف قوته، بعد أن يقف شيء حقيقي أمامه.
 
-## 4. Emoji as icons
+## 4. الرموز التعبيرية كأيقونات
 
-**What you see:** a rocket, a lightning bolt, a lock and a sparkle, at heading size, in a feature list.
-**Why it reads machine-made:** emoji are drawn by the operating system, so the page changes shape on every device, the palette is out of the designer's control, and the same four emoji are on ten thousand other pages.
-**The fix:** a real icon set at one weight and one size, in the accent or the muted colour. If an icon cannot be found, the label does not need one.
+**ما تراه:** صاروخ، وبرق، وقفل، وبريق، بحجم العنوان، في قائمة ميزات.
+**لماذا تُقرأ مصنوعة آليا:** الرموز التعبيرية يرسمها نظام التشغيل، فتتغير الصفحة على كل جهاز، وتخرج اللوحة من يد المصمم، والرموز الأربعة نفسها على عشرة آلاف صفحة أخرى.
+**الإصلاح:** طقم أيقونات حقيقي بوزن واحد وحجم واحد، باللون الصارخ أو اللون الهادئ. وإن لم تجد أيقونة، فالتسمية لا تحتاج واحدة.
 
-## 5. A big number nobody counted
+## 5. رقم كبير لم يعده أحد
 
-**What you see:** "10,000+ users", "99.9% uptime", "3x faster", in 64px type, with no source and no way to be true.
-**Why it reads machine-made:** invented statistics are the fastest way to look like a fake, and anyone who can check them will. They also flatten the page: a number in display type is the loudest thing on screen, and it is saying nothing.
-**The fix:** count something real, or remove it. If there is no number, use a concrete fact instead: what the thing does, in one line. A page with no numbers looks more confident than a page with fake ones.
+**ما تراه:** "أكثر من 10,000 مستخدم"، "99.9% وقت تشغيل"، "أسرع ثلاث مرات"، بحجم 64 بكسل، بلا مصدر ولا طريقة لأن يكون صحيحا.
+**لماذا تُقرأ مصنوعة آليا:** الإحصاءات المختلقة أسرع طريق إلى أن تبدو مزيفا، ومن يستطيع التحقق سيتحقق. وهي أيضا تسطّح الصفحة: الرقم بخط عرض هو أعلى شيء صوتا على الشاشة، وهو لا يقول شيئا.
+**الإصلاح:** عدّ شيئا حقيقيا، أو احذفه. وإن لم يوجد رقم، فاستخدم حقيقة ملموسة: ما يفعله الشيء، في سطر واحد. الصفحة الخالية من الأرقام تبدو أكثر ثقة من صفحة بأرقام مزيفة.
 
-## 6. A heading that could belong to any product
+## 6. عنوان يصلح لأي منتج
 
-**What you see:** "Why choose us", "Our solutions", "Built for the future", "Everything you need".
-**Why it reads machine-made:** the heading carries no information, so it does the job of a placeholder. It is also the first thing anyone reads.
-**The fix:** name the action or the object. "Cut one sheet into frames" beats "Powerful tools for creators", because one of them tells you where you are.
+**ما تراه:** "لماذا تختارنا"، "حلولنا"، "مبني للمستقبل"، "كل ما تحتاجه".
+**لماذا تُقرأ مصنوعة آليا:** العنوان لا يحمل معلومة، فيقوم بعمل النص البديل. وهو أيضا أول ما يقرأه أحد.
+**الإصلاح:** سمِّ الفعل أو الشيء. "اقطع ورقة واحدة إلى إطارات" أفضل من "أدوات قوية للمبدعين"، لأن واحدة منهما تقول لك أين أنت.
 
-## 7. Even spacing everywhere, no hierarchy
+## 7. مسافات متساوية في كل مكان، بلا ترتيب هرمي
 
-**What you see:** every section with the same top and bottom padding, every heading the same distance from its paragraph, every card with the same gap.
-**Why it reads machine-made:** equal spacing says every block is equally important. Real pages group things, and grouping is expressed as space: tight inside a group, wide between groups.
-**The fix:** one unit, two gaps, and the between gap at least double the inside gap. Then let one section breathe more than the others, the one you want remembered.
+**ما تراه:** كل قسم بالحشوة العلوية والسفلية نفسها، وكل عنوان بالمسافة نفسها من فقرته، وكل بطاقة بالفراغ نفسه.
+**لماذا تُقرأ مصنوعة آليا:** التساوي يقول إن كل كتلة بالأهمية نفسها. الصفحات الحقيقية تجمّع، والتجميع يُعبَّر عنه بالمسافة: ضيقة داخل المجموعة، واسعة بين المجموعات.
+**الإصلاح:** وحدة واحدة، وفراغان، والفراغ بين المجموعات ضعف الداخلي على الأقل. ثم دع قسما واحدا يتنفس أكثر من غيره، وهو الذي تريد أن يُتذكر.
 
-## 8. The default drop shadow
+## 8. الظل الافتراضي
 
-**What you see:** `0 4px 6px rgba(0,0,0,0.1)` on every card, at every size, in every direction.
-**Why it reads machine-made:** it is the framework default, it has no relationship to the page's light, and it is the same shadow on a small chip and a full-width panel.
-**The fix:** one recipe, two shadows: a tight one for contact, a wide soft one for depth, both from the same light direction. On dark surfaces, a 1px inner highlight does more than a shadow.
+**ما تراه:** `0 4px 6px rgba(0,0,0,0.1)` على كل بطاقة، بكل حجم، في كل اتجاه.
+**لماذا تُقرأ مصنوعة آليا:** هو افتراضي الإطار، ولا علاقة له بضوء الصفحة، وهو الظل نفسه على شريحة صغيرة ولوح بعرض الشاشة.
+**الإصلاح:** وصفة واحدة وظلان: ضيق للتلامس، وواسع ناعم للعمق، وكلاهما من اتجاه الضوء نفسه. وعلى الأسطح الغامقة، خط داخلي لامع 1 بكسل يفعل أكثر من ظل.
 
-## 9. A card grid with nothing to justify it
+## 9. شبكة بطاقات بلا ما يبررها
 
-**What you see:** six cards, three across, each with an icon, a two-line title and three lines of text, all the same height.
-**Why it reads machine-made:** the grid is there because a grid is the shape of a section, not because the content has six equal parts. Equal boxes flatten unequal ideas.
-**The fix:** let the content decide. One large item and four small ones. A list instead of a grid. A table if the content is tabular. A grid is a tool, not a section.
+**ما تراه:** ست بطاقات، ثلاث في الصف، لكل واحدة أيقونة وعنوان من سطرين وثلاثة أسطر نص، والارتفاع واحد.
+**لماذا تُقرأ مصنوعة آليا:** الشبكة موجودة لأن الشبكة شكل القسم، لا لأن المحتوى ستة أجزاء متساوية. الصناديق المتساوية تسطّح الأفكار غير المتساوية.
+**الإصلاح:** دع المحتوى يقرر. عنصر كبير وأربعة صغيرة. قائمة بدل شبكة. جدول إن كان المحتوى جدوليا. الشبكة أداة، لا قسم.
 
-## 10. Lorem, or text that describes the layout
+## 10. نص بديل، أو نص يصف التخطيط
 
-**What you see:** "Lorem ipsum dolor sit amet", or "Add your description here", or a paragraph explaining that this is where the features go.
-**Why it reads machine-made:** nobody designed with the real words, so the real words will break the layout the moment they arrive. And in a delivered page it is not a placeholder, it is the content.
-**The fix:** real copy from the first screenshot, at the real length, in the real language. If the copy does not exist yet, write a version of it and mark it for replacement, in the file, not on the page.
+**ما تراه:** "لوريم إيبسوم"، أو "أضف وصفك هنا"، أو فقرة تشرح أن هذا موضع الميزات.
+**لماذا تُقرأ مصنوعة آليا:** لم يصمم أحد بالكلمات الحقيقية، فالكلمات الحقيقية ستكسر التخطيط في اللحظة التي تصل فيها. وفي صفحة مسلَّمة، هذا ليس نصا بديلا، بل هو المحتوى.
+**الإصلاح:** نص حقيقي من أول صورة، بالطول الحقيقي، باللغة الحقيقية. وإن لم يوجد النص بعد، فاكتب نسخة منه وعلّمها للاستبدال في الملف، لا على الصفحة.
 
-## 11. A testimonial from nobody
+## 11. شهادة من شخص لا وجود له
 
-**What you see:** a quote in large type, attributed to "Sarah M., CEO", with a grey avatar circle.
-**Why it reads machine-made:** an invented person is the clearest sign that nobody real has used the thing. It is also the easiest thing in the world for a reader to doubt.
-**The fix:** a real quote with a real name and a link, or no quote. If there is no quote yet, use the space for something the page can prove: a screenshot of the output, a sample, a spec.
+**ما تراه:** اقتباس بخط كبير، منسوب إلى "سارة م.، المديرة التنفيذية"، مع دائرة صورة رمادية.
+**لماذا تُقرأ مصنوعة آليا:** شخص مختلق أوضح دليل على أن لا أحد حقيقيا استخدم الشيء. وهو أيضا أسهل ما يشك فيه القارئ.
+**الإصلاح:** اقتباس حقيقي باسم حقيقي ورابط، أو لا اقتباس. وإن لم يوجد بعد، فاستخدم المساحة لشيء تستطيع الصفحة إثباته: لقطة من الناتج، أو عينة، أو مواصفة.
 
-## 12. "Learn more" on every card
+## 12. "اعرف المزيد" على كل بطاقة
 
-**What you see:** four cards, each ending in the same "Learn more" link, with no arrow and no difference between them.
-**Why it reads machine-made:** the label says nothing about where it goes, and four identical calls to action mean there is no call to action. It also tells the reader the page has not decided what matters.
-**The fix:** one primary action per screen, and label every link with its destination: "Read the export docs", "See the frame grid", "Open the cutter". A secondary link can be quiet, but it still has to say where it goes.
+**ما تراه:** أربع بطاقات، كل واحدة تنتهي بالرابط نفسه "اعرف المزيد"، بلا سهم وبلا فرق بينها.
+**لماذا تُقرأ مصنوعة آليا:** التسمية لا تقول إلى أين تذهب، وأربع دعوات متطابقة تعني أنه لا توجد دعوة. وتقول للقارئ إن الصفحة لم تقرر ما المهم.
+**الإصلاح:** فعل أساسي واحد لكل شاشة، وسمِّ كل رابط بوجهته: "اقرأ توثيق التصدير"، "شاهد شبكة الإطارات"، "افتح أداة القص". والرابط الثانوي يمكن أن يكون هادئا، لكنه يقول أين يذهب.
 
-## 13. An icon in a rounded square above every heading
+## 13. أيقونة في مربع مستدير فوق كل عنوان
 
-**What you see:** a 48px tile with a gradient, a white glyph, 12px radius, sitting above every section heading on the page.
-**Why it reads machine-made:** it is decoration pretending to be structure. It carries no information, it repeats the same visual weight at every level, and it is the most copied element of the last five years.
-**The fix:** delete it. If the section needs to be identified, the heading does that. If the page needs rhythm, use space and one accent line, not a row of tiles.
+**ما تراه:** مربع 48 بكسل بتدرج، ورمز أبيض، واستدارة 12، فوق كل عنوان قسم في الصفحة.
+**لماذا تُقرأ مصنوعة آليا:** زخرفة تتنكر في هيئة بنية. لا تحمل معلومة، وتكرر الوزن البصري نفسه في كل مستوى، وهي أكثر عنصر منسوخ في السنوات الخمس الأخيرة.
+**الإصلاح:** احذفها. إن احتاج القسم تعريفا فالعنوان يكفي. وإن احتاجت الصفحة إيقاعا، فاستخدم المساحة وخطا واحدا صارخا، لا صفا من المربعات.
 
-## 14. Glow on everything
+## 14. توهج على كل شيء
 
-**What you see:** a neon border on the cards, a glow on the buttons, a glow under the headings, a glow on the nav.
-**Why it reads machine-made:** when everything is lit, nothing is. The eye has no focal point, and the page looks like a settings panel with every effect switched on.
-**The fix:** one lit thing. The object, or the primary action, not both. Everywhere else, a border at 8% and a matte surface.
+**ما تراه:** إطار نيون على البطاقات، وتوهج على الأزرار، وتوهج تحت العناوين، وتوهج على الشريط.
+**لماذا تُقرأ مصنوعة آليا:** حين يكون كل شيء مضاء، لا شيء مضاء. لا نقطة بؤرة للعين، والصفحة تبدو لوحة إعدادات وكل مؤثراتها مشتعلة.
+**الإصلاح:** شيء واحد مضاء. الجسم، أو الفعل الأساسي، لا الاثنان. وفي كل مكان آخر، إطار 8% وسطح مصنفر.
 
-## 15. A hero that fills the screen with nothing in it
+## 15. واجهة تملأ الشاشة ولا شيء فيها
 
-**What you see:** a full viewport height hero with a heading, a subheading, a button, and 60% empty space below it.
-**Why it reads machine-made:** the emptiness is the layout's default, not a decision. It also hides the page's best argument below the fold on a laptop.
-**The fix:** fill the first screen with one real thing: the product, a screenshot, an object, a demo. If the hero is text only, let it be shorter than the viewport so the next section shows.
+**ما تراه:** واجهة بارتفاع الشاشة كاملة، فيها عنوان وسطر تحته وزر، ثم 60% فراغ.
+**لماذا تُقرأ مصنوعة آليا:** الفراغ هو افتراضي التخطيط، لا قرار. وهو يخفي أقوى حجة في الصفحة تحت الطية على حاسوب محمول.
+**الإصلاح:** املأ الشاشة الأولى بشيء حقيقي: المنتج، أو لقطة، أو جسم، أو عرض حي. وإن كانت الواجهة نصا فقط، فلتكن أقصر من الشاشة ليظهر القسم التالي.
 
-## 16. An animation on every element
+## 16. حركة على كل عنصر
 
-**What you see:** every section fades up, every card staggers, the heading slides, the images zoom, and the page takes four seconds to become readable.
-**Why it reads machine-made:** motion applied uniformly is motion applied without a reason. It also makes the page feel slow, because the reader waits for the design to finish.
-**The fix:** one motion idea, on the thing that deserves it. Everything else appears. Keep the reveal under 600ms, and give the reader the content immediately under reduced motion.
+**ما تراه:** كل قسم يصعد بتلاشي، وكل بطاقة تتتابع، والعنوان ينزلق، والصور تتقرب، والصفحة تحتاج أربع ثوان لتصير مقروءة.
+**لماذا تُقرأ مصنوعة آليا:** الحركة المطبقة على كل شيء حركة بلا سبب. وهي تجعل الصفحة تبدو بطيئة، لأن القارئ ينتظر التصميم لينتهي.
+**الإصلاح:** فكرة حركة واحدة، على الشيء الذي يستحقها. وكل ما عداها يظهر. أبقِ الظهور تحت 600 مللي ثانية، وأعط القارئ المحتوى فورا عند تقليل الحركة.
 
-## 17. 01, 02, 03 with no sequence
+## 17. 01 و02 و03 بلا تسلسل
 
-**What you see:** three steps, numbered, where the numbers are the only thing that makes them a sequence, and any order would do.
-**Why it reads machine-made:** the numbering is a design device, not information. If the steps can be reordered without consequence, they are not steps.
-**The fix:** number only what has an order. If the three items are parallel, drop the numbers and let the layout say they are parallel.
+**ما تراه:** ثلاث خطوات مرقمة، والأرقام هي الشيء الوحيد الذي يجعلها تسلسلا، وأي ترتيب يصلح.
+**لماذا تُقرأ مصنوعة آليا:** الترقيم أداة تصميم لا معلومة. وإن كان يمكن إعادة ترتيب الخطوات بلا أثر، فهي ليست خطوات.
+**الإصلاح:** رقّم ما له ترتيب فقط. وإن كانت الثلاث متوازية، فاحذف الأرقام ودع التخطيط يقول إنها متوازية.
 
-## 18. A footer of links to nowhere
+## 18. تذييل بروابط إلى لا مكان
 
-**What you see:** four columns: Product, Company, Resources, Legal, each with five links, three of which go to the same page or to `#`.
-**Why it reads machine-made:** the footer is the last thing anyone reads, and it is full of placeholders. It is also the cheapest place to look finished and the most obvious when it is not.
-**The fix:** fewer links, all real. If a page does not exist, do not link to it. A short footer with three real links looks more finished than a long one with fifteen fake ones.
+**ما تراه:** أربعة أعمدة: المنتج، والشركة، والموارد، والقانوني، في كل واحد خمسة روابط، ثلاثة منها إلى الصفحة نفسها أو إلى `#`.
+**لماذا تُقرأ مصنوعة آليا:** التذييل آخر ما يقرأه أحد، وهو مليء بالنصوص البديلة. وهو أيضا أرخص مكان لتبدو منتهيا، وأوضحها حين لا تكون.
+**الإصلاح:** روابط أقل، وكلها حقيقية. إن لم توجد الصفحة فلا تربط إليها. تذييل قصير بثلاثة روابط حقيقية يبدو أنضج من طويل بخمسة عشر رابطا مزيفا.
 
-## 19. One word in the headline in another colour
+## 19. كلمة في العنوان بلون آخر
 
-**What you see:** a headline in white with the last word in the accent colour, or in italic, or with a highlight behind it.
-**Why it reads machine-made:** it is the most repeated headline treatment of the last few years, and it does the work that the sentence should be doing. If a word needs colour to matter, the sentence is not carrying its own weight.
-**The fix:** let the whole headline be one colour and one weight, and write a line that lands without help. If one word genuinely deserves the emphasis, take the size up or give the word its own line.
+**ما تراه:** عنوان أبيض وكلمته الأخيرة بلون صارخ، أو مائلة، أو بخلفية تحديد.
+**لماذا تُقرأ مصنوعة آليا:** أكثر معالجة عنوان تكررت في السنوات الأخيرة، وهي تقوم بالعمل الذي يجب أن تقوم به الجملة. وإن كانت كلمة تحتاج لونا لتهُم، فالجملة لا تحمل نفسها.
+**الإصلاح:** دع العنوان كله بلون واحد ووزن واحد، واكتب سطرا يصل بلا مساعدة. وإن استحقت كلمة تأكيدا حقا، فارفع حجمها أو أعطها سطرها.
 
-## 20. An all-caps label above every heading
+## 20. سطر علوي بأحرف كبيرة فوق كل عنوان
 
-**What you see:** a tracked-out, uppercase, 12px line over each section: ABOUT, SERVICES, THE PROCESS.
-**Why it reads machine-made:** it appears on every generated page regardless of subject, it adds a second heading that says less than the first, and the tracking is the same 0.2em every time.
-**The fix:** delete it, or use the space for a real line of information in sentence case. If the page needs a running structure, the headings already are one.
+**ما تراه:** سطر 12 بكسل بأحرف كبيرة متباعدة فوق كل قسم: من نحن، الخدمات، الطريقة.
+**لماذا تُقرأ مصنوعة آليا:** يظهر على كل صفحة مولدة مهما كان الموضوع، ويضيف عنوانا ثانيا يقول أقل من الأول، والتباعد 0.2em في كل مرة. والعربية لا تعرف الأحرف الكبيرة أصلا، فتظهر النسخة العربية منه مكسورة أو بتباعد يقطع الوصلات.
+**الإصلاح:** احذفه، أو استخدم المساحة لسطر معلومة حقيقي. وإن احتاجت الصفحة بنية جارية، فالعناوين هي البنية.
 
-## 21. A row of small facts joined with middle dots
+## 21. صف حقائق صغيرة تفصلها نقاط
 
-**What you see:** "Fast, reliable and secure, made for teams of every size" set as three fragments separated by dots.
-**Why it reads machine-made:** it is a decorative format applied to unrelated facts, it reads like a menu of features rather than a sentence, and the separator does the work a space should do.
-**The fix:** write one real sentence, or set the facts apart with space and let them be read as three separate things. If they are a list, make them a list.
+**ما تراه:** "سريع وموثوق وآمن، لكل الفرق" مكتوبة كثلاث شذرات بينها نقاط.
+**لماذا تُقرأ مصنوعة آليا:** صيغة زخرفية مطبقة على حقائق غير مترابطة، تُقرأ قائمة ميزات لا جملة، والفاصل يقوم بعمل المسافة.
+**الإصلاح:** اكتب جملة حقيقية، أو افصل الحقائق بالمساحة ودعها تُقرأ ثلاثة أشياء. وإن كانت قائمة، فاجعلها قائمة.
 
-## 22. Monospace for every small label
+## 22. خط أحادي المسافة لكل تسمية صغيرة
 
-**What you see:** every eyebrow, every caption, every number, every button label in a mono face, because it "feels technical".
-**Why it reads machine-made:** mono is a signal with a specific meaning, and when it is used for everything the signal means nothing. It also sets wider, so the labels start to crowd the layout.
-**The fix:** one family for text, with tabular figures where numbers align. Mono only for code, and for a number that is being compared with another number.
+**ما تراه:** كل سطر علوي، وكل تعليق، وكل رقم، وكل زر بخط أحادي، لأنه "يبدو تقنيا".
+**لماذا تُقرأ مصنوعة آليا:** الأحادي إشارة لها معنى محدد، وحين يُستخدم لكل شيء تصير الإشارة بلا معنى. وهو أعرض، فتبدأ التسميات بمزاحمة التخطيط. والعربية بلا خط أحادي معتمد تخسر تعليم الأرقام والتواريخ التي وُجد من أجلها.
+**الإصلاح:** عائلة واحدة للنص، بأرقام جدولية حيث تصطف الأرقام. والأحادي للكود فقط، ولرقم يُقارن برقم آخر.
 
-## 23. A near-black page with one bright accent
+## 23. صفحة شبه سوداء بلون صارخ واحد
 
-**What you see:** a #0a0a0a background, one acid green or vermilion accent, and a glow behind the headline.
-**Why it reads machine-made:** it is the house style of a whole generation of generated pages, and it appears on a coffee brand and a database tool alike. It is a choice that was never made.
-**The fix:** decide the mode from the subject and the audience, not from the trend. If the page is dark, let the dark have a temperature: a warm dark and a cool dark are different rooms.
+**ما تراه:** خلفية #0a0a0a، ولون أخضر حامض أو قرمزي، وتوهج خلف العنوان.
+**لماذا تُقرأ مصنوعة آليا:** أسلوب بيت لجيل كامل من الصفحات المولدة، ويظهر على علامة قهوة وأداة قواعد بيانات بالسواء. اختيار لم يُتخذ.
+**الإصلاح:** قرر الوضع من الموضوع والجمهور، لا من الموجة. وإن كانت الصفحة غامقة، فاجعل للغامق حرارة: الغامق الدافئ والغامق البارد غرفتان مختلفتان.
 
-## 24. An arrow after every link
+## 24. سهم بعد كل رابط
 
-**What you see:** "Learn more →", "Read the docs →", "Get started →", on every link on the page.
-**Why it reads machine-made:** the arrow is added to signal movement that the link already implies, and repeated on every link it stops meaning anything.
-**The fix:** one arrow, on the one link that leaves the page or moves the person forward. Everywhere else, the words are enough.
+**ما تراه:** "اعرف المزيد ←"، "اقرأ التوثيق ←"، "ابدأ ←"، على كل رابط في الصفحة.
+**لماذا تُقرأ مصنوعة آليا:** السهم يُضاف ليدل على حركة يفترضها الرابط أصلا، ومكررا على كل رابط يكف عن أن يعني شيئا. وفي العربية يزيد الطين أن اتجاهه يُقلب: سهم إلى اليسار في نص عربي قد يُقرأ رجوعا لا تقدما.
+**الإصلاح:** سهم واحد، على الرابط الوحيد الذي يخرج من الصفحة أو يقدم الشخص. وفي كل مكان آخر، الكلمات تكفي.
 
-## The order to fix a page that already looks like this
+## أعطال لا تظهر إلا في العربية
 
-1. **The heading.** Make it say what the thing does. This single change removes the strongest signal.
-2. **The proof.** Replace one invented number or testimonial with something real: a screenshot, an output, a spec.
-3. **The decoration.** Delete the icon tiles, the extra gradients, the glow on everything. Count what is left.
-4. **The spacing.** One unit, two gaps, one section that breathes more than the others.
-5. **The colour.** One accent, used once.
-6. **The motion.** Keep one thing, delete the rest.
-7. **Screenshot it again and squint.** If it now has a shape rather than a stack of boxes, the page is on its way.
+- **الخط الافتراضي.** Cairo أو Almarai في كل صفحة عربية هو نفس عطل "الخط الافتراضي" في اللاتيني: الاختيار لم يُتخذ، والصفحة تحمل صوت كل صفحة عربية أخرى. اختر خطين يتخالفان بقصد.
+- **التباعد بين الحروف.** أي `letter-spacing` على العربية يقطع الوصلات. العنوان المتباعد الذي يبدو أنيقا في اللاتيني يصير كلمات مقطعة.
+- **الأرقام المخلوطة.** ١٢٣ و123 في الجدول نفسه، أو عربية هندية في السعر ولاتينية في التاريخ. قرر مرّة، والتزم في الصفحة كلها.
+- **المائل المزيّف.** `font-style: italic` على العربية ميل اصطناعي يكسر الحرف. التأكيد بالوزن أو اللون.
+- **الكشيدة للتمديد.** صالحة لعنوان عرض واحد في خط يدعمها، وفي المتن والواجهة تبدو عطلا في العرض.
+- **الأيقونات غير المعكوسة.** سهم الرجوع وسهم التقدم والعلامة الصح تحتاج قلبا في RTL، والشعار والساعة وأزرار الوسائط لا تحتاج.
+
+## ترتيب إصلاح صفحة صارت هكذا
+
+1. **العنوان.** اجعله يقول ما يفعله الشيء. هذا التغيير وحده يزيل أقوى إشارة.
+2. **الدليل.** استبدل رقما أو شهادة مختلقة بشيء حقيقي: لقطة، أو ناتج، أو مواصفة.
+3. **الزخرفة.** احذف مربعات الأيقونات والتدرجات الزائدة والتوهج على كل شيء. عدّ ما بقي.
+4. **المسافات.** وحدة واحدة، وفراغان، وقسم واحد يتنفس أكثر من غيره.
+5. **اللون.** لون صارخ واحد، يُستخدم مرة.
+6. **الحركة.** أبقِ شيئا واحدا، واحذف الباقي.
+7. **صوّرها مرة أخرى وحدّق.** إن صار لها شكل بدل رصف صناديق، فالصفحة في طريقها.

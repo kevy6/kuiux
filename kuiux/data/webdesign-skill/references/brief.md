@@ -1,128 +1,128 @@
-# The brief, and the decisions it makes
+# الملخص، والقرارات التي يتخذها
 
-This is the front door. Someone hands over a logo, a name and one sentence, and the page has to come out of that. This file is how the rest gets decided, in order, with a reason for each choice that can be shown before a line of code is written.
+هذا هو المدخل. يأتيك شعار واسم وجملة واحدة، ومنها تخرج الصفحة. وهذا الملف يشرح كيف يُقرَّر الباقي، بالترتيب، مع سبب لكل اختيار تستطيع أن تعرضه قبل أن تكتب سطر كود.
 
-## What to ask for
+## ما تطلبه
 
-Seven things, in one message, not seven messages.
+سبعة أشياء، في رسالة واحدة، لا في سبع.
 
-1. **The logo.** A file, a link, or "I don't have one". A PNG with transparency is ideal. A screenshot is workable. A description is not a logo.
-2. **The name**, exactly as it is written, including capitalisation and any non-Latin script. Ask whether it is one word or two, and whether it is ever shortened.
-3. **What the thing is**, in one sentence, in their words. Their words, not yours.
-4. **Who it is for.** One group is enough. "Game developers who draw pixel art" is a group. "Everyone" is not.
-5. **The one action** the page should produce. Open the app, book a call, buy, download, read. One.
-6. **Any colours they already use**, as hex values, a brand guide, or a screenshot of something they like. If they have none, say that is fine.
-7. **A page or an interface.** A page is something to read. An interface is something to use. The two have different first screens.
+1. **الشعار.** ملف، أو رابط، أو "لا أملك واحدا". PNG بخلفية شفافة هو الأفضل. ولقطة شاشة تصلح. والوصف ليس شعارا.
+2. **الاسم** كما يُكتب بالضبط، بحروفه وحركاته إن وُجدت، وبأي كتابة غير لاتينية. اسأل: كلمة واحدة أم كلمتان، وهل يُختصر أحيانا.
+3. **ما هو الشيء**، في جملة واحدة، بكلماته هو. بكلماته، لا بكلماتك.
+4. **لمن.** مجموعة واحدة تكفي. "مطورو ألعاب يرسمون فن البكسل" مجموعة. و"الجميع" ليست مجموعة.
+5. **الفعل الواحد** الذي تنتجه الصفحة. افتح التطبيق، احجز مكالمة، اشترِ، نزّل، اقرأ. واحد.
+6. **أي ألوان يستخدمها بالفعل**، كقيم سداسية، أو دليل علامة، أو لقطة لشيء يعجبه. وإن لم يكن لديه، فقل إن هذا لا يضر.
+7. **صفحة أم واجهة.** الصفحة شيء يُقرأ، والواجهة شيء يُستخدم، ولكل منهما شاشة أولى مختلفة.
 
-Then one line: "Anything you leave out, I will decide and show you before I build."
+ثم سطر واحد: "أي شيء تتركه، سأقرره وأعرضه عليك قبل أن أبني."
 
-Do not ask about devices, breakpoints, or whether they want a mobile version. The page responds at 360, 768, 1024 and 1440 because that is the job, and asking makes it sound like an option.
+لا تسأل عن الأجهزة ولا عن نقاط الانكسار ولا عن نسخة للموبايل. الصفحة تتجاوب على 360 و768 و1024 و1440 لأن هذا هو العمل، والسؤال عنها يجعلها تبدو خيارا.
 
-If they answer two of the seven, that is enough to start. Do not send a second round of questions for the rest.
+إن أجاب عن اثنين من السبعة، فهذا يكفي للبدء. لا ترسل جولة أسئلة ثانية للباقي.
 
-## When the answer is "you decide"
+## حين يكون الجواب "أنت قرر"
 
-- **Choose, state the choice with its reason, and move on.** A wrong-but-stated choice is easy to correct; a question back is a delay.
-- **Never ask the same thing twice.** If it was not answered, it was delegated.
-- **Mark every assumption** in the note and in a comment beside the code that depends on it.
-- **If two directions are genuinely equal**, build the one that is more specific to the subject and say what the other was in one line.
+- **قرر، واذكر قرارك بسببه، وامض.** قرار خاطئ معلن يُصحح بسهولة، وسؤال راجع تأخير.
+- **لا تسأل الشيء نفسه مرتين.** إن لم يُجب، فقد فوّض.
+- **علّم كل افتراض** في الرسالة، وفي تعليق بجانب الكود الذي يعتمد عليه.
+- **إن كان الاتجاهان متساويين حقا**، فابنِ الأكثر خصوصية للموضوع، وقل في سطر ما كان الآخر.
 
-## The note, before the build
+## الرسالة، قبل البناء
 
-Seven fields and one closing offer, sent to the person, before any code. It is short because it has to be read.
+سبعة حقول وعرض ختامي، تُرسل إلى صاحب المشروع قبل أي كود. قصيرة لأنها يجب أن تُقرأ.
 
 ```
-Direction: <one sentence on the idea, in plain words>
-Mode: dark, because <one line>  (or light, because ...)
-Palette: paper #.., ink #.., surface #.., muted #.., accent #..
-Type: <display> for headings and <text> for body, because <one line>
-Layout: <what the first screen is, in one line>
-Motion: <the one effect, and when it happens>
-I assumed: <anything invented, listed plainly>
-Change any line and I will rebuild on it.
+الاتجاه: <جملة واحدة عن الفكرة، بكلمات عادية>
+الوضع: غامق، لأن <سطر واحد>  (أو فاتح، لأن ...)
+اللوحة: ورق #..، حبر #..، سطح #..، هادئ #..، صارخ #..
+الخط: <العرض> للعناوين و<النص> للمتن، لأن <سطر واحد>
+التخطيط: <ما هي الشاشة الأولى، في سطر>
+الحركة: <التأثير الواحد، ومتى يحدث>
+افترضت: <كل ما اختلقته، مذكورا بوضوح>
+غيّر أي سطر وأعيد البناء عليه.
 ```
 
-That last line matters. It turns a decision into an offer.
+السطر الأخير هو المهم. يحوّل قرارا إلى عرض.
 
-## The decision tables
+## جداول القرار
 
-### The logo decides the palette
+### الشعار يقرر اللوحة
 
-Read the logo before you read anything else: how many colours, how heavy, how much space it needs, and what it cannot survive.
+اقرأ الشعار قبل أي شيء آخر: كم لونا فيه، وكم هو ثقيل، وكم مساحة يحتاج، وما الذي لا يتحمله.
 
-- **One colour logo.** That colour is the accent. It is not the background and not the text colour. Take it at full strength for one job, and build the rest of the palette around it.
-- **Full colour logo.** Take its least saturated colour as the surface, its most saturated as the accent, and leave the logo itself untouched.
-- **Dark logo on light.** The page can be light, and probably should be: a dark mark on a dark page needs a box drawn around it, and a box around a logo is a failure.
-- **Light logo on dark.** The page can be dark. Check the logo on the actual background colour at the actual size, not on a swatch.
-- **Neutral logo, black or white.** The subject decides the mode, not the logo.
-- **Tightly tracked wordmark.** Set the display type tighter than default. **Wide wordmark.** Do not add tracking to the body text to match it; set the display wide and leave the body alone.
-- **Geometric mark.** Avoid a display face with round, organic forms. **Round mark.** Avoid a strictly geometric face. The mark and the type should not argue.
-- **Never** recolour the logo, put it in a box, add a glow, or stretch it. It sits on a surface that suits it, in one composition.
+- **شعار بلون واحد.** ذلك اللون هو الصارخ. ليس الخلفية وليس لون النص. خذه بكامل قوته لوظيفة واحدة، وابنِ بقية اللوحة حوله.
+- **شعار متعدد الألوان.** خذ أقل ألوانه تشبعا للسطح، وأكثرها تشبعا للصارخ، واترك الشعار نفسه كما هو.
+- **شعار غامق على فاتح.** يمكن أن تكون الصفحة فاتحة، ويجب في الغالب: العلامة الغامقة على صفحة غامقة تحتاج مربعا حولها، والمربع حول الشعار عطل.
+- **شعار فاتح على غامق.** يمكن أن تكون الصفحة غامقة. افحص الشعار على لون الخلفية الفعلي وبالحجم الفعلي، لا على عينة لون.
+- **شعار محايد، أسود أو أبيض.** الموضوع يقرر الوضع، لا الشعار.
+- **اسم متقارب الحروف.** اضبط خط العرض أضيق من الافتراضي. **اسم متباعد.** لا تضف تباعدا لنص المتن ليطابقه؛ وسّع العرض واترك المتن.
+- **علامة هندسية.** تجنّب خط عرض ذا أشكال دائرية عضوية. **علامة دائرية.** تجنّب خطا هندسيا صارما. لا يجب أن يتخاصم الشعار والخط.
+- **لا** تعِد تلوين الشعار، ولا تضعه في مربع، ولا تضف له توهجا، ولا تمططه. يجلس على سطح يناسبه، في تكوين واحد.
 
-### The subject and the audience decide dark or light
+### الموضوع والجمهور يقرران غامق أم فاتح
 
-- **Dark** when the product is used in a focused workspace at night, when the object on screen emits light, or when the audience is technical and expects it: developer tools, media players, trading, game engines, anything with a canvas.
-- **Light** when the product is a document, a publication, a marketplace, a physical object, or a tool used in daylight, and when the audience is not technical.
-- **When the subject has a physical artifact**, follow the material. Paper is light. Screens are dark. Fabric, wood and stone are warm and matte.
-- **When the person has no opinion**, choose the one their competitors do not use. A category where every site is dark is a category where a light page is memorable.
-- State the reason in one line. "Dark, because the tool is a canvas and the work happens at night" is a reason. "Dark, because it looks modern" is not.
+- **غامق** حين يُستخدم المنتج في مساحة عمل مركزة ليلا، أو حين يُصدر الجسم الموجود على الشاشة ضوءا، أو حين يكون الجمهور تقنيا ويتوقعه: أدوات المطورين، ومشغلات الوسائط، والتداول، ومحركات الألعاب، وكل ما فيه لوحة رسم.
+- **فاتح** حين يكون المنتج وثيقة أو منشورا أو سوقا أو شيئا ماديا، أو أداة تُستخدم في النهار، وحين لا يكون الجمهور تقنيا.
+- **حين يكون للموضوع أثر مادي**، فاتبع المادة. الورق فاتح. الشاشات غامقة. القماش والخشب والحجر دافئة ومصنفرة.
+- **حين لا يكون لصاحب المشروع رأي**، اختر ما لا يختاره منافسوه. مجال كل مواقع فيه غامقة هو مجال تكون فيه الصفحة الفاتحة لا تُنسى.
+- اذكر السبب في سطر. "غامق، لأن الأداة لوحة رسم والعمل يحدث ليلا" سبب. و"غامق، لأنه يبدو حديثا" ليس سببا.
 
-### The brand's character decides the type
+### طابع العلامة يقرر الخط
 
-| Character | Display | Text | Avoid |
+بالعربية أولا:
+
+| الطابع | العرض | النص | ما يُتجنب |
 | --- | --- | --- | --- |
-| Precise, technical | Bricolage Grotesque, Space Grotesk | Inter | a decorative serif |
-| Editorial, literary | Instrument Serif, Newsreader | Newsreader | a geometric sans display |
-| Warm, human | Fraunces, DM Sans | DM Sans | a cold grotesque |
-| Quiet, expensive | Instrument Serif | Inter at 300 to 400 | a bold geometric display |
-| Playful, game-like | Bricolage Grotesque | Inter | a corporate sans |
-| Institutional, careful | Newsreader | Inter | a display face with a strong personality |
+| دقيق، تقني | Alexandria، IBM Plex Sans Arabic | IBM Plex Sans Arabic | خط نسخ للعناوين |
+| تحريري، أدبي | Amiri | Noto Naskh Arabic | خط عرض هندسي |
+| دافئ، إنساني | Tajawal، El Messiri | Almarai | خط قاس بلا شخصية |
+| هادئ، غالٍ | Amiri بوزن واحد | Noto Naskh Arabic | خط عرض ثقيل |
+| مرح، هندسي | Reem Kufi | Tajawal | خط مؤسسي |
+| مؤسسي، حذر | Cairo | Cairo | خط عرض بشخصية قوية |
 
-Arabic, in the same order:
+وللصفحات ثنائية اللغة، حين تحتاج لاتينيا بجانب العربية:
 
-| Character | Display | Text |
+| الطابع | العرض | النص |
 | --- | --- | --- |
-| Precise, technical | Alexandria, IBM Plex Sans Arabic | IBM Plex Sans Arabic |
-| Editorial, literary | Amiri | Noto Naskh Arabic |
-| Warm, human | Tajawal, El Messiri | Almarai |
-| Quiet, expensive | Amiri at one weight | Noto Naskh Arabic |
-| Playful, geometric | Reem Kufi | Tajawal |
-| Institutional | Cairo | Cairo |
+| دقيق، تقني | Bricolage Grotesque، Space Grotesk | Inter |
+| تحريري، أدبي | Instrument Serif | Newsreader |
+| دافئ، إنساني | Fraunces | DM Sans |
+| هادئ، غالٍ | Instrument Serif | Inter بوزن 300 إلى 400 |
 
-Two families, three at most with a mono for code. `fonts.md` has the full shortlist, the pairing rules and the licensing.
+عائلتان، وثلاث عند وجود خط أحادي للكود. و`fonts.md` فيه القائمة الكاملة وقواعد المزاوجة والترخيص.
 
-### The amount of content decides the layout
+### كمية المحتوى تقرر التخطيط
 
-- **One message and one action.** A single column, generous, no cards. The type is the design.
-- **Three to five short facts.** A split first screen: the argument on one side, the object or the screen on the other.
-- **Long-form reading.** A measure column with a margin for notes, not a wide page with a narrow paragraph lost in it.
-- **Many comparable items.** A table or a list. Not a grid of cards; cards are for things that are not comparable.
-- **A product with screens.** The screen is the first screen. Crop it, do not frame it in a laptop.
-- **Nothing but a name and a logo.** A typographic first screen. No illustration, no stock photograph, no abstract shape standing in for the product.
+- **رسالة واحدة وفعل واحد.** عمود واحد، بسخاء، بلا بطاقات. الخط هو التصميم.
+- **ثلاث إلى خمس حقائق قصيرة.** شاشة أولى منقسمة: الحجة في جهة، والجسم أو الشاشة في الجهة الأخرى.
+- **قراءة طويلة.** عمود قياس مع هامش للملاحظات، لا صفحة عريضة وفقرة ضيقة تائهة فيها.
+- **عناصر كثيرة تُقارن.** جدول أو قائمة. لا شبكة بطاقات؛ البطاقات لغير القابل للمقارنة.
+- **منتج له شاشات.** الشاشة هي الشاشة الأولى. اقصصها، ولا تؤطرها في حاسوب.
+- **لا شيء غير اسم وشعار.** شاشة أولى خطية. لا رسم، ولا صورة جاهزة، ولا شكل مجرد يقوم مقام المنتج.
 
-### The product decides the motion
+### المنتج يقرر الحركة
 
-- **A tool that does something.** Show the doing: a cut, a drag, a play, a snap into place. One moment, on load or on scroll.
-- **A publication.** Motion for reading only: a reveal, no parallax, nothing that moves while the eye is on a line.
-- **A physical product.** Light and material: a slow drift, a shadow that shifts, a highlight that travels. No bounce.
-- **A service or an agency.** Restraint. Hover states, one entrance, nothing else.
-- **Nothing loops forever** unless the product itself loops. A looping animation on a static product is decoration with a battery cost.
+- **أداة تفعل شيئا.** أظهر الفعل: قص، سحب، تشغيل، استقرار في مكانه. لحظة واحدة، عند التحميل أو عند التمرير.
+- **منشور.** حركة للقراءة فقط: ظهور، بلا بارالاكس، ولا شيء يتحرك والعين على سطر.
+- **منتج مادي.** ضوء ومادة: انزلاق بطيء، وظل يتغير، ولمعة تعبر. بلا ارتداد.
+- **خدمة أو وكالة.** ضبط. حالات تحويم، ودخول واحد، ولا شيء آخر.
+- **لا شيء يدور إلى الأبد** إلا إذا كان المنتج نفسه يدور. حركة دائمة على منتج ثابت زخرفة بتكلفة بطارية.
 
-### The logo in the layout
+### الشعار في التخطيط
 
-- **Where.** Top left on a page. Centred on a poster or a cover. In the footer on a document. Never in three places.
-- **How big.** In a navigation bar, the logo's cap height is about 1.2 times the body text's. On a cover, it can be as tall as the headline's cap height. If it needs a box to be visible, the surface is wrong.
-- **Clear space.** At least the height of the mark's counter on every side, and more in a corner.
-- **Colour.** Keep it. On a surface that clashes, use a single colour version (ink or paper), never a tint, and never a gradient.
+- **أين.** أعلى اليمين في صفحة عربية (بداية القراءة)، وفي وسط ملصق أو غلاف، وفي تذييل وثيقة. ولا في ثلاثة أماكن.
+- **كم حجمه.** في شريط تنقل، ارتفاع حروف الشعار نحو 1.2 من نص المتن. وعلى غلاف، يمكن أن يساوي ارتفاع حروف العنوان. وإن احتاج مربعا ليُرى، فالسطح خاطئ.
+- **المساحة الخالية.** ارتفاع الفراغ داخل العلامة على كل جهة على الأقل، وأكثر في الزاوية.
+- **اللون.** اتركه. وعلى سطح يتضارب، استخدم نسخة بلون واحد (حبر أو ورق)، لا تدرجا ولا صبغة.
 
-## Write it down in the project
+## اكتب القرارات في المشروع
 
-When the decisions are made, put them in a `design.md` at the project root: the palette with roles, the type scale with real sizes, the spacing unit and the two gaps, the radius and border, the shadow recipe, the one motion, and the note above.
+حين تُتخذ القرارات، ضعها في `design.md` في جذر المشروع: اللوحة بأدوارها، ومقياس الخط بأحجام حقيقية، ووحدة المسافات والفراغين، والاستدارة والإطار، ووصفة الظل، والحركة الواحدة، والرسالة أعلاه.
 
-The next person, and the next session, reads that file instead of guessing. It is also the fastest way to notice when a build has drifted from the plan.
+القارئ التالي، والجلسة التالية، يقرأ ذلك الملف بدل أن يخمّن. وهو أيضا أسرع طريق لملاحظة أن البناء ابتعد عن الخطة.
 
-## When the person gives nothing at all
+## حين لا يعطي صاحب المشروع شيئا
 
-Say this, once: "I will build it dark, with Bricolage Grotesque and Inter, an accent taken from your logo, and one reveal on load. Tell me if any of that is wrong."
+قل هذا مرة واحدة: "سأبنيه غامقا، بخط Amiri للعناوين وIBM Plex Sans Arabic للمتن، ولون صارخ مأخوذ من شعارك، وظهور واحد عند التحميل. قل لي إن كان في ذلك خطأ."
 
-Then build it. Assumptions that are stated are cheap to change and expensive to hide.
+ثم ابنِه. الافتراضات المعلنة رخيصة التغيير، ومكلفة الإخفاء.

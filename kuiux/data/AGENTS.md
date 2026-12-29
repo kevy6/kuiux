@@ -2,22 +2,20 @@
 
 Before writing layout, type, colour, motion or component code in this project, read `webdesign-skill/SKILL.md`. The short version:
 
-1. **Look before you build.** Three references minimum, deconstructed into numbers before any code.
-2. **Two lanes: study, or reuse. Never a mix.** Study lane: deconstruct and rebuild the technique, take no code and no asset. Reuse lane: only with an explicit licence, credit kept, licence recorded.
-3. **Screenshot it, then look at it.** Render at 360, 768, 1024 and 1440, and look at all four before saying done.
-4. **One effect, done properly.** One motion idea with correct easing and timing. Delete the other four.
-5. **No invented content.** No invented numbers, logos, testimonials, names or placeholders.
-6. **It has to run on a weak phone.** Smooth on a mid-range phone without deleting what made the page worth looking at.
+1. **انظر قبل أن تبني.** ثلاثة مراجع عربية، مفككة إلى أرقام قبل أي كود.
+2. **مسارَان: الدراسة أو إعادة الاستخدام، ولا خلط بينهما.** مسار الدراسة: فكّك وأعد البناء، بلا كود ولا أصل. مسار إعادة الاستخدام: برخصة صريحة، والحق محفوظ، والرخصة مسجلة.
+3. **صوّرها ثم انظر إليها.** صوّر على 360 و768 و1024 و1440، وانظر إلى الأربعة قبل أن تقول انتهت.
+4. **تأثير واحد، متقن.** فكرة حركة واحدة بمنحنى صحيح وتوقيت صحيح. احذف الأربع الأخرى.
+5. **لا محتوى مُختلق.** لا أرقام ولا شعارات ولا شهادات ولا أسماء ولا نصوص بديلة مُختلقة.
+6. **تعمل على هاتف ضعيف.** سلسة على هاتف متوسط بلا حذف ما جعل الصفحة تستحق النظر.
 
 ## The two lanes
 
-The test that separates them: if you cannot point at a licence line for the thing you took, it was the study lane, and the code has to be yours.
+الفحص الذي يفصل بينهما: إن لم تستطع أن تشير إلى سطر رخصة في ما أخذته، فهو مسار الدراسة، والكود يجب أن يكون كودك.
 
 ## Widths
 
-- **Four widths, four compositions.** 360, 768, 1024, 1440. A single column at 1440 is a page that never used the screen; four columns at 360 is a page that never met a thumb. 1024 is a tablet held sideways and it is where a two column layout usually breaks, so it gets its own pass rather than being assumed from its neighbours.
-- **A section that only works at one width is not finished.** The wide version has to hold its measure and the narrow one has to hold its touch targets, and both are decisions.
-- **Touch has no hover.** Anything that appears on hover does not exist on a phone. The same content needs a visible state or a tap.
+
 
 ## Before you call it done
 

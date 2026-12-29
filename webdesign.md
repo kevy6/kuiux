@@ -1,118 +1,121 @@
 # Web design
 
-Build web pages that look like a careful designer made them. Read before writing layout, type, colour, motion or component code for a site, a landing page or a product screen.
+قواعد بناء واجهات عربية تُقرأ من اليمين إلى اليسار. تُقرأ قبل كتابة أي تخطيط أو خط أو لون أو حركة أو مكوّن لموقع أو صفحة هبوط أو شاشة منتج بالعربية.
 
 This is the portable version. The full version is a folder of files, and the detail lives there. If the place you are working can read files, read `webdesign-skill/SKILL.md` and the files in `webdesign-skill/references/` instead of this page. If it cannot, this page is enough to build a page that does not look machine-made.
 
 ## The six rules
 
-**1. Look before you build.**
-Three references minimum, from `references/where-to-look.md` or your own finds. For each one, fill the worksheet in `process.md`: the grid, the spacing unit and the two gaps, the real type sizes at phone and desktop, the palette with its roles, the radius, the shadow or glow values, and every motion with its trigger, duration, easing and stagger. Numbers. If you cannot fill the worksheet, you have not looked. Looking at ten sites and copying nothing specific is scrolling, not research.
+**1. انظر قبل أن تبني.**
+ثلاثة مراجع عربية على الأقل، من `references/where-to-look.md` أو من عندك. فكّك كل واحد بورقة `process.md`: الشبكة، ووحدة المسافات والفراغين، وأحجام الخط الحقيقية على الهاتف وعلى الشاشة الكبيرة، واللوحة بأدوارها، والاستدارة، وقيم الظل أو التوهج، وكل حركة مع مشغّلها ومدتها ومنحناها وتتابعها. أرقام. إن لم تستطع ملء الورقة فأنت لم تنظر. والنظر إلى عشرة مواقع دون أن تأخذ منها رقما واحدا تصفح، لا دراسة.
 
-**2. Two lanes: study, or reuse. Never a mix.**
+**2. مسارَان: الدراسة أو إعادة الاستخدام، ولا خلط بينهما.**
 
-*Study lane.* A professional site is material to learn from. Open it, deconstruct it with the worksheet in `process.md` (grid, spacing unit, real type sizes, palette, radius, shadow values, and every motion with its duration and easing), then rebuild the technique against this project's own content. Not one line of its code is taken and not one of its assets is downloaded.
+*مسار الدراسة.* الموقع العربي المحترف مادة تتعلم منها. افتحه، وفككه بورقة `process.md`، ثم أعد بناء التقنية على محتوى مشروعك. لا سطر من كوده يُؤخذ، ولا أصل من أصوله يُنزَّل.
 
-*Reuse lane.* A component, model, texture, icon or font that carries an explicit licence permitting reuse is fair game. Take it, keep the credit the licence asks for, and record the licence and the source in `LICENSES.md` in the project. `free-assets.md` has the sources that state a licence and the check that takes ten seconds.
+*مسار إعادة الاستخدام.* مكوّن أو نموذج أو خامة أو أيقونة أو خط يحمل رخصة صريحة تسمح بإعادة الاستخدام، فهذا حلال. خذه، واحفظ الحق الذي تطلبه الرخصة، وسجّل الرخصة والمصدر في `LICENSES.md` داخل المشروع. و`free-assets.md` فيه المصادر التي تذكر رخصتها والفحص الذي يستغرق عشر ثوان.
 
-The test that separates them: if you cannot point at a licence line for the thing you took, it was the study lane, and the code has to be yours.
+الفحص الذي يفصل بينهما: إن لم تستطع أن تشير إلى سطر رخصة في ما أخذته، فهو مسار الدراسة، والكود يجب أن يكون كودك.
 
-**3. Screenshot it, then look at it.**
-No image, no done. Render at four widths, 360, 768, 1024 and 1440, save the four images, and put them next to the reference. Not from memory, not from the code, not from what the layout was supposed to do. A layout you have not seen is a layout you do not know.
+**3. صوّرها ثم انظر إليها.**
+لا صورة، لا انتهاء. صوّر على أربعة عروض، 360 و768 و1024 و1440، واحفظ الصور الأربع وضعها بجانب المرجع. لا من الذاكرة، ولا من الكود، ولا مما كان يفترض أن يفعله التخطيط. تخطيط لم تره تخطيط لا تعرفه.
 
-A section that only works at one width is not finished. The wide screen has to hold its measure and the narrow one has to hold its touch targets, and both are design decisions rather than a scale factor.
+والصفحة العربية تُصوَّر بنص عربي حقيقي، لا بنص بديل. الكلمة العربية أطول من الإنجليزية في المتوسط، فزرٌّ يتسع لـ"حفظ" قد لا يتسع لـ"احفظ التغييرات" على 360.
 
-It sizes itself without being asked. Never ask the person about breakpoints, devices, or whether they want a mobile version. Responsive is the job: build all four, check all four, and do not raise the question.
+القسم الذي يعمل على عرض واحد لم ينته. العريض يحفظ طول السطر، والضيق يحفظ مساحة اللمس، وكلاهما قرار تصميم لا معامل تحجيم.
 
-**4. One effect, done properly.**
-One motion idea with correct easing, timing and restraint beats five that half work. If the page has a tilt card, a magnetic button, a scramble text, a parallax, a pointer blob and a marquee, delete four. Pick the one that carries the page's idea and spend the time on it.
+وهي تتجاوب دون أن تُسأل. لا تسأل صاحب المشروع عن نقاط الانكسار ولا عن الأجهزة ولا عن نسخة للموبايل. التجاوب هو العمل: ابنِ الأربعة، وافحص الأربعة، ولا تفتح السؤال.
 
-**5. No invented content.**
-No fake statistics, no invented client logos, no lorem ipsum, no placeholder names or avatars in anything delivered. If a number is unknown, leave it out or ask for it. An empty space is honest. A fake number is a lie in a nice font, and the person who publishes it is the one who looks careless.
+**4. تأثير واحد، متقن.**
+فكرة حركة واحدة بمنحنى صحيح وتوقيت صحيح وضبط نفسي تغلب خمسا نصف عاملة. إن كانت الصفحة فيها بطاقة مائلة وزر مغناطيسي ونص متبدل وبارالاكس وبقعة تتبع المؤشر وشريط متحرك، فاحذف أربعة. خذ الفكرة التي تحمل معنى الصفحة، وأنفق الوقت عليها.
 
-**6. It has to run on a weak phone.**
-Smooth scroll and smooth motion on a mid-range Android over a slow connection. Get there by fixing what is heavy (images, filters, shaders, fonts, layout thrash), not by deleting sections. Removing the part that made the page worth looking at is not a performance fix.
+**5. لا محتوى مُختلق.**
+لا إحصاءات ملفقة، ولا شعارات عملاء مخترعة، ولا نص بديل، ولا أسماء أو صور أشخاص وهمية في أي شيء يُسلَّم. إن كان الرقم مجهولا فاتركه أو اطلبه. الفراغ أمانة، والرقم المزيف كذبة بخط جميل، والذي ينشره هو الذي يبدو مهملا.
+
+**6. تعمل على هاتف ضعيف.**
+تمرير سلس وحركة سلسة على أندرويد متوسط على اتصال بطيء. والوصول إلى ذلك بإصلاح الثقيل (الصور، والفلاتر، والشيدرز، والخطوط، وإعادة التخطيط)، لا بحذف الأقسام. حذف الجزء الذي جعل الصفحة تستحق النظر ليس إصلاح أداء.
 
 ## Order of work
 
-Brief first: `brief.md` has what to ask for, how to decide the rest from the logo and the subject, and the short note that goes to the person before any code. Then references deconstructed into numbers, then a written plan, then one section built and screenshotted, then the rest, then a pass at all four widths, then a performance pass. Before the last screenshot, run the page against `anti-patterns.md` and fix what it names. `process.md` has the steps and the point where you stop and ask instead of guessing. If the page has depth in it, pick the route in `3d.md` before you write the plan.
+الملخص أولا: `brief.md` فيه ما يُطلب، وكيف يُستنتج الباقي من الشعار والاسم والموضوع، والرسالة القصيرة التي تُرسل لصاحب المشروع قبل أي كود. ثم المراجع مفككة إلى أرقام، ثم خطة مكتوبة، ثم قسم واحد يُبنى ويُصوَّر، ثم الباقي، ثم جولة على العروض الأربعة، ثم جولة أداء. وقبل الصورة الأخيرة، افحص الصفحة على `anti-patterns.md` وأصلح ما يسميه. و`process.md` فيه الخطوات والنقطة التي تتوقف عندها وتسأل بدل أن تخمّن. وإن كان في الصفحة عمق، فاختر طريقه من `3d.md` قبل أن تكتب الخطة.
 
 ## Rules that change the most decisions
 
-- **Pick one unit and stay on it.** 4 or 8. Every margin, padding and gap is a multiple of it. A 13px gap means no unit was picked, and the page will feel slightly wrong everywhere without anyone being able to say where.
-- **Two gaps, not six.** One for the space inside a group, one for the space between groups. The second is at least double the first. A page with gaps of 16, 18, 20, 24 and 28 has no rhythm, only noise.
-- **A heading sits closer to its own text than to what came before.** 24px below a heading and 32px above it makes the section read as one grey block. Reverse those numbers and the same content organises itself.
-- **Two families.** One for display, one for text. A third only for code.
-- **Body 17 to 18px on a phone.** 16 is the floor. Below that is a decision to be unreadable.
-- **Measure 45 to 75 characters.** Set `max-width: 60ch` on paragraphs instead of a pixel width, so the line length survives a font change.
-- **One accent.** It marks the action you want taken. Three accents means the eye has nothing to follow.
-- **A light version is the dark design recoloured, not redrawn.** Same layout, same weights, same shadow direction, same illustration, different palette. If the light version needed new drawings, it is a second design, and the mismatch shows the moment someone toggles it.
-- **A set of cards carries the same visual weight.** One card with a big 3D scene next to two flat ones looks broken, even when each card is fine alone. Balance mass, not pixel count: the busy card gets more padding and a quieter background, not a bigger picture.
-- **Edge glow is medium.** You should be able to see it and not be able to point at where it ends. A visible start and stop means too strong; nothing visible on a dark card means too weak. A 1px bright top edge plus roughly 40px of soft spread is usually the whole recipe.
-- **Blur alone is not glass.** Real glass bends what is behind it: a bright inner top border, a rim at the corners, a soft shadow underneath, and something with contrast behind it to bend. If refraction is not possible, ship a solid frosted panel and stop calling it glass. The word is what makes it look fake.
-- **Depth is hierarchy, not decoration.** One object in focus, one light direction, one shadow. A hero with one well lit object reads as expensive; six props read as a student scene.
-- **Everything that enters eases.** Linear entry reads as broken, because nothing in the world arrives at a constant speed. Ease-out to arrive, ease-in to leave. `cubic-bezier(0.22, 1, 0.36, 1)` is a safe default for arrivals.
-- **Stagger 60 to 120ms.** A 500ms stagger makes a page feel slow even when every item is fast.
-- **Motion follows the scroll or ignores it.** An element drifting up while the page moves down is a fight, and it loses: it reads as lag.
-- **Four widths, four compositions.** 360, 768, 1024, 1440. A single column at 1440 is a page that never used the screen; four columns at 360 is a page that never met a thumb. 1024 is a tablet held sideways and it is where a two column layout usually breaks, so it gets its own pass rather than being assumed from its neighbours.
-- **A section that only works at one width is not finished.** The wide version has to hold its measure and the narrow one has to hold its touch targets, and both are decisions.
-- **It sizes itself without being asked.** Never ask about breakpoints, devices, or a mobile version. The page responds because that is the job, not because someone chose it.
-- **1024 is its own design.** Two columns at 1024 either get a narrower measure or they stop being two columns. Check which one your layout does, and whether the answer was chosen.
-- **Touch has no hover.** Anything that appears on hover does not exist on a phone. The same content needs a visible state or a tap.
-- **Images: correct size, modern format, `width` and `height` set, lazy below the fold.**
-- **No invented numbers, logos, testimonials, names or avatars.** If the page needs proof and there is none, design around the gap instead of filling it with fiction.
+- **اختر وحدة واحدة والزمها.** 4 أو 8. كل هامش وحشوة وفراغ من مضاعفاتها. فراغ 13 بكسل يعني أنك لم تختر وحدة، وستبدو الصفحة خاطئة في كل مكان دون أن يعرف أحد أين.
+- **فراغان، لا ستة.** واحد للمسافة داخل المجموعة، وواحد بين المجموعات، والثاني ضعف الأول على الأقل. صفحة فيها فراغات 16 و18 و20 و24 و28 لا إيقاع لها، بل ضجيج.
+- **العنوان أقرب إلى نصه منه إلى ما قبله.** 24 بكسل تحت العنوان و32 فوقه يجعل القسم كتلة رمادية واحدة. اعكس الرقمين، فينتظم المحتوى نفسه.
+- **عائلتان.** واحدة للعرض وواحدة للنص. والثالثة للكود فقط.
+- **نص المتن 17 إلى 18 بكسل على الهاتف.** و16 هو الحد الأدنى. ما دونه قرار بأن يكون النص غير مقروء.
+- **طول السطر 45 إلى 75 حرفا.** ضع `max-width: 60ch` على الفقرات بدل عرض بالبكسل، فيبقى طول السطر سليما لو تغيّر الخط.
+- **لون واحد صارخ.** يعلّم الفعل الذي تريده. ثلاثة ألوان صارخة تعني أن العين لا شيء تتبعه.
+- **النسخة الفاتحة هي التصميم الغامق بلوحة أخرى، لا مرسوم من جديد.** التخطيط نفسه، والأوزان نفسها، واتجاه الظل نفسه، والرسم نفسه، ولوحة مختلفة. إن احتاجت النسخة الفاتحة رسوما جديدة فهي تصميم ثانٍ، والاختلاف يظهر في اللحظة التي يبدّل فيها أحد الوضع.
+- **مجموعة البطاقات تحمل الوزن البصري نفسه.** بطاقة فيها مشهد ثلاثي الأبعاد كبير بجانب بطاقتين مسطحتين تبدو مكسورة، وإن كانت كل واحدة سليمة وحدها. وازن الكتلة لا عدد البكسلات: البطاقة المزدحمة تأخذ حشوة أكبر وخلفية أهدأ، لا صورة أكبر.
+- **توهج الحافة متوسط.** يجب أن تراه ولا تستطيع أن تشير إلى أين ينتهي. بداية ونهاية مرئيتان تعنيان أنه قوي جدا، ولا شيء مرئي على بطاقة غامقة يعني أنه ضعيف جدا. حافة عليا لامعة 1 بكسل مع انتشار ناعم نحو 40 بكسل هي الوصفة كاملة في الغالب.
+- **الضبابية وحدها ليست زجاجا.** الزجاج الحقيقي يكسر ما خلفه: إطار داخلي لامع من أعلى، وحافة عند الأركان، وظل ناعم تحته، وشيء فيه تباين خلفه ليُكسر. وإن لم يكن الانكسار ممكنا، فاشحن لوحا مصنفرا صلبا وتوقف عن تسميته زجاجا. الاسم وحده هو ما يجعله يبدو مزيفا.
+- **العمق ترتيب هرمي، لا زخرفة.** جسم واحد في البؤرة، واتجاه ضوء واحد، وظل واحد. واجهة فيها جسم واحد مضاء جيدا تُقرأ غالية، وستة أجسام تُقرأ مشهد طالب.
+- **كل ما يدخل يتسارع بلطف.** الدخول الخطي يُقرأ عطلا، لأن لا شيء في العالم يصل بسرعة ثابتة. تسارع خارجي للدخول، وداخلي للخروج. و`cubic-bezier(0.22, 1, 0.36, 1)` بديل آمن للدخول.
+- **التتابع 60 إلى 120 مللي ثانية.** تتابع 500 مللي ثانية يجعل الصفحة تبدو بطيئة وإن كان كل عنصر فيها سريعا.
+- **الحركة تتبع التمرير أو تتجاهله.** عنصر ينزلق صاعدا بينما الصفحة تهبط صراع، ويخسره: يُقرأ تأخرا.
+- **أربعة عروض، أربعة تكوينات.** 360 و768 و1024 و1440. عمود واحد على 1440 صفحة لم تستخدم الشاشة، وأربعة أعمدة على 360 صفحة لم تقابل إبهاما. و1024 جهاز لوحي ممسوك بالعرض، وهو المكان الذي ينكسر فيه العمودان عادة، فيأخذ جولته بدل أن يُفترض من جاريه.
+- **القسم الذي يعمل على عرض واحد لم ينته.** العريض يحفظ طول السطر، والضيق يحفظ مساحة اللمس، وكلاهما قرار.
+- **تتجاوب دون أن تُسأل.** لا تسأل عن نقاط الانكسار ولا عن الأجهزة ولا عن نسخة للموبايل. الصفحة تتجاوب لأن ذلك هو العمل، لا لأن أحدا اختارها.
+- **1024 تصميم قائم بذاته.** العمودان على 1024 إما يأخذان قياسا أضيق أو يكفان عن كونهما عمودين. افحص أيهما يفعل تخطيطك، وهل كان الجواب اختيارا.
+- **اللمس لا يعرف التحويم.** كل ما يظهر عند التحويم غير موجود على الهاتف. المحتوى نفسه يحتاج حالة مرئية أو لمسة.
+- **الصور: مقاس صحيح، وصيغة حديثة، و`width` و`height` محددان، وتحميل مؤجل تحت الطية.**
+- **لا أرقام ولا شعارات ولا شهادات ولا أسماء ولا صور أشخاص مُختلقة.** إن احتاجت الصفحة دليلا ولا يوجد، فصمّم حول الفراغ بدل أن تملأه بخيال.
 
 ## The two tests
 
-**The cover test.** Cover the logo and the product name. If the page could belong to any product in the category, it is a template.
+**فحص الغلاف.** غطِّ الشعار واسم المنتج. إن كانت الصفحة تصلح لأي منتج في المجال، فهي قالب.
 
-**The squint test.** Blur the page until the text is unreadable. If it turns into three equal grey rectangles stacked evenly, there is no hierarchy, and the page has no argument.
+**فحص التحديق.** ضبّب الصفحة حتى يصير النص غير مقروء. إن تحولت إلى ثلاثة مستطيلات رمادية متساوية مرصوصة بالتساوي، فلا ترتيب هرمي فيها، ولا حجة لها.
 
 ## Marks of a machine-made page
 
-1. Everything centred
-2. Three equal cards with the same icon in three colours
-3. The purple to blue gradient hero
-4. Emoji as icons
-5. A big number nobody counted
-6. A heading that could belong to any product
-7. Even spacing everywhere, no hierarchy
-8. The default drop shadow
-9. A card grid with nothing to justify it
-10. Lorem, or text that describes the layout
-11. A testimonial from nobody
-12. "Learn more" on every card
-13. An icon in a rounded square above every heading
-14. Glow on everything
-15. A hero that fills the screen with nothing in it
-16. An animation on every element
-17. 01, 02, 03 with no sequence
-18. A footer of links to nowhere
-19. One word in the headline in another colour
-20. An all-caps label above every heading
-21. A row of small facts joined with middle dots
-22. Monospace for every small label
-23. A near-black page with one bright accent
-24. An arrow after every link
+1. كل شيء في الوسط
+2. ثلاث بطاقات متساوية بالرمز نفسه بثلاثة ألوان
+3. واجهة بتدرج بنفسجي إلى أزرق
+4. الرموز التعبيرية كأيقونات
+5. رقم كبير لم يعده أحد
+6. عنوان يصلح لأي منتج
+7. مسافات متساوية في كل مكان، بلا ترتيب هرمي
+8. الظل الافتراضي
+9. شبكة بطاقات بلا ما يبررها
+10. نص بديل، أو نص يصف التخطيط
+11. شهادة من شخص لا وجود له
+12. "اعرف المزيد" على كل بطاقة
+13. أيقونة في مربع مستدير فوق كل عنوان
+14. توهج على كل شيء
+15. واجهة تملأ الشاشة ولا شيء فيها
+16. حركة على كل عنصر
+17. 01 و02 و03 بلا تسلسل
+18. تذييل بروابط إلى لا مكان
+19. كلمة في العنوان بلون آخر
+20. سطر علوي بأحرف كبيرة فوق كل عنوان
+21. صف حقائق صغيرة تفصلها نقاط
+22. خط أحادي المسافة لكل تسمية صغيرة
+23. صفحة شبه سوداء بلون صارخ واحد
+24. سهم بعد كل رابط
 
 Each mark, and the fix for it, is in `webdesign-skill/references/anti-patterns.md`.
 
 ## What to read when files are available
 
-- `references/taste.md` the rules: space, type, colour, edges, depth, motion, weight, content.
-- `references/brief.md` the front door: what to ask for, and the tables that turn a logo, a name and a subject into a palette, a mode, a type pairing, a layout and a motion.
-- `references/process.md` the working loop, step by step, with the deconstruction worksheet.
-- `references/where-to-look.md` where to study first, by what each place is good for.
-- `references/3d.md` which route to use for depth, the craft of lighting and materials, performance on a phone, and the fallbacks.
-- `references/free-assets.md` where to get models, textures, icons, illustrations and fonts that are free to ship, with the licence that applies and the traps.
-- `references/fonts.md` a shortlist of families that are free to ship, by script and by job, with the rules for choosing and pairing.
-- `references/arabic.md` right-to-left layout, Arabic type, font licensing.
-- `references/bilingual.md` one site in two languages, built that way from the start.
-- `references/components.md` whether a component belongs on this page, and how to adapt it until it does.
-- `references/blender.md` a custom 3D asset from model to export, with the budgets that keep a phone happy.
-- `references/anti-patterns.md` the shapes that make a page read as machine-made, and what to do instead.
-- `examples/hero.html` a complete hero with real depth. Open it before reading `examples/hero.md`, which explains the nine decisions behind it.
-- `examples/arabic.html` a page in Arabic, right to left, with the direction, type, number and font rules applied, and a self hosted Arabic face.
-- `examples/settings.html` a settings interface. Same rules, different kind of page, and the place to see the component rules at work.
+- `references/taste.md` القواعد: المسافة، والخط، واللون، والحواف، والعمق، والحركة، والوزن، والمحتوى.
+- `references/brief.md` المدخل: ما يُطلب، والجداول التي تحوّل شعارا واسما وموضوعا إلى لوحة ووضع وخطين وتخطيط وحركة.
+- `references/process.md` حلقة العمل خطوة بخطوة، مع ورقة تفكيك المرجع إلى أرقام.
+- `references/where-to-look.md` من أين تبدأ الدراسة، وما يصلح له كل مكان، بالعربية أولا.
+- `references/patterns/` مئة نمط واجهة عربية: متى يُستعمل، وأقسامه بالترتيب، وملاحظاته في الاتجاه من اليمين إلى اليسار، وما يُتجنب فيه.
+- `references/components.md` هل ينتمي هذا المكوّن إلى هذه الصفحة، وكيف يُعاد تشكيله حتى ينتمي.
+- `references/anti-patterns.md` أربعة وعشرون شكلا يجعل الصفحة تبدو مصنوعة آليا، والبديل في كل حالة.
+- `references/fonts.md` عائلات عربية يجوز شحنها، مرتبة بحسب ما يفعله كل خط بالصفحة، وقواعد المزاوجة بينها وبين اللاتيني.
+- `references/arabic.md` التخطيط من اليمين إلى اليسار، والخط العربي، والأرقام، وترخيص الخطوط.
+- `references/bilingual.md` موقع واحد بلغتين، مبني على ذلك من البداية.
+- `references/3d.md` أي طريق تسلك للعمق، وحرفة الإضاءة والمواد، وميزانية الهاتف.
+- `references/blender.md` أصل ثلاثي الأبعاد من النموذج إلى التصدير، بميزانيات تُبقي الهاتف مرتاحا.
+- `references/free-assets.md` نماذج وخامات وأيقونات ورسوم وخطوط يجوز شحنها، والرخصة التي تنطبق.
+- `examples/arabic.html` صفحة عربية كاملة، من اليمين إلى اليسار، بقواعد الاتجاه والخط والأرقام مطبقة.
+- `examples/hero.html` واجهة منتج عربية بعمق حقيقي. افتحها قبل `examples/hero.md` الذي يشرح القرارات وراءها.
+- `examples/settings.html` شاشة إعدادات عربية. القواعد نفسها، ونوع صفحة مختلف، والمكان الذي تُرى فيه قواعد المكوّنات.
 
 Built from the folder by build.py. Edit the folder, then run build.py again.

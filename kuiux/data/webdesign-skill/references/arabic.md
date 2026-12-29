@@ -1,45 +1,71 @@
-# Arabic and right-to-left
+# العربية والاتجاه من اليمين إلى اليسار
 
-## Direction
+## الاتجاه
 
-- `<html lang="ar" dir="rtl">`. Set both. `dir` alone leaves screen readers guessing the language. `lang` alone leaves the layout left to right.
-- One direction per element. A Latin word, a code snippet, a phone number or a URL inside Arabic text gets its own isolation: wrap it in `<bdi>`, or set `unicode-bidi: isolate` and `direction: ltr`. Without that, the punctuation at the end of the Latin run jumps to the wrong end of the sentence, which is the single most common RTL bug.
-- Set direction at the component level, not with a pile of `[dir="rtl"]` overrides at the bottom of the stylesheet. Overrides drift apart. Logical properties do not.
+- `<html lang="ar" dir="rtl">`. الاثنان معا. `dir` وحده يترك قارئ الشاشة يخمّن اللغة، و`lang` وحده يترك التخطيط من اليسار.
+- اتجاه واحد لكل عنصر. كلمة لاتينية، أو مقطع كود، أو رقم هاتف، أو رابط داخل نص عربي يأخذ عزله: غلّفه بـ`<bdi>`، أو اضبط `unicode-bidi: isolate` و`direction: ltr`. بدون ذلك تقفز علامة الترقيم في آخر المقطع اللاتيني إلى الطرف الخطأ من الجملة، وهو أشيع عطل RTL.
+- اضبط الاتجاه على مستوى المكوّن، لا بكومة من `[dir="rtl"]` في آخر ملف الأنماط. التجاوزات تتباعد، والخصائص المنطقية لا تتباعد.
 
-## Logical properties
+## الخصائص المنطقية
 
-- Use `margin-inline-start`, `padding-inline`, `inset-inline-start`, `border-inline-start` and `text-align: start`. Anything with `left` or `right` in the name breaks the moment the direction flips.
-- Icons that mirror: arrows, chevrons, a back button, progress, a bullet on the leading edge. Mirror with `transform: scaleX(-1)` under `[dir="rtl"]`, or ship a mirrored asset.
-- Icons that never mirror: the logo, the play triangle, a clock, media controls, a checkmark, the numbers on a dial.
-- Flex and grid follow `dir` on their own. Adding `row-reverse` on top of RTL reverses it back to LTR, which is a bug that looks deliberate.
-- Shadows have a side. A card lit from the top right in the LTR version is lit from the top left in RTL, or it looks lit from behind.
-- A 3D transform does not flip direction. A tilted card still has a start edge and an end edge, and its shadow follows the light, not the reading direction.
+- استخدم `margin-inline-start` و`padding-inline` و`inset-inline-start` و`border-inline-start` و`text-align: start`. وكل ما في اسمه `left` أو `right` ينكسر في اللحظة التي ينقلب فيها الاتجاه.
+- الأيقونات التي تُقلب: الأسهم، والزوايا، وزر الرجوع، والتقدم، والنقطة على الحافة الأولى. اقلبها بـ`transform: scaleX(-1)` تحت `[dir="rtl"]`، أو اشحن أصلا معكوسا.
+- الأيقونات التي لا تُقلب: الشعار، ومثلث التشغيل، والساعة، وأزرار الوسائط، وعلامة الصح، وأرقام القرص.
+- المرن والشبكة يتبعان `dir` وحدهما. وإضافة `row-reverse` فوق RTL تعيده إلى LTR، وهذا عطل يبدو مقصودا.
+- للظل جهة. بطاقة مضاءة من أعلى اليمين في النسخة اللاتينية تُضاء من أعلى اليسار في العربية، وإلا بدت مضاءة من الخلف.
+- التحويل ثلاثي الأبعاد لا يقلب الاتجاه. اللوح المائل ما زال له حافة بداية وحافة نهاية، وظله يتبع الضوء لا اتجاه القراءة.
 
-## Arabic type
+## الأرقام
 
-- **More leading.** 1.7 to 1.9 for body text. At 1.5 the dots and marks of one line sit on the next, and the page looks cramped even though the spacing was fine in Latin.
-- **Apparent size.** Arabic at the same pixel size looks smaller than Latin. Expect to go 1 to 2px larger to match, and check by looking at the two side by side, not by trusting the number.
-- **No letter-spacing.** It severs the joins and the word stops being a word. No uppercase either, and no fake italic: a slanted Arabic is a broken Arabic. Use weight and colour for emphasis.
-- **Kashida is a display device.** Stretching a word with tatweel works for one short title line in a face that supports it. In body text and in most UI faces it looks like a rendering error.
-- **Mixed Latin and Arabic on one line.** Match weight and apparent size, not the pixel value. A 400 Arabic next to a 400 Latin often reads lighter, so one of them moves.
-- **Test with real sentences.** Arabic words are longer on average than English ones, so a button that fits "Save" will not fit "احفظ التغييرات" at the same width. Check at 360.
+- **قرر مرّة**: أرقام عربية هندية (١٢٣) أو لاتينية (123)، ثم التزم في الصفحة كلها. الخلط بينهما في الجدول نفسه هو أول ما يلاحظه القارئ العربي.
+- إن اخترت العربية الهندية، فالأرقام اللاتينية المكتوبة في الترميز بديل عند تعطيل السكربت، والتحويل في الواجهة عبر `Intl.NumberFormat('ar-EG')`.
+- **التواريخ والأسعار والعدادات** تتبع القرار نفسه. سعر عربي هندي وتاريخ لاتيني في البطاقة نفسها يبدو عطلا.
+- **الاتجاه داخل الأرقام** لا يتأثر بالاتجاه العام، لكن الفاصل العشري ورمز العملة قد يقفزان. غلّف القيمة كاملة في عنصر معزول `dir="ltr"` حين تكون لاتينية، واتركها في مكانها حين تكون عربية هندية.
+- **الأرقام في الجداول** تأخذ `font-variant-numeric: tabular-nums` حتى تصطف على الفاصلة.
 
-## Fonts and licensing
+## الخط العربي
 
-- **A font file on a public site is not a licence.** Pulling the woff2 out of someone's page is copying their asset, whatever the page says about being free.
-- **The safe route is an open licence.** The SIL Open Font License allows embedding, self-hosting and modification, including in commercial work, as long as the font is not sold on its own and the licence text travels with it. Read the licence file that comes with the download, not the marketing line on the download page.
-- **Arabic families on Google Fonts under the OFL** include IBM Plex Sans Arabic, Fustat, Cairo, Tajawal, Almarai, Noto Kufi Arabic, Noto Naskh Arabic, Readex Pro, El Messiri, Changa and Amiri. They are free to self-host. Check the family page at the time you ship, because a family can be added or withdrawn.
-- **Paid Arabic faces are normal**, and they are usually licensed per weight, per site or per app, sometimes with a page-view cap. If the licence is not in hand, do not ship the font. Swap in an OFL face and move on. Changing a font late is cheap; a licence claim against the person who published the site is not.
-- **Self-host, do not hotlink.** Subset to the characters used, keep the licence file in the repo next to the font, and preload the one weight used above the fold.
-- **Matching a design you cannot license.** If the reference uses a face you cannot buy, match its proportions instead: x-height, weight, width and the amount of contrast in the strokes. A close open face at the right proportions beats the exact face at the wrong size.
-- **Two scripts, two jobs.** If the page is Arabic, do not set the Latin labels in the Arabic face and the Arabic text in the Latin one. Pick one face that covers both, or a pair that was drawn to sit together.
+- **تباعد أسطر أكبر.** 1.7 إلى 1.9 للمتن. عند 1.5 تجلس نقاط سطر وعلاماته على السطر الذي تحته، وتبدو الصفحة مزدحمة وإن كانت المسافات مضبوطة في اللاتيني.
+- **الحجم الظاهري.** العربية عند الحجم نفسه تبدو أصغر من اللاتينية. توقّع أن تزيد 1 إلى 2 بكسل لتطابقها، وافحص بالنظر إلى الاثنين جنبا إلى جنب، لا بالثقة في الرقم.
+- **لا تباعد حروف.** يقطع الوصلات فيكف الحرف عن كونه كلمة. ولا أحرف كبيرة، ولا مائل مزيّف: العربية المائلة عربية مكسورة. التأكيد بالوزن واللون.
+- **الكشيدة أداة عرض.** تمديد الكلمة بالتطويل يصلح لسطر عنوان واحد قصير في خط يدعمها. وفي المتن ومعظم خطوط الواجهة يبدو عطلا في العرض.
+- **لاتيني وعربي في سطر واحد.** طابق الوزن والحجم الظاهري، لا قيمة البكسل. عربي 400 بجانب لاتيني 400 يبدو أخف في الغالب، فواحد منهما يتحرك.
+- **اختبر بجمل حقيقية.** الكلمات العربية أطول في المتوسط من الإنجليزية، فزر يتسع لـ"حفظ" لن يتسع لـ"احفظ التغييرات" على 360.
 
-## Quick check on a finished Arabic page
+## الصفحة والمكوّنات
 
-1. `dir` and `lang` on the html element.
-2. No `left` or `right` in the layout CSS, only logical properties.
-3. Latin runs and numbers isolated, punctuation in the right place.
-4. Line height 1.7 or more on body text.
-5. No letter-spacing, no uppercase, no fake italic.
-6. Every font has a licence file next to it in the repo.
-7. 360, 768 and 1024 wide with real Arabic copy, nothing clipped and no word broken mid-join.
+- **الشريط الجانبي** يبدأ من اليمين. والقائمة المنسدلة تصطف مع حافة بدايتها، لا مع اليسار.
+- **النماذج**: التسمية فوق الحقل ومحاذاة إلى البداية، وعلامة الخطأ إلى البداية، وأيقونة الحالة على الجهة الأولى. لا تضع التسمية يمينا والحقل يسارا في نموذج عربي.
+- **الجداول**: العمود الأول هو الأول قراءة، أي على اليمين. وأعمدة الأرقام تُصفّ من البداية إن كانت عربية هندية، وتُثبَّت `dir="ltr"` إن كانت لاتينية.
+- **الاقتباس** يأخذ علامة اقتباس عربية «...»، والعلامات اللاتينية "..." تُقرأ غريبة داخل نص عربي.
+- **شريط التقدم** يتقدم من اليمين إلى اليسار، وكذلك المنزلق وعلامات الخطوات.
+- **الأيقونة الأقرب للنص** تكون على جهة البداية، أي يمين النص، لا يساره.
+
+## الصور والوسائط
+
+- صورة فيها نص عربي تُصمم بالعربية، لا تُقلب برمجيا. القلب يقلب الشعارات والوجوه.
+- لقطة الشاشة العربية تُلتقط من واجهة عربية حقيقية. لقطة لواجهة إنجليزية داخل صفحة عربية تُقرأ غير منتهية.
+- إن احتجت قلب صورة زخرفية، فافحصها بعد القلب: النص داخلها، والأرقام، والاتجاهات، والظلال.
+
+## الترخيص
+
+- **ملف خط على موقع عام ليس رخصة.** سحب ملف woff2 من صفحة غيرك نسخ لأصلهم، مهما قالت الصفحة عن كونها مجانية.
+- **الطريق الآمن رخصة مفتوحة.** رخصة SIL للخطوط المفتوحة تسمح بالتضمين والاستضافة والتعديل، بما في ذلك في العمل التجاري، بشرط ألا يُباع الخط وحده وأن يسافر نص الرخصة معه. اقرأ ملف الرخصة الذي يأتي مع التنزيل، لا السطر التسويقي في صفحة التنزيل.
+- **العائلات العربية على جوجل فونتس تحت OFL** تشمل IBM Plex Sans Arabic وFustat وCairo وTajawal وAlmarai وNoto Kufi Arabic وNoto Naskh Arabic وReadex Pro وEl Messiri وChanga وAmiri. كلها حرة في الاستضافة المحلية. افحص صفحة العائلة وقت الشحن، لأن عائلة يمكن أن تُضاف أو تُسحب.
+- **الخطوط العربية المدفوعة عادية**، وتُرخص عادة لكل وزن أو لكل موقع أو لكل تطبيق، وأحيانا بحد لعدد مرات الظهور. إن لم تكن الرخصة في يدك، لا تشحن الخط. استبدله بخط OFL وامض. تغيير الخط متأخرا رخيص، ودعوى رخصة ضد من نشر الموقع ليست كذلك.
+- **استضف محليا، لا تربط من الخارج.** اقتطع إلى الحروف المستخدمة، وأبق ملف الرخصة في المستودع بجانب الخط، وحمّل مسبقا الوزن الوحيد فوق الطية.
+- **مطابقة تصميم لا تستطيع ترخيصه.** إن استخدم المرجع خطا لا تستطيع شراءه، فطابق نسبه بدل ذلك: ارتفاع x، والوزن، والعرض، ومقدار التباين في الخطوط. خط مفتوح قريب بالنسب الصحيحة يغلب الخط نفسه بالحجم الخطأ.
+- **كتابتان، وظيفتان.** إن كانت الصفحة عربية، فلا تضبط التسميات اللاتينية بالخط العربي والنص العربي بالخط اللاتيني. اختر خطا يغطي الاثنين، أو زوجا صُنع ليجلس معا.
+
+## فحص سريع لصفحة عربية منتهية
+
+1. `dir` و`lang` على عنصر html.
+2. لا `left` ولا `right` في CSS التخطيط، وخصائص منطقية فقط.
+3. المقاطع اللاتينية والأرقام معزولة، وعلامات الترقيم في مكانها.
+4. تباعد الأسطر 1.7 أو أكثر في المتن.
+5. لا تباعد حروف، ولا أحرف كبيرة، ولا مائل مزيّف.
+6. كل خط له ملف رخصة بجانبه في المستودع.
+7. 360 و768 و1024 بنص عربي حقيقي، لا شيء مقصوص ولا كلمة مكسورة في منتصف وصلها.
+8. الأرقام من نوع واحد في الصفحة كلها.
+9. الشريط الجانبي والقوائم المنسدلة والنماذج تبدأ من اليمين.
+10. صورة أو لقطتان من واجهة عربية حقيقية، لا من واجهة مقلوبة.
