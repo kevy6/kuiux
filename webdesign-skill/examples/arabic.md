@@ -37,7 +37,7 @@ The headline and the letter strip. The headline is the largest thing on the page
 4. **The Latin run is isolated.** `hello@nuqta.example` carries `dir="ltr"` and `unicode-bidi: isolate`, so the address does not reorder around the Arabic beside it.
 5. **Arabic type rules.** Leading at 1.9 for body and 2.1 for the poem, no letter-spacing, no fake italic, display leading at 1.24 because the marks collide below that.
 6. **One motion.** The cover settles once: the kicker, the two headline lines and the lede rise 0.28em with a 90ms stagger over 700ms. Nothing else on the page moves. Reduced motion gets the same page, static.
-7. **Four widths, each designed.** At 1440 the cover is two columns and the poem sits in the right half with the page's white margin to its left. At 1024 the cover stacks and the masthead drops to 86px. At 768 the index rows break into two lines, title above, poet and length under it. At 390 the letter strip goes to three columns, the subscribe button goes full width, and the footer stacks.
+7. **Four widths, each designed.** At 1440 the cover is two columns and the poem sits in the right half with the page's white margin to its left. At 1024 the cover stacks and the masthead drops to 86px. At 768 the index rows break into two lines, title above, poet and length under it. At 360 the letter strip goes to three columns, the subscribe button goes full width, and the footer stacks.
 
 ## The tells it avoids
 
@@ -49,7 +49,7 @@ The headline and the letter strip. The headline is the largest thing on the page
 
 ## Checks this page passes
 
-- No horizontal scroll at 390, 768, 1024 or 1440.
+- No horizontal scroll at 360, 768, 1024 or 1440.
 - The form field has a visible focus state, the button is 44px tall, and the skip link appears on focus.
 - Reduced motion: nothing animates, and the page still reads.
 - Script off: the digits are still Arabic-Indic, because they are in the markup.

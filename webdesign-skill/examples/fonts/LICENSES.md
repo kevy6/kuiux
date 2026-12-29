@@ -1,6 +1,6 @@
 # Fonts in the examples
 
-Every family here is under the SIL Open Font License, which allows embedding, self hosting and commercial use. The full licence text is at https://openfontlicense.org/.
+Every family here is under the SIL Open Font License, which allows embedding, self hosting and commercial use. The licence text travels with the font: one copy per family sits in this folder, taken unedited from the Google Fonts repository, where each family's `OFL.txt` is the file the family is published under.
 
 | File | Family | Designer | Source | Licence |
 | --- | --- | --- | --- | --- |
@@ -12,4 +12,11 @@ Every family here is under the SIL Open Font License, which allows embedding, se
 
 `bricolage-grotesque-300-800.woff2` and `inter-400-600.woff2` are the latin subset, which is what `hero.html` and `settings.html` need. The Alexandria and IBM Plex files are the arabic subset, which is what `arabic.html` needs. To use another script, take the same family with the subset that covers it.
 
-The examples load them from this folder with `@font-face` and set `font-display: swap`, so the text is readable before they arrive. That is the self hosting rule in `fonts.md`, applied to the example itself.
+| Licence text | |
+| --- | --- |
+| `OFL-bricolage-grotesque.txt` | Bricolage Grotesque |
+| `OFL-inter.txt` | Inter |
+| `OFL-alexandria.txt` | Alexandria |
+| `OFL-ibm-plex-sans-arabic.txt` | IBM Plex Sans Arabic |
+
+The examples load the fonts from this folder with `@font-face` and set `font-display: swap`, so the text is readable before they arrive. That is the self hosting rule in `fonts.md`, applied to the example itself.

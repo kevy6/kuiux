@@ -238,6 +238,15 @@
     padding-right: 30px;
   }
 
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* toggle */
   .toggle {
     display: inline-flex;
@@ -402,7 +411,7 @@
     <span class="crumb"><span class="sep">/</span> Settings <span class="sep">/</span> <span>Sync</span></span>
     <span class="spacer"></span>
     <div class="search" role="search">Search settings <kbd>/</kbd></div>
-    <div class="avatar" title="Signed in as Kevy">K</div>
+    <div class="avatar" title="Signed in as the workspace owner">H</div>
   </header>
 
   <div class="layout">
@@ -435,7 +444,7 @@
             <p class="hint">Up to 40 characters. Changing it does not re-sync anything.</p>
           </div>
           <div class="control">
-            <input type="text" id="device-name" value="Kevy's laptop" maxlength="40">
+            <input type="text" id="device-name" value="Laptop, 16 inch" maxlength="40">
           </div>
         </div>
 
@@ -514,20 +523,20 @@
           </thead>
           <tbody>
             <tr>
-              <td><span class="device"><span class="dot"></span> Kevy's laptop <span class="tag">This device</span></span></td>
-              <td>Cairo, EG</td>
+              <td><span class="device"><span class="dot"></span> Laptop, 16 inch <span class="tag">This device</span></span></td>
+              <td>Lisbon, PT</td>
               <td>Just now</td>
               <td><button class="btn quiet" disabled>Revoke</button></td>
             </tr>
             <tr>
               <td><span class="device"><span class="dot old"></span> Pixel 8</span></td>
-              <td>Cairo, EG</td>
+              <td>Lisbon, PT</td>
               <td>2 hours ago</td>
               <td><button class="btn quiet">Revoke</button></td>
             </tr>
             <tr>
               <td><span class="device"><span class="dot old"></span> Studio iMac</span></td>
-              <td>Alexandria, EG</td>
+              <td>Berlin, DE</td>
               <td>12 days ago</td>
               <td><button class="btn quiet">Revoke</button></td>
             </tr>
@@ -555,5 +564,16 @@
     </main>
   </div>
 </div>
+
+  <script>
+    document.querySelectorAll('.toggle input:not(:disabled)').forEach(function (input) {
+      var state = input.parentElement.lastElementChild;
+      function sync() {
+        state.textContent = input.checked ? 'On' : 'Off';
+      }
+      input.addEventListener('change', sync);
+      sync();
+    });
+  </script>
 </body>
 </html>

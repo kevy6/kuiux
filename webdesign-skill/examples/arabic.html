@@ -272,18 +272,6 @@
 
   .verses span { display: block; }
 
-  .more {
-    display: inline-block;
-    margin-block-start: 26px;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    border-block-end: 1px solid var(--accent);
-    padding-block-end: 2px;
-  }
-
-  .more:hover,
-  .more:focus-visible { color: var(--accent); }
 
   /* index */
 
@@ -299,7 +287,7 @@
     line-height: 1.5;
   }
 
-  .rows { display: grid; gap: 0; }
+  .rows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 
   .row {
     display: grid;
@@ -308,7 +296,6 @@
     gap: 20px;
     padding-block: 18px;
     border-block-start: 1px solid var(--line);
-    text-decoration: none;
   }
 
   .row:last-child { border-block-end: 1px solid var(--line); }
@@ -338,9 +325,6 @@
 
   .row .len { padding-inline-start: 24px; }
 
-  .row:hover .title,
-  .row:focus-visible .title { color: var(--accent); }
-
   /* about */
 
   .about {
@@ -369,6 +353,8 @@
     gap: clamp(24px, 4vw, 64px);
     align-items: start;
   }
+
+  .sub > div { min-inline-size: 0; }
 
   .price {
     margin: 0 0 6px;
@@ -589,38 +575,37 @@
           <span>ثم أجلسُ في المنتصف</span>
           <span>أنتظرُ ما لا يأتي</span>
         </p>
-        <a class="more" href="#poems">اقرأ القصيدة كاملة</a>
       </div>
     </section>
 
     <section class="index" aria-labelledby="index-h">
       <h2 id="index-h">في هذا العدد</h2>
-      <div class="rows">
-        <a class="row" href="#poems">
+      <ul class="rows">
+        <li class="row">
           <span class="no"><span data-num="1">١</span></span>
           <span class="title">ضوء صغير</span>
           <span class="poet">سلمى ناصر</span>
           <span class="len"><span data-num="9">٩</span> أسطر</span>
-        </a>
-        <a class="row" href="#poems">
+        </li>
+        <li class="row">
           <span class="no"><span data-num="2">٢</span></span>
           <span class="title">حجر على حجر</span>
           <span class="poet">كريم فؤاد</span>
           <span class="len"><span data-num="11">١١</span> سطراً</span>
-        </a>
-        <a class="row" href="#poems">
+        </li>
+        <li class="row">
           <span class="no"><span data-num="3">٣</span></span>
           <span class="title">ما تبقى من المساء</span>
           <span class="poet">هدى سالم</span>
           <span class="len"><span data-num="7">٧</span> أسطر</span>
-        </a>
-        <a class="row" href="#poems">
+        </li>
+        <li class="row">
           <span class="no"><span data-num="4">٤</span></span>
           <span class="title">حوار مع النافذة</span>
           <span class="poet">منى رشدي</span>
           <span class="len"><span data-num="12">١٢</span> سطراً</span>
-        </a>
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-h">

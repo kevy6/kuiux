@@ -473,7 +473,7 @@
       </nav>
     </header>
 
-    <section class="stage">
+    <section class="stage" id="how">
       <div class="copy">
         <p class="kicker">Sprite sheet cutter</p>
         <h1>One sheet in.<br>Every frame out.</h1>
@@ -490,10 +490,10 @@
         <div><dt>Upload</dt><dd>None, the file stays local</dd></div>
       </dl>
 
-      <div class="scene">
+      <div class="scene" id="open">
         <div class="sheet">
           <div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-          <div class="ruler"><span>32 px</span><span>8 frames</span></div>
+          <div class="ruler"><span id="ruler-size">32 px</span><span id="ruler-count">8 frames</span></div>
           <div class="art">
             <canvas id="art" aria-hidden="true"></canvas>
             <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -517,6 +517,9 @@
     const SELECTED = 3;
     const ink = "#12151a";
     const soft = "#8d949a";
+
+    document.getElementById("ruler-size").textContent = CELL + " px";
+    document.getElementById("ruler-count").textContent = COLS * ROWS + " frames";
 
     function drawFrame(ctx, index, ox, oy, scale, cell) {
       const half = cell / 2;

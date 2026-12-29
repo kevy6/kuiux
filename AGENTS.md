@@ -4,7 +4,7 @@ Before writing layout, type, colour, motion or component code in this project, r
 
 1. **Look before you build.** Three references minimum, deconstructed into numbers before any code.
 2. **Two lanes: study, or reuse. Never a mix.** Study lane: deconstruct and rebuild the technique, take no code and no asset. Reuse lane: only with an explicit licence, credit kept, licence recorded.
-3. **Screenshot it, then look at it.** Render at 360, 768 and 1440, and look at all three before saying done.
+3. **Screenshot it, then look at it.** Render at 360, 768, 1024 and 1440, and look at all four before saying done.
 4. **One effect, done properly.** One motion idea with correct easing and timing. Delete the other four.
 5. **No invented content.** No invented numbers, logos, testimonials, names or placeholders.
 6. **It has to run on a weak phone.** Smooth on a mid-range phone without deleting what made the page worth looking at.
@@ -21,7 +21,7 @@ The test that separates them: if you cannot point at a licence line for the thin
 
 ## Before you call it done
 
-- Three screenshots, 360, 768 and 1440, looked at with your own eyes. No image, no done.
+- Four screenshots, 360, 768, 1024 and 1440, looked at with your own eyes. No image, no done.
 - The page checked against `webdesign-skill/references/anti-patterns.md`.
 - No invented numbers, names, logos or testimonials anywhere on the page.
 - The page still usable with the motion stopped and the scene missing.

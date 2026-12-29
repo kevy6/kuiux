@@ -31,16 +31,16 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/references/3d.md` | Which route to use for depth, the craft of lighting and materials, the phone budget. | 99 |
 | `webdesign-skill/references/blender.md` | A custom asset from model to export, with the budgets that keep a phone happy. | 94 |
 | `webdesign-skill/references/free-assets.md` | Models, textures, icons, illustrations and fonts that are free to ship, with the licence that applies. | 58 |
-| `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 580 |
+| `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 583 |
 | `webdesign-skill/examples/hero.md` | The nine decisions behind it, in order. | 62 |
-| `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 690 |
+| `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 675 |
 | `webdesign-skill/examples/arabic.md` | The idea behind it, the pairing and why, and the decisions in order. | 55 |
-| `webdesign-skill/examples/settings.html` | A settings interface, where the component rules are visible. | 559 |
+| `webdesign-skill/examples/settings.html` | A settings interface, where the component rules are visible. | 579 |
 | `webdesign.md` | Everything above, compressed into one portable file for a paste box. Built from this folder by `build.py`. | 118 |
 | `AGENTS.md` | The short version for a project root, built the same way. | 31 |
-| `install.md` | The four install routes, in detail. | 48 |
+| `install.md` | The four install routes, in detail. | 49 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
-| `CHANGELOG.md` | What changed in each release. | 17 |
+| `CHANGELOG.md` | What changed in each release. | 32 |
 
 Plain Markdown, three HTML files, five font files, and a build script with no dependencies.
 
@@ -63,7 +63,7 @@ It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. 
 
 ## Three pages, built all the way through
 
-Three pages, three different jobs, and no shared look. Each one was rendered at 1440, 1024, 768 and 390 and looked at before it was called done.
+Three pages, three different jobs, and no shared look. Each one was rendered at 1440, 1024, 768 and 360 and looked at before it was called done.
 
 ### A hero, for a product
 
@@ -137,6 +137,6 @@ MIT, copyright 2026 Kevy. See `LICENSE`.
 
 The fonts in `webdesign-skill/examples/fonts/` are under the SIL Open Font License: Bricolage Grotesque by Mathieu Triay, Inter by Rasmus Andersson, Alexandria by the Alexandria Project Authors, and IBM Plex Sans Arabic by IBM. The licence table is in `examples/fonts/LICENSES.md`.
 
-Version 1.0.0, December 2026. What each release changed is in `CHANGELOG.md`.
+Version 1.0.1, December 2026. What each release changed is in `CHANGELOG.md`.
 
 `CREDITS.md` names the sources whose thinking shaped the rules, with what was taken from each and what was rewritten.

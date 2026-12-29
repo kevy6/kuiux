@@ -22,8 +22,9 @@ The most common convention: a file named `AGENTS.md` at the top of a project, re
 
 The box in the settings of a chat tool, where you describe how you want answers.
 
-- Paste `webdesign.md`. It is standalone: the six rules, the twenty rules that change the most decisions, the order of work, the two tests, the eighteen marks, and the list of what to read if the tool can open files.
-- It is about 115 lines. If the box has a hard character limit, paste the six rules and the twenty rules and drop the rest, and keep `webdesign-skill/` in the project for the detail.
+- Paste `webdesign.md`. It carries the six rules, the twenty two rules that change the most decisions, the order of work, the two tests, the twenty four marks, and a list of what to read next.
+- The files it names live in `webdesign-skill/`. Where a line points at one and the tool cannot open files, take the nearest thing you can see: your own reference, your own notes, or the browser in front of you. The line is a step, not a dead end.
+- It is about 115 lines. If the box has a hard character limit, paste the six rules and the twenty two rules and drop the rest, and keep `webdesign-skill/` in the project for the detail.
 
 ## 4. A system prompt
 

@@ -4,7 +4,7 @@
 
 Not a thousand fonts. A thousand fonts is an archive, and most of an archive is not licensed to ship. A font you cannot ship is not an option, so the archive is worth nothing to a page that has to go live.
 
-This is a shortlist you can use today. Twenty five families, every one free to ship, split by script and by job, with what each is for and when it is wrong. Then the method for choosing in a minute, the pairing rules, and how to search the rest of the open catalogue when nothing here fits.
+This is a shortlist you can use today. Twenty five families, all on Google Fonts, which distributes open licences; I opened the licence file for ten of them and every one sat in the repository's `ofl` directory. Split by script and by job, with what each is for and when it is wrong. Then the method for choosing in a minute, the pairing rules, and how to search the rest of the open catalogue when nothing here fits.
 
 ## The rule that comes before all of them
 

@@ -54,7 +54,7 @@ CORE = [
 AGENTS_ONE = [
     "Three references minimum, deconstructed into numbers before any code.",
     "Study lane: deconstruct and rebuild the technique, take no code and no asset. Reuse lane: only with an explicit licence, credit kept, licence recorded.",
-    "Render at 360, 768 and 1440, and look at all three before saying done.",
+    "Render at 360, 768, 1024 and 1440, and look at all four before saying done.",
     "One motion idea with correct easing and timing. Delete the other four.",
     "No invented numbers, logos, testimonials, names or placeholders.",
     "Smooth on a mid-range phone without deleting what made the page worth looking at.",
@@ -197,7 +197,7 @@ def main():
         "",
         "## Before you call it done",
         "",
-        "- Three screenshots, 360, 768 and 1440, looked at with your own eyes. No image, no done.",
+        "- Four screenshots, 360, 768, 1024 and 1440, looked at with your own eyes. No image, no done.",
         "- The page checked against `webdesign-skill/references/anti-patterns.md`.",
         "- No invented numbers, names, logos or testimonials anywhere on the page.",
         "- The page still usable with the motion stopped and the scene missing.",

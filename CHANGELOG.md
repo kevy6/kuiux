@@ -2,6 +2,21 @@
 
 What changed, release by release. Dates are the day the release was tagged.
 
+## 1.0.1, 29 December 2026
+
+Fixes from a cold read of the whole folder by someone who had not written it.
+
+- `arabic.html` scrolled sideways at 360, the width this skill asks for. The subscribe block's grid item kept its intrinsic width, so the form pushed the page wide. Fixed, and the four widths are now 360, 768, 1024 and 1440 everywhere.
+- `AGENTS.md` said three widths in two places and four in another, because the lines it is built from said three. `build.py` writes four in all three places now.
+- The font licences ship with the fonts: one OFL text per family in `examples/fonts/`.
+- Four stale counts: the rules and marks in `install.md`, the font count in `README.ar.md`, the font list in `CREDITS.md`, the field count in `brief.md`.
+- `hero.html` had two links to nowhere and now both land on the page; the ruler's two labels read from the same constants as the canvas, so they cannot drift from the art.
+- `settings.html` used a class it never defined, so a hidden table header showed, and its switch labels never followed the switch.
+- Two sentences in `hero.md` described code that was not there.
+- The contents in `arabic.html` was four links to the same place, and a link to a full poem the page does not have. It is a contents list now, and every link on the page lands somewhere real.
+- The demo's device names and locations are neutral. Nothing personal is in the folder.
+- `fonts.md` claims only the licence checks that were actually made.
+
 ## 1.0.0, 29 December 2026
 
 First release.
