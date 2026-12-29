@@ -175,11 +175,18 @@ function wrap(text, columns, initialIndent = "", subsequentIndent = "") {
   return lines.length ? lines : [""];
 }
 
+// الأرقام التي يقرأها إنسان هندية، وما يقرأه آلة يبقى لاتينيا.
+const DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+function arabicDigits(value) {
+  return String(value).replace(/[0-9]/g, (digit) => DIGITS.charAt(Number(digit)));
+}
+
 function countOf(number, one, two, few, many) {
   if (number === 1) return one;
   if (number === 2) return two;
-  if (number >= 3 && number <= 10) return number + " " + few;
-  return number + " " + many;
+  if (number >= 3 && number <= 10) return arabicDigits(number) + " " + few;
+  return arabicDigits(number) + " " + many;
 }
 
 function home(withArt = true) {
@@ -322,7 +329,7 @@ function commandList(argv) {
   const columns = width();
   say("القواعد");
   for (const [number, title] of rules) {
-    for (const line of wrap(title, Math.max(10, columns), "  " + number + "  ", "     ")) say(line);
+    for (const line of wrap(title, Math.max(10, columns), "  " + arabicDigits(number) + "  ", "     ")) say(line);
   }
   say();
   say("الملفات");

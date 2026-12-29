@@ -113,6 +113,14 @@ def wordmark(columns):
     return [NAME]
 
 
+DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def arabic_digits(value):
+    """الأرقام التي يقرأها إنسان هندية، وما يقرأه آلة يبقى لاتينيا."""
+    return str(value).translate(DIGITS)
+
+
 def count_of(number, one, two, few, many):
     """صيغة العدد في العربية: واحد، اثنان، من ثلاثة إلى عشرة، ثم التمييز."""
     if number == 1:
@@ -120,8 +128,8 @@ def count_of(number, one, two, few, many):
     if number == 2:
         return two
     if 3 <= number <= 10:
-        return "%d %s" % (number, few)
-    return "%d %s" % (number, many)
+        return "%s %s" % (arabic_digits(number), few)
+    return "%s %s" % (arabic_digits(number), many)
 
 
 def home(with_art=True):
@@ -191,7 +199,7 @@ def command_list(argv):
     for number, title in rules:
         for line in textwrap.wrap(
             title, max(10, columns),
-            initial_indent="  %s  " % number,
+            initial_indent="  %s  " % arabic_digits(number),
             subsequent_indent="     ",
         ):
             say(line)
