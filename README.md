@@ -2,7 +2,7 @@
 
 ![A light page with a paper sprite sheet on a cutting mat, a selection frame around one frame, a lens resting on it, and a strip of cut frames under the sheet](docs/hero.png)
 
-A folder of rules, references and one page built all the way through, for making sites that look like someone who cares made them.
+A folder of rules, references and three pages built all the way through, for making sites that look like someone who cares made them.
 
 [العربية](README.ar.md)
 
@@ -12,13 +12,13 @@ Three things go wrong on almost every page that gets built quickly. Nobody looke
 
 Each one is cheap to avoid and expensive to notice later, and the third is the one that stings. The page was never opened at 360, so the button is 30px tall, the headline breaks in the wrong place, and the first person to see it is the client.
 
-This folder is what I want read before layout code gets written. Not a component library and not a course. The decisions that should be made before the first line, the references that make those decisions concrete, and one page carried all the way to four rendered widths so the rules have something to point at.
+This folder is what I want read before layout code gets written. Not a component library and not a course. The decisions that should be made before the first line, the references that make those decisions concrete, and three pages carried all the way to four rendered widths, each a different kind of page, so the rules have something to point at.
 
 ## What is in it
 
 | File | What it holds | Lines |
 | --- | --- | --- |
-| `webdesign-skill/SKILL.md` | The front door. Six rules, the order of work, what to read next. | 63 |
+| `webdesign-skill/SKILL.md` | The front door. Six rules, the order of work, what to read next. | 65 |
 | `webdesign-skill/references/brief.md` | The questions to ask once, and the tables that turn a logo, a name and a subject into a palette, a mode, a type pairing and a layout. | 128 |
 | `webdesign-skill/references/taste.md` | The rules themselves: space, type, colour, edges, depth, motion, weight, content. | 112 |
 | `webdesign-skill/references/process.md` | The working loop step by step, with the worksheet for taking a reference apart into numbers. | 149 |
@@ -33,7 +33,9 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/references/free-assets.md` | Models, textures, icons, illustrations and fonts that are free to ship, with the licence that applies. | 58 |
 | `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 580 |
 | `webdesign-skill/examples/hero.md` | The nine decisions behind it, in order. | 62 |
-| `webdesign.md` | Everything above, compressed into one portable file for a paste box. Generated. | 116 |
+| `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 377 |
+| `webdesign-skill/examples/settings.html` | A settings interface, where the component rules are visible. | 559 |
+| `webdesign.md` | Everything above, compressed into one portable file for a paste box. Generated. | 118 |
 | `AGENTS.md` | The short version for a project root. Generated. | 31 |
 | `install.md` | The four install routes, in detail. | 48 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
@@ -57,7 +59,11 @@ python3 build.py
 
 It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. Standard library only. It fails loudly if a rule title or the rule count changed, so a stale file cannot be produced quietly. Editing the two generated files by hand is pointless.
 
-## One page, built all the way through
+## Three pages, built all the way through
+
+Three pages, three different jobs, and no shared look. Each one was rendered at 1440, 1024, 768 and 390 and looked at before it was called done.
+
+### A hero, for a product
 
 `webdesign-skill/examples/hero.html` is a hero for a sprite sheet cutter, a small tool that cuts a grid of animation frames out of one image.
 
@@ -78,6 +84,28 @@ What that one idea decided, without any further styling:
 Four widths, rendered and looked at: 360, 768, 1024, 1440. At 360 the sheet moves below the copy and the facts stack into a column; at 768 the copy goes full width and the object follows it; at 1024 the two columns come back with a narrower measure; at 1440 the sheet gets the air it needs. Each one was a decision, not a scale factor.
 
 `webdesign-skill/examples/hero.md` walks through all nine decisions in order, and `webdesign-skill/references/anti-patterns.md` has the twenty-four marks the first version was carrying.
+
+### A page in Arabic
+
+![An Arabic book page on warm paper, with the title in a kufi face, a red rubricated first line, a marginal note, and a chapter list](docs/arabic.png)
+
+A book page for كليلة ودمنة, the fables Ibn al-Muqaffa translated into Arabic in the second century of the Hijra. It is not a translation of the hero. Arabic is the language of the subject, so the page starts there and the design follows: a folio frame, a ruled baseline that the text sits on, a rubricated opening line, a marginal note in the outer margin, a chapter list, a colophon.
+
+What it demonstrates, rule by rule:
+
+- `lang="ar"` and `dir="rtl"` on the html element, and not one physical direction property in the CSS. Everything is `padding-inline`, `inset-inline-start`, `border-inline-end`, `text-align: end`.
+- The Latin publisher name inside an Arabic header is isolated with its own `lang`, `dir="ltr"` and `unicode-bidi: isolate`, set in Inter. Arabic and Latin never share a face.
+- Numbers go through `Intl.NumberFormat('ar-EG')`, with the Arabic-Indic digits written in the markup as the fallback, so the page still reads with script off.
+- Two Arabic faces from the shortlist in `fonts.md`: Noto Naskh Arabic for reading, Noto Kufi Arabic for the title, both self hosted, both under the OFL, both recorded in `examples/fonts/LICENSES.md`.
+- Leading at 41px on a ruled baseline, which is the Arabic line height the reference asks for, not the Latin one.
+
+### A settings interface
+
+![A settings screen with a section rail, form rows, toggles, a device table and a danger zone](docs/settings.png)
+
+A settings screen for a file sync tool. The opposite kind of page to a hero: no display type, no object, no depth, nothing to look at twice. It is rows.
+
+What it demonstrates is `references/components.md`, applied: every control built from the page's tokens (36px fields, 8px radius, one accent, one focus ring), a toggle made of a checkbox and two spans with no library, a table that drops a column at 360 instead of squeezing six, a locked control that says why it is locked, a danger zone that looks different from everything else on purpose, and exactly one primary button. The only motion is 160ms on a colour.
 
 ## The rules
 

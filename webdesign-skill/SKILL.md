@@ -57,6 +57,8 @@ Brief first: `brief.md` has what to ask for, how to decide the rest from the log
 - `references/blender.md` a custom 3D asset from model to export, with the budgets that keep a phone happy.
 - `references/anti-patterns.md` the shapes that make a page read as machine-made, and what to do instead.
 - `examples/hero.html` a complete hero with real depth. Open it before reading `examples/hero.md`, which explains the nine decisions behind it.
+- `examples/arabic.html` a page in Arabic, right to left, with the direction, type, number and font rules applied, and a self hosted Arabic face.
+- `examples/settings.html` a settings interface. Same rules, different kind of page, and the place to see the component rules at work.
 
 ## Stop
 

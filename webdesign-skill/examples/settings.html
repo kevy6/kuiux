@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync and storage, Harbor settings</title>
+<style>
+  @font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter-400-600.woff2') format('woff2');
+    font-weight: 400 600;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --ink: #1c1b19;
+    --ink-2: #6c675e;
+    --ink-3: #928c81;
+    --line: #e3dfd5;
+    --line-2: #eeebe3;
+    --accent: #1f5f4e;
+    --accent-ink: #ffffff;
+    --accent-soft: #e6efea;
+    --danger: #9d3527;
+    --radius: 10px;
+    --unit: 4px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .shell { max-width: 1120px; margin: 0 auto; padding: 0 24px 96px; }
+
+  /* top bar */
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 56px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--accent);
+    position: relative;
+    flex: none;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 7px 6px 7px 12px;
+    background: var(--bg);
+    border-radius: 2px;
+  }
+
+  .product { font-weight: 600; letter-spacing: -0.01em; }
+
+  .crumb { color: var(--ink-3); display: flex; gap: 8px; align-items: center; }
+  .crumb span { color: var(--ink-2); }
+
+  .top .spacer { flex: 1; }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-3);
+    font-size: 13px;
+    min-width: 180px;
+  }
+
+  .search kbd {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  /* layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 56px;
+    padding-top: 40px;
+  }
+
+  .rail { position: sticky; top: 24px; align-self: start; }
+
+  .rail h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    margin: 0 0 10px;
+  }
+
+  .rail ul { list-style: none; margin: 0 0 24px; padding: 0; }
+
+  .rail a {
+    display: block;
+    padding: 6px 10px;
+    margin-left: -10px;
+    border-radius: 6px;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+
+  .rail a:hover { background: var(--line-2); color: var(--ink); }
+
+  .rail a[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .content { max-width: 660px; }
+
+  h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    font-weight: 600;
+  }
+
+  .sub { color: var(--ink-2); margin: 0 0 32px; max-width: 56ch; }
+
+  section { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 24px; }
+  section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .section-hint { color: var(--ink-2); font-size: 13px; margin: 0 0 18px; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 24px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-2);
+  }
+
+  .row:first-of-type { border-top: 0; }
+
+  .row > div label, .row > div .label { font-weight: 500; display: block; }
+
+  .hint { color: var(--ink-2); font-size: 12.5px; margin: 2px 0 0; }
+
+  .control { justify-self: end; width: 100%; }
+
+  input[type="text"], select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+
+  input[type="text"]:hover, select:hover { border-color: #d5d0c4; }
+
+  input[type="text"]:focus-visible, select:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  input[type="text"]:disabled {
+    background: var(--line-2);
+    color: var(--ink-3);
+    cursor: not-allowed;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+                      linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 30px;
+  }
+
+  /* toggle */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    justify-self: end;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+
+  .track {
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    background: #ddd8cc;
+    position: relative;
+    transition: background 160ms var(--ease);
+    flex: none;
+  }
+
+  .track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(28, 27, 25, 0.28);
+    transition: transform 160ms var(--ease);
+  }
+
+  .toggle input:checked + .track { background: var(--accent); }
+  .toggle input:checked + .track::after { transform: translateX(16px); }
+  .toggle input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .toggle input:disabled + .track { opacity: 0.5; cursor: not-allowed; }
+
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+  th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--ink-3);
+    font-size: 12px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  td { padding: 10px 0; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+
+  td:last-child, th:last-child { text-align: right; }
+
+  .device { display: flex; align-items: center; gap: 8px; }
+  .device .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .device .dot.old { background: var(--ink-3); }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-left: 6px;
+  }
+
+  /* buttons */
+  .btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
+  }
+
+  .btn:hover { border-color: #d5d0c4; background: #fdfcfa; }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .btn.primary:hover { background: #1a5142; border-color: #1a5142; }
+
+  .btn.quiet { border-color: transparent; background: transparent; color: var(--accent); padding: 0 6px; height: 28px; }
+  .btn.quiet:hover { background: var(--accent-soft); }
+
+  .btn.danger { color: var(--danger); border-color: #e3cfc9; }
+  .btn.danger:hover { background: #fbf1ef; border-color: #d9bdb5; }
+
+  .btn:disabled { color: var(--ink-3); border-color: var(--line); background: var(--line-2); cursor: not-allowed; }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 4px;
+  }
+
+  .actions .note { color: var(--ink-3); font-size: 12.5px; margin-left: auto; }
+
+  .danger-zone {
+    border: 1px solid #e3cfc9;
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdfaf9;
+  }
+
+  .danger-zone p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-2); }
+
+  .mono { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+    .rail { position: static; }
+    .rail ul { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 4px; margin-bottom: 8px; }
+    .rail ul li { flex: none; }
+    .rail a { margin-left: 0; white-space: nowrap; border: 1px solid var(--line); }
+    .rail h2 { display: none; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+    .control, .toggle { justify-self: start; }
+    .content { max-width: none; }
+  }
+
+  @media (max-width: 560px) {
+    .shell { padding: 0 16px 64px; }
+    .search { display: none; }
+    .crumb .sep { display: none; }
+    .crumb span { display: none; }
+    h1 { font-size: 22px; }
+    .danger-zone { flex-direction: column; align-items: stretch; }
+    .actions { flex-wrap: wrap; }
+    .actions .note { margin-left: 0; flex-basis: 100%; }
+    table { font-size: 12.5px; }
+    th:nth-child(2), td:nth-child(2) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="mark" aria-hidden="true"></div>
+    <span class="product">Harbor</span>
+    <span class="crumb"><span class="sep">/</span> Settings <span class="sep">/</span> <span>Sync</span></span>
+    <span class="spacer"></span>
+    <div class="search" role="search">Search settings <kbd>/</kbd></div>
+    <div class="avatar" title="Signed in as Kevy">K</div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Settings sections">
+      <h2>Workspace</h2>
+      <ul>
+        <li><a href="#">General</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Billing</a></li>
+      </ul>
+      <h2>This device</h2>
+      <ul>
+        <li><a href="#" aria-current="page">Sync and storage</a></li>
+        <li><a href="#">Notifications</a></li>
+        <li><a href="#">Shortcuts</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <h1>Sync and storage</h1>
+      <p class="sub">Choose what this device keeps on disk, how much bandwidth it uses, and which other devices can see the workspace.</p>
+
+      <section>
+        <h2 class="section-title">This device</h2>
+        <p class="section-hint">The name other members see in the activity log.</p>
+
+        <div class="row">
+          <div>
+            <label for="device-name">Device name</label>
+            <p class="hint">Up to 40 characters. Changing it does not re-sync anything.</p>
+          </div>
+          <div class="control">
+            <input type="text" id="device-name" value="Kevy's laptop" maxlength="40">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="folder">Local folder</label>
+            <p class="hint">Where synced files are written on this machine.</p>
+          </div>
+          <div class="control">
+            <input type="text" id="folder" value="~/Harbor" disabled>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label" id="lbl-bandwidth">Upload limit</span>
+            <p class="hint">Applies to background sync only. Manual uploads are never limited.</p>
+          </div>
+          <div class="control">
+            <select aria-labelledby="lbl-bandwidth">
+              <option>No limit</option>
+              <option selected>2 MB/s</option>
+              <option>500 KB/s</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Storage</h2>
+        <p class="section-hint">How long deleted files stay recoverable, and what stays offline.</p>
+
+        <div class="row">
+          <div>
+            <span class="label" id="lbl-offline">Keep files offline</span>
+            <p class="hint">Files stay on disk when the workspace is not open.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked aria-labelledby="lbl-offline">
+            <span class="track"></span>
+            <span>On</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label" id="lbl-thumbs">Preview thumbnails</span>
+            <p class="hint">Uses about 2% more space. Turn it off on a small disk.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" aria-labelledby="lbl-thumbs">
+            <span class="track"></span>
+            <span>Off</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div>
+            <span class="label" id="lbl-versions">Version history</span>
+            <p class="hint">Unavailable on the free plan. Upgrade to keep versions for 30 days.</p>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" disabled aria-labelledby="lbl-versions">
+            <span class="track"></span>
+            <span>Locked</span>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Signed in devices</h2>
+        <p class="section-hint">Revoking a device signs it out and removes its offline copy.</p>
+        <table>
+          <thead>
+            <tr><th>Device</th><th>Location</th><th>Last active</th><th><span class="visually-hidden">Action</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="device"><span class="dot"></span> Kevy's laptop <span class="tag">This device</span></span></td>
+              <td>Cairo, EG</td>
+              <td>Just now</td>
+              <td><button class="btn quiet" disabled>Revoke</button></td>
+            </tr>
+            <tr>
+              <td><span class="device"><span class="dot old"></span> Pixel 8</span></td>
+              <td>Cairo, EG</td>
+              <td>2 hours ago</td>
+              <td><button class="btn quiet">Revoke</button></td>
+            </tr>
+            <tr>
+              <td><span class="device"><span class="dot old"></span> Studio iMac</span></td>
+              <td>Alexandria, EG</td>
+              <td>12 days ago</td>
+              <td><button class="btn quiet">Revoke</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2 class="section-title">Remove this device</h2>
+        <p class="section-hint">The workspace stays in the cloud. Only the local copy is removed.</p>
+        <div class="danger-zone">
+          <div>
+            <strong>Remove Harbor from this laptop</strong>
+            <p>Deletes the local folder and the cache. This cannot be undone from here.</p>
+          </div>
+          <button class="btn danger">Remove device</button>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="btn primary">Save changes</button>
+        <button class="btn">Discard</button>
+        <span class="note">Last saved <span class="mono">2 minutes ago</span></span>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

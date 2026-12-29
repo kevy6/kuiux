@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كليلة ودمنة، دار المحبرة</title>
+<style>
+  @font-face {
+    font-family: 'Noto Naskh Arabic';
+    src: url('fonts/noto-naskh-arabic-400-700.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Noto Kufi Arabic';
+    src: url('fonts/noto-kufi-arabic-500-700.woff2') format('woff2');
+    font-weight: 500 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter-400-600.woff2') format('woff2');
+    font-weight: 400 600;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #f3ecdd;
+    --paper-2: #ece3d0;
+    --ink: #221c14;
+    --ink-2: #4e4436;
+    --rubric: #96291d;
+    --rule: rgba(34, 28, 20, 0.22);
+    --rule-soft: rgba(34, 28, 20, 0.08);
+    --naskh: 'Noto Naskh Arabic', 'Times New Roman', serif;
+    --kufi: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
+    --latin: 'Inter', system-ui, sans-serif;
+    --baseline: 41px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--naskh);
+    font-size: 20px;
+    line-height: var(--baseline);
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 56px);
+    padding-block: 0 clamp(40px, 6vw, 88px);
+  }
+
+  .latin {
+    font-family: var(--latin);
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-size: 0.72em;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+
+  /* the frame the page sits in, the way a printed folio sits inside its margin */
+  .folio {
+    border: 1px solid var(--rule);
+    padding: clamp(18px, 3vw, 40px);
+    margin-block-start: clamp(16px, 2vw, 28px);
+    position: relative;
+  }
+
+  .folio-no {
+    font-family: var(--naskh);
+    font-size: 15px;
+    color: var(--rubric);
+    min-width: 1.4em;
+    text-align: end;
+  }
+
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block-end: 14px;
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .brand {
+    font-family: var(--kufi);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .brand .latin { font-size: 11px; }
+
+  .top nav {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 28px);
+    font-size: 15px;
+  }
+
+  .top nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding-block-end: 2px;
+    border-block-end: 1px solid transparent;
+  }
+
+  .top nav a:hover { border-block-end-color: var(--rule); }
+  .top nav a:focus-visible {
+    outline: 2px solid var(--rubric);
+    outline-offset: 3px;
+  }
+
+  .masthead {
+    padding-block: clamp(28px, 5vw, 60px) clamp(18px, 3vw, 32px);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .kicker {
+    font-size: 14px;
+    color: var(--rubric);
+    margin: 0 0 10px;
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-family: var(--kufi);
+    font-weight: 700;
+    font-size: clamp(38px, 7.4vw, 84px);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+  }
+
+  .byline {
+    font-size: 19px;
+    color: var(--ink-2);
+    margin: 0 0 clamp(14px, 2vw, 22px);
+  }
+
+  .lede {
+    font-size: clamp(20px, 2.1vw, 24px);
+    line-height: 1.85;
+    max-width: 30em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 240px);
+    column-gap: clamp(28px, 4vw, 64px);
+    padding-block-start: clamp(26px, 4vw, 44px);
+  }
+
+  /* the text column sits on a ruled baseline, the way a manuscript page is ruled */
+  .text {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--baseline) - 1px),
+      var(--rule-soft) calc(var(--baseline) - 1px),
+      var(--rule-soft) var(--baseline)
+    );
+    background-position: 0 13px;
+    max-width: 33em;
+  }
+
+  .text p { margin: 0 0 var(--baseline); }
+
+  .text p:first-child::first-line { color: var(--rubric); }
+
+  .margin-note {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--ink-2);
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 16px;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+
+  .margin-note .label {
+    display: block;
+    font-family: var(--kufi);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rubric);
+    margin-block-end: 6px;
+  }
+
+  .chapters {
+    grid-column: 1 / -1;
+    margin-block-start: clamp(30px, 5vw, 56px);
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .chapters h2 {
+    font-family: var(--kufi);
+    font-weight: 700;
+    font-size: 20px;
+    margin: 18px 0 6px;
+  }
+
+  .chapters ol {
+    max-width: 36em;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .chapters li {
+    display: grid;
+    grid-template-columns: 3.2em minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 13px;
+    border-block-start: 1px solid var(--rule-soft);
+  }
+
+  .chapters li:first-child { border-block-start: 0; }
+
+  .chapters .num {
+    font-family: var(--naskh);
+    font-size: 17px;
+    color: var(--rubric);
+  }
+
+  .chapters .title { font-size: 19px; }
+
+  .chapters .note {
+    font-size: 14px;
+    color: var(--ink-2);
+    text-align: end;
+  }
+
+  .colophon {
+    grid-column: 1 / -1;
+    margin-block-start: clamp(34px, 5vw, 60px);
+    padding-block: 18px;
+    border-block: 1px solid var(--rule);
+    text-align: center;
+    font-family: var(--kufi);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block-start: 18px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  footer .note { font-size: 12px; color: var(--ink-2); opacity: 0.85; }
+
+  @media (max-width: 1000px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 26px;
+    }
+    .margin-note {
+      position: static;
+      order: -1;
+      border-inline-start: 0;
+      border-inline-end: 3px solid var(--rubric);
+      padding-inline-start: 0;
+      padding-inline-end: 14px;
+      max-width: none;
+    }
+    .text { max-width: 36em; }
+  }
+
+  @media (max-width: 620px) {
+    body { font-size: 19px; --baseline: 38px; }
+    .folio { padding: 16px 14px 20px; }
+    .top { flex-wrap: wrap; gap: 10px 16px; }
+    .top nav { flex-basis: 100%; order: 3; gap: 16px; font-size: 14px; }
+    .chapters li { grid-template-columns: 2.4em minmax(0, 1fr); row-gap: 2px; }
+    .chapters .note { grid-column: 2; text-align: start; }
+    .text { background-image: none; }
+    footer { flex-direction: column; gap: 8px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .masthead > * { animation: rise 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+    .masthead > *:nth-child(2) { animation-delay: 70ms; }
+    .masthead > *:nth-child(3) { animation-delay: 140ms; }
+    .masthead > *:nth-child(4) { animation-delay: 210ms; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="folio">
+    <header class="top">
+      <div class="brand">دار المحبرة <span class="latin" lang="en">Dar al-Mihbara</span></div>
+      <nav aria-label="القائمة">
+        <a href="#kitab">الكتاب</a>
+        <a href="#abwab">الأبواب</a>
+        <a href="#colophon">عن الدار</a>
+      </nav>
+      <span class="folio-no"><span class="num" data-num="2">٢</span></span>
+    </header>
+
+    <div class="masthead">
+      <p class="kicker">من مطبوعات الدار</p>
+      <h1>كليلة ودمنة</h1>
+      <p class="byline">ترجمة عبد الله بن المقفع</p>
+      <p class="lede">حكايات على ألسنة الحيوان، نقلها ابن المقفع إلى العربية في القرن الثاني الهجري عن الفارسية، وأصلها هندي. ظاهرها حديث بين الوحوش، وباطنها كتاب سياسة وأخلاق.</p>
+    </div>
+
+    <div class="body" id="kitab">
+      <div class="text">
+        <p>إطار الكتاب ملك يُسمّى دبشليم، وفيلسوف يُسمّى بيدبا، يضع له كتابا على ألسنة الحيوان لينتفع به في سياسته. وأشهر شخصياته ابنا آوى، كليلة ودمنة، ومنهما أخذ الكتاب اسمه.</p>
+        <p>وكل باب حكاية داخل حكاية. تبدأ الحكاية الكبرى، ثم يدخل فيها المحاور حكاية أصغر شاهدا على قوله، فتصير الحكايات كطبقات الورق في نسخة مخطوطة. ومن هذا التركيب جاء صيت الكتاب عند من كتبوا في السياسة والأخلاق.</p>
+        <p>وقد قُرئ الكتاب على الملوك كما قُرئ على العامة، لأنه لا يخاطب أحدا بلغة الأمر. يجعل الحيوان يتكلم، ويترك القارئ يستخرج من الحكاية ما يخصه، وهذا أبلغ من النصيحة المباشرة.</p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">حاشية</span>
+        في النسخ القديمة تُكتب عناوين الأبواب بالأحمر، ويُسمّى ذلك التوريق. ومن هذا التقليد جاء لون العنوان في هذه الصفحة.
+      </aside>
+
+      <section class="chapters" id="abwab">
+        <h2>الأبواب</h2>
+        <ol>
+          <li><span class="num" data-num="1">١</span><span class="title">الأسد والثور</span><span class="note">في الصحبة وسوء الظن</span></li>
+          <li><span class="num" data-num="2">٢</span><span class="title">الحمامة المطوقة</span><span class="note">في التعاون ونجاة الجماعة</span></li>
+          <li><span class="num" data-num="3">٣</span><span class="title">البوم والغربان</span><span class="note">في الحيلة والخداع</span></li>
+          <li><span class="num" data-num="4">٤</span><span class="title">القرد والغيلم</span><span class="note">في الحرص والرضا</span></li>
+          <li><span class="num" data-num="5">٥</span><span class="title">الناسك والضيف</span><span class="note">في الكرم وحسن الضيافة</span></li>
+        </ol>
+      </section>
+
+      <p class="colophon" id="colophon">تمّ الكتاب، والحمد لله وحده</p>
+    </div>
+
+    <footer>
+      <span>دار المحبرة <span class="latin" lang="en">Dar al-Mihbara</span></span>
+      <span class="note">صفحة توضيحية داخل مجلد مهارة التصميم، والدار خيالية والكتاب حقيقي.</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Arabic-Indic digits through Intl, with the plain digits already in the markup
+  // as the fallback when script does not run.
+  const arabic = new Intl.NumberFormat('ar-EG');
+  document.querySelectorAll('.num').forEach(function (el) {
+    el.textContent = arabic.format(Number(el.dataset.num));
+  });
+</script>
+</body>
+</html>
