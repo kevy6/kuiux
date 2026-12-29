@@ -186,7 +186,7 @@ def main():
         "",
         files,
         "",
-        "Built from the folder by build.py. Edit the folder, then run build.py again.",
+        "مبني من المجلد بـbuild.py. عدّل المجلد، ثم شغّل build.py مرة أخرى.",
         "",
     ]
 
@@ -217,7 +217,7 @@ def main():
         "",
         "Full detail, in `webdesign-skill/references/`: taste, process, where-to-look, fonts, 3d, blender, free-assets, components, bilingual, arabic, anti-patterns.",
         "",
-        "Built from the folder by build.py. Edit the folder, then run build.py again.",
+        "مبني من المجلد بـbuild.py. عدّل المجلد، ثم شغّل build.py مرة أخرى.",
         "",
     ]
 

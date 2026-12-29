@@ -1,62 +1,61 @@
-# The hero, and why it looks like that
+# واجهة «مِداد»، ولماذا تبدو هكذا
 
-Open `hero.html` in a browser before reading this. It is one file, with its two fonts in `fonts/` and no network requests.
+افتح `hero.html` في المتصفح قبل أن تقرأ هذا. ملف واحد، وخطان في `fonts/`، ولا طلب شبكة واحد.
 
-## The direction, in one sentence
+## الاتجاه، في جملة واحدة
 
-A sprite sheet printed on paper, lying on a light table, with the tool's grid, a selected frame, a cut line and a lens on it.
+ورقة نموذج طباعي على مكتب مصمم: نص عربي مضبوط، تحته مسطرة وعلامة قياس، وإلى جانبه أرقام السطر والحجم والطول.
 
-That sentence is the whole design. Every element comes from it, which is why the page does not look like a dark hero with a glowing object, the shape that most generated pages arrive at.
+هذه الجملة هي التصميم كله. كل عنصر في الصفحة يخرج منها، ولهذا لا تشبه واجهة داكنة يتوهج فيها شيء، وهو الشكل الذي تصل إليه معظم الصفحات المولدة.
 
-## Why it is light
+## لماذا فاتحة
 
-The artifact is paper. A sheet is something you print, cut and pin up, so the page is the material it lives on. That is the rule in `brief.md`: when the subject has a physical artifact, follow the material.
+المادة ورق. والورق شيء يُطبع ويُقاس، فالصفحة بلون ما تحمله الورقة نفسها. وهذه قاعدة `brief.md`: إذا كان الموضوع له أثر مادي، فاتبع مادته.
 
-Light also does something useful: it is the opposite of what every tool in this category does. A dark page would have been the safe choice and the forgettable one.
+والفاتح يفعل شيئا نافعا أيضا: هو عكس ما يفعله كل منتج في هذا الباب. الصفحة الداكنة كانت الخيار الآمن، والخيار المنسي.
 
-## What carries the composition
+## ما يحمل التركيب
 
-The headline. "One sheet in. Every frame out." is set in Bricolage Grotesque at 82px with tracking at -0.042em, in two lines at the left edge, and it is the largest thing on the page by a wide margin. The sheet sits to its right with air between them, so the eye reads the sentence first and the object second, which is the order the product needs.
+العنوان. «اضبط النص العربي قبل أن يذهب إلى المطبعة.» بخط Alexandria عند 54 بكسل على المكتب، وارتفاع سطر 1.24، وسطران عند حد 21 حرفا، وهو أكبر شيء في الصفحة بفارق واضح. ونموذج النص يجلس إلى جانبه، وبينهما هواء، فتقرأ العين الجملة أولا والشيء ثانيا، وهو الترتيب الذي يحتاجه المنتج.
 
-Everything else is small on purpose: a 14px kicker, an 18px lede, three 14px facts. One loud element, and the rest quiet.
+وكل ما بعد ذلك صغير عن قصد: مقدمة 19 بكسل، وثلاثة أعمدة بعنوان 18 بكسل ونص 16.
 
-## The nine decisions
+## القرارات الثمانية
 
-1. **A paper surface with a grid.** A cool paper (#e7eae4) with a 28px grid at 4.5% ink and 35% grain, so the flat colour has a surface and the page reads as a cutting mat rather than a colour swatch.
-2. **Two families, no mono.** Bricolage Grotesque for the headline and the wordmark, Inter for everything else. A monospace face for the small labels would have been the tell, so the numbers use Inter with tabular figures.
-3. **The sheet is an object, not an image.** It sits in a 1500px perspective at `rotateX(13deg) rotateY(-11deg) rotateZ(-3deg)`, with a 1px border, a 3px paper edge under it and a two part shadow. The crop marks are outside the sheet, because that is where crop marks live.
-4. **The tool's own overlay.** A 26px ruler with real ticks along the top edge, a 1px cell grid at 7% ink over the art, and the file name under the sheet. These are the interface, drawn as print furniture.
-5. **One selection, one cut.** The selected frame has a 2px vermilion border and four handles. The cut line runs down the same edge, dashed, in the same vermilion. Two marks, one story: this frame is chosen, and it is about to come off the sheet.
-6. **A lens that is glass.** A 134px circle on the sheet's corner, rotating with the sheet because it lies on it. Inside: the selected frame at 5x. On top: a white rim, a soft inner shade at the bottom, one specular highlight at the top left, and a shadow on the paper. No blur, because blur alone is not glass.
-7. **One motion.** The sheet settles: it rises 22px and straightens from 4.5 to 3 degrees over 900ms on `cubic-bezier(0.16, 1, 0.3, 1)`. The lens fades and scales from 0.86 to 1 over 700ms, starting 260ms in. The cut line draws from the top over 700ms. One moment, not four effects.
-8. **The sprite is real.** Eight frames of a coin turning, drawn from `Math.cos` on the frame index, in two tones of ink, on a canvas at 6x. The "32 px" and "8 frames" labels come from the same constants the canvas uses, so the numbers cannot drift from the art.
-9. **Four widths, each designed.** At 1440 it is two columns. At 1024 the sheet shrinks and the scene loses its negative margin, because that is where the columns stop earning their width. At 768 it is one column with the sheet under the text. At 360 the rotation shallows, the crop marks pull in, the lens drops to 84px, and the navigation keeps only the action.
+1. **وحدة 8 بكسل.** كل مسافة في الصفحة مضاعف لها: 16 داخل الشريط، و24 حشو الصفحة، و64 بين نصفَي الواجهة. لا رقم في الملف ليس من مضاعفاتها، فتنتظم المسافات ولا تُضبط بالنظر.
+2. **خطان، لا ثالث.** Alexandria للعنوان ونموذج النص والاسم، وIBM Plex Sans Arabic للمتن. والخط الثالث، أحادي العرض، كان سيكون العلامة التي تكشف الصفحة، فأرقام النموذج بخط المتن مع `tabular-nums` كي لا ترتجف عند التغيير.
+3. **الألوان أربعة، لا أكثر.** ورق دافئ (#f4f1ea)، وحبر شبه أسود (#1c1b18)، ورمادي واحد للنص الثاني (#6b675e)، ولون واحد للفعل (#9b2c1f). الأحمر يستعمل في ثلاث نقاط فقط: النقطة بعد الاسم، وعلامة المسطرة، والزر.
+4. **نموذج النص هو الموضوع، لا صورة له.** صفحة بيضاء داخل إطار، بحد رفيع وظلين: ظل قريب ثابت، وظل بعيد ناعم. والنص داخلها بخط العرض عند 34 بكسل، تحته مسطرة، وعلى المسطرة علامة حمراء صغيرة تقول من أين يبدأ القياس.
+5. **الأرقام تحت المسطرة.** ثلاثة: تباعد الأسطر، وحجم النص، وطول السطر. صغيرة، رمادية، وكل رقم بخط العرض فوقه، لأنها قراءات جهاز لا زخرفة.
+6. **ثلاثة أعمدة تشرح كيف يعمل، بلا أيقونات.** كل عمود عنوان قصير وفقرة واحدة: يقرأ ملف الخط، ولا يرسل نصك، ويصدّر ما تحتاجه. والأيقونة كانت ستضيف شكلا بلا معلومة، والصفحة لا تحتمل عنصرا زائدا.
+7. **حركة واحدة.** ثلاثة عناصر تستقر مرة واحدة: العنوان والمقدمة والزرّان تصعد 10 بكسل وتظهر في 700 مللي ثانية على `cubic-bezier(0.22, 1, 0.36, 1)`، بينها 90 مللي ثانية، ثم تسكن الصفحة. ولا شيء يتحرك بعدها. ومن يطلب تقليل الحركة يرى الصفحة نفسها ساكنة.
+8. **أربعة عروض، كل واحد مصمم.** عند 1024 يصير العمودان عمودا واحدا ويسبق النصُ النموذجَ، وتصير الأعمدة ثلاثة إلى عمودين. وعند 768 ينزل المتن إلى 17 بكسل ويلتف الشريط ويصير العمود واحدا. وعند 400 ينزل حشو الصفحة إلى 16، ويقف الشريط في عمود، ويأخذ الزر عرض السطر كله.
 
-## The tells it avoids
+## العلامات التي تتجنبها الصفحة
 
-The page is built against `anti-patterns.md`, and against the newer marks that came out of the research:
+بُنيت الصفحة ضد `anti-patterns.md`، وضد ما خرج من البحث من علامات أحدث:
 
-- No single word in the headline in a different colour or italic.
-- No tracked all-caps label over the heading.
-- No row of small facts joined with middle dots.
-- No monospace for the small labels.
-- No near-black page with one acid accent.
-- No arrow after the links.
-- No row of three identical cards.
-- No glass card floating in a dark field with a glow behind it.
+- لا كلمة في العنوان بلون آخر أو مائل.
+- لا سطر بأحرف كبيرة متباعدة فوق العنوان.
+- لا صف حقائق صغيرة مفصولة بنقاط وسطية.
+- لا خط أحادي العرض للعناوين الصغيرة.
+- لا صفحة شبه سوداء بلون حاد واحد.
+- لا سهم بعد الروابط.
+- لا ثلاثة صناديق متطابقة في صف.
+- لا بطاقة زجاجية تطفو في حقل داكن خلفها هالة.
 
-Each of those is one line of CSS, and each would have made the page look like every other page.
+كل واحدة منها سطر CSS واحد، وكل واحدة كانت ستجعل الصفحة تشبه كل صفحة أخرى.
 
-## What to change for another product
+## ما تغيّره لمنتج آخر
 
-- The headline: the same two-line shape works for any product with an input and an output. Keep the rhythm, change the words.
-- The sheet: swap `drawFrame` for whatever the product makes. The grid, the ruler, the selection and the lens stay.
-- The accent: one value, `--accent`, used on the selection, the cut line and the button. Change it in one place.
-- The paper: a cooler or warmer surface changes the mood more than any other single value.
+- العنوان: الشكل نفسه، سطران عند حد 21 حرفا، يصلح لأي منتج له مدخل ومخرج. احفظ الإيقاع وغيّر الكلمات.
+- النموذج: أبقِ الإطار والمسطرة والعلامة، وغيّر ما بداخله إلى ما ينتجه منتجك.
+- اللون: قيمة واحدة، `--accent`، تستعملها في الزر والعلامة. غيّرها في مكان واحد.
+- الورق: درجة أدفأ أو أبرد تغيّر مزاج الصفحة أكثر من أي قيمة أخرى.
 
-## Checks this page passes
+## ما تجتازه الصفحة
 
-- No horizontal scroll at 360, 768, 1024 or 1440.
-- Buttons 52px tall, focus rings on every control, real text at every width.
-- Reduced motion: the sheet, the lens and the cut line are static, and the page still reads.
-- No network requests. Two local fonts, one HTML file.
+- لا تمرير أفقي عند 360 أو 768 أو 1024 أو 1440.
+- كل نص قابل للقراءة عند كل عرض، والزر 44 بكسل على الأقل، وحدود التركيز ظاهرة على الروابط.
+- تقليل الحركة: العناصر ظاهرة ساكنة، والصفحة تُقرأ كما هي.
+- لا طلب شبكة واحد. خطان محليان، وملف HTML واحد.

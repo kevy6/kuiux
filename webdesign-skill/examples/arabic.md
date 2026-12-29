@@ -1,55 +1,55 @@
-# The Arabic page, and why it looks like that
+# الصفحة العربية، ولماذا تبدو هكذا
 
-Open `arabic.html` in a browser before reading this. One file, three weights in `fonts/`, no network requests.
+افتح `arabic.html` في المتصفح قبل أن تقرأ هذا. ملف واحد، وثلاثة أوزان في `fonts/`، ولا طلب شبكة واحد.
 
-## The direction, in one sentence
+## الاتجاه، في جملة واحدة
 
-A magazine of very short poems whose entire graphic system is the dot, because the dot is the one mark that turns one Arabic letter into another.
+مجلة شعر قصير جدا، نظامها البصري كله هو النقطة، لأن النقطة هي العلامة الوحيدة التي تحوّل حرفا عربيا إلى حرف آخر.
 
-## The subject
+## الموضوع
 
-نقطة is a quarterly of Arabic short poems, published in Cairo. Four issues a year, no poem longer than twelve lines, an index, a poem, an editor's note, a subscription form. A page a reader would actually visit, not a startup's landing page with Arabic on it.
+«نقطة» فصلية للشعر العربي القصير، تصدر في القاهرة. أربعة أعداد في السنة، ولا قصيدة أطول من اثني عشر سطرا، وفهرس، وقصيدة، وكلمة المحرر، ونموذج اشتراك. صفحة يزورها قارئ فعلا، لا صفحة هبوط لشركة ناشئة مكتوبة بالعربية.
 
-The magazine and its poets are invented, and the footer says so in one line. Everything else on the page is a real editorial decision.
+المجلة وشعراؤها متخيلون، والتذييل يقول ذلك في سطر واحد. وكل ما عدا ذلك على الصفحة قرار تحريري حقيقي.
 
-## Why the dot
+## لماذا النقطة
 
-ب ت ث ن ي share one body. One dot above, two above, three above, one below, two below, and they are five different letters. The language is built on that mark, so the page is too: the cover headline ends in a dot, the five letters sit in a strip with their dot counts, and the index numbers are the same accent. One idea, used four times, never explained twice.
+ب ت ث ن ي تشترك في جسم واحد. نقطة فوقه، ونقطتان، وثلاث، ونقطة تحته، ونقطتان، فتصير خمسة حروف مختلفة. اللغة مبنية على تلك العلامة، والصفحة كذلك: عنوان الغلاف ينتهي بنقطة، والحروف الخمسة تقف في شريط بعدد نقاطها، وأرقام الفهرس باللون نفسه. فكرة واحدة، تستعمل أربع مرات، ولا تُشرح مرتين.
 
-## The pairing, one line each
+## المزاوجة، سطر لكل خط
 
-- **Alexandria, display.** Geometric and wide, with heavy round dots, so the masthead at 118px has weight and a flat contemporary voice instead of calligraphic nostalgia.
-- **IBM Plex Sans Arabic, text.** A humanist text face drawn for screens, narrower than the display, so a 19px column still reads at 360 without the line turning into a ladder.
+- **Alexandria، للعرض.** هندسي عريض، ونقاط مستديرة ثقيلة، فيحمل الاسم عند 118 بكسل وزنا وصوتا معاصرا مسطحا، لا حنينا إلى الخط الكوفي.
+- **IBM Plex Sans Arabic، للمتن.** خط متن إنساني مرسوم للشاشات، أضيق من خط العرض، فيبقى عمود 19 بكسل مقروءا عند 360 ولا يتحول السطر إلى سلّم.
 
-Both are under the SIL Open Font License, both are self-hosted in `fonts/`, both are in `fonts/LICENSES.md`. No third party request at any width.
+كلاهما تحت رخصة SIL للخطوط المفتوحة، وكلاهما مستضاف محليا في `fonts/`، وكلاهما مسجل في `fonts/LICENSES.md`. ولا طلب لطرف ثالث عند أي عرض.
 
-The pair before this one was Noto Naskh Arabic for reading and Noto Kufi Arabic for the title. That is the safe pair: correct, licensed, and invisible. It gives a page no voice at all, which is why it is the first thing `references/fonts.md` now warns against.
+والزوج الذي سبق هذا كان Noto Naskh Arabic للقراءة وNoto Kufi Arabic للعنوان. ذلك هو الزوج الآمن: صحيح، ومرخص، وغير مرئي. لا يعطي الصفحة صوتا أصلا، ولهذا صار أول ما يحذر منه `references/fonts.md`.
 
-## What carries the composition
+## ما يحمل التركيب
 
-The headline and the letter strip. The headline is the largest thing on the page by a wide margin, and the strip under it is the only decorated element. Everything else is small: 13px labels, a 19px lede, 15px metadata. One loud element, one device, and the rest quiet.
+العنوان وشريط الحروف. العنوان أكبر شيء في الصفحة بفارق واضح، والشريط تحته هو العنصر المزخرف الوحيد. وكل ما بعده صغير: عناوين 13 بكسل، ومقدمة 19، وبيانات 15. عنصر صاخب واحد، ووسيلة واحدة، والباقي هادئ.
 
-## The decisions
+## القرارات
 
-1. **Paper, ink, one accent.** Warm off-white (#fbf9f5), near-black ink (#14110f), and one ultramarine (#1e35c8) used on the full stop, the dot counts, the index numbers and the button hover. Nothing else is coloured.
-2. **No physical direction property anywhere.** `lang="ar"` and `dir="rtl"` on the html element, then `padding-inline`, `inset-inline-start`, `border-inline-start`, `text-align: start`. The one place a side is named is `unicode-bidi: isolate` on the email address.
-3. **Numbers through `Intl.NumberFormat('ar-EG')`**, with Arabic-Indic digits already in the markup as the fallback, so the page reads with script off.
-4. **The Latin run is isolated.** `hello@nuqta.example` carries `dir="ltr"` and `unicode-bidi: isolate`, so the address does not reorder around the Arabic beside it.
-5. **Arabic type rules.** Leading at 1.9 for body and 2.1 for the poem, no letter-spacing, no fake italic, display leading at 1.24 because the marks collide below that.
-6. **One motion.** The cover settles once: the kicker, the two headline lines and the lede rise 0.28em with a 90ms stagger over 700ms. Nothing else on the page moves. Reduced motion gets the same page, static.
-7. **Four widths, each designed.** At 1440 the cover is two columns and the poem sits in the right half with the page's white margin to its left. At 1024 the cover stacks and the masthead drops to 86px. At 768 the index rows break into two lines, title above, poet and length under it. At 360 the letter strip goes to three columns, the subscribe button goes full width, and the footer stacks.
+1. **ورق وحبر ولون واحد.** أبيض دافئ (#fbf9f5)، وحبر شبه أسود (#14110f)، ولازوردي واحد (#1e35c8) في النقطة الختامية وعدد النقاط وأرقام الفهرس وحدود الزر. ولا شيء آخر ملوّن.
+2. **لا خاصية اتجاه مادية في الملف.** `lang="ar"` و`dir="rtl"` على عنصر html، ثم `padding-inline` و`inset-inline-start` و`border-inline-start` و`text-align: start`. والمكان الوحيد الذي يُسمّى فيه جانب هو `unicode-bidi: isolate` على البريد.
+3. **الأرقام عبر `Intl.NumberFormat('ar-EG')`**، والأرقام الهندية موجودة في الترميز نفسه كبديل، فتُقرأ الصفحة حتى مع تعطيل السكربت.
+4. **المقطع اللاتيني معزول.** `hello@nuqta.example` يحمل `dir="ltr"` و`unicode-bidi: isolate`، فلا يعيد ترتيب نفسه بين العربية التي حوله.
+5. **قواعد النص العربي.** تباعد 1.9 للمتن و2.1 للقصيدة، ولا تباعد حروف، ولا مائل مزيّف، وتباعد العنوان 1.24 لأن التشكيل يتصادم تحته.
+6. **حركة واحدة.** الغلاف يستقر مرة واحدة: السطر التمهيدي وسطرا العنوان والمقدمة تصعد 0.28em بفاصل 90 مللي ثانية خلال 700. ولا شيء آخر يتحرك. ومن يطلب تقليل الحركة يرى الصفحة نفسها ساكنة.
+7. **أربعة عروض، كل واحد مصمم.** عند 1440 الغلاف عمودان والقصيدة في النصف الأيمن وبينها وبين الحافة هامش الصفحة الأبيض. وعند 1024 يتكدس الغلاف وينزل الاسم إلى 86 بكسل. وعند 768 تنكسر صفوف الفهرس إلى سطرين، العنوان فوق، والشاعر والطول تحته. وعند 360 يصير شريط الحروف ثلاثة أعمدة، وزر الاشتراك بعرض السطر، ويتكدس التذييل.
 
-## The tells it avoids
+## العلامات التي تتجنبها
 
-- No middle dots between metadata. Commas, or a line break.
-- No tracked all-caps eyebrow, no monospace for small labels.
-- No accent word inside the headline.
-- No row of three equal cards. The index is a list, because a contents page is a list.
-- No manuscript furniture. No folio frame, no ruled baseline, no rubrication, no marginal note. The first version of this page had all four and read as a facsimile of an old book.
+- لا نقاط وسطية بين البيانات. فاصلة، أو سطر جديد.
+- لا سطر تمهيدي بأحرف كبيرة متباعدة، ولا خط أحادي العرض للعناوين الصغيرة.
+- لا كلمة بلون داخل العنوان.
+- لا صف من ثلاثة صناديق متساوية. الفهرس قائمة، لأن صفحة محتويات قائمة.
+- لا أثاث مخطوط. لا إطار ورقة، ولا سطر مسطرة، ولا حبر أحمر، ولا حاشية في الهامش. النسخة الأولى من هذه الصفحة كانت تحمل الأربعة، وكانت تُقرأ نسخة طبق الأصل من كتاب قديم.
 
-## Checks this page passes
+## ما تجتازه الصفحة
 
-- No horizontal scroll at 360, 768, 1024 or 1440.
-- The form field has a visible focus state, the button is 44px tall, and the skip link appears on focus.
-- Reduced motion: nothing animates, and the page still reads.
-- Script off: the digits are still Arabic-Indic, because they are in the markup.
+- لا تمرير أفقي عند 360 أو 768 أو 1024 أو 1440.
+- لحقل النموذج حالة تركيز ظاهرة، والزر 44 بكسل، ورابط التخطي يظهر عند التركيز عليه.
+- تقليل الحركة: لا شيء يتحرك، والصفحة تُقرأ.
+- تعطيل السكربت: الأرقام هندية كما هي، لأنها في الترميز.

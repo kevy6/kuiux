@@ -52,10 +52,33 @@ jobs:
           kuiux
           kuiux list
           kuiux fonts
-          kuiux search stagger
+          kuiux search الحواف
           mkdir -p "$RUNNER_TEMP/project"
           kuiux install "$RUNNER_TEMP/project"
           if kuiux install "$RUNNER_TEMP/project"; then
             echo "install overwrote a project without --force"
+            exit 1
+          fi
+
+  node:
+    name: the Node port matches Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare both versions, command by command
+        run: npm test
+      - name: Run the Node version from a clone
+        run: |
+          npx . list
+          npx . fonts
+          npx . search الحواف
+          if npx . search زوكيني; then
+            echo "search found a word that is not there"
             exit 1
           fi

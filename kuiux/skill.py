@@ -48,7 +48,7 @@ def find_skill():
         if found:
             return found
         raise SkillMissing(
-            "KUIUX_SKILL_DIR is %s, which has no %s/SKILL.md" % (chosen, FOLDER)
+            "KUIUX_SKILL_DIR هو %s، ولا يوجد فيه %s/SKILL.md" % (chosen, FOLDER)
         )
 
     here = os.path.dirname(os.path.abspath(__file__))
@@ -59,8 +59,8 @@ def find_skill():
             return found
 
     raise SkillMissing(
-        "no %s/SKILL.md here. Run kuiux from a clone of the repo, "
-        "or set KUIUX_SKILL_DIR to one" % FOLDER
+        "لا يوجد %s/SKILL.md هنا. شغّل kuiux من نسخة من المستودع، "
+        "أو اضبط KUIUX_SKILL_DIR" % FOLDER
     )
 
 

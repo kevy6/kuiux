@@ -118,4 +118,4 @@ Each mark, and the fix for it, is in `webdesign-skill/references/anti-patterns.m
 - `examples/hero.html` واجهة منتج عربية بعمق حقيقي. افتحها قبل `examples/hero.md` الذي يشرح القرارات وراءها.
 - `examples/settings.html` شاشة إعدادات عربية. القواعد نفسها، ونوع صفحة مختلف، والمكان الذي تُرى فيه قواعد المكوّنات.
 
-Built from the folder by build.py. Edit the folder, then run build.py again.
+مبني من المجلد بـbuild.py. عدّل المجلد، ثم شغّل build.py مرة أخرى.

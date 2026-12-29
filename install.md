@@ -1,51 +1,51 @@
-# Install
+# التثبيت
 
-The shortest route is the command line: `pip install git+https://github.com/kevy6/webdesign-skill` puts `kuiux` on the path, and `kuiux install .` copies the folder and `AGENTS.md` into the project. The four below are for when you are pasting into a tool by hand.
+أقصر طريق هو سطر الأوامر: `pip install git+https://github.com/kevy6/kuiux` يضع `kuiux` على المسار، ثم `kuiux install .` ينسخ المجلد و`AGENTS.md` إلى المشروع. والطرق الأربع تحت لمن يلصق في أداة بيده.
 
-Four ways a tool takes instructions. Pick the one yours uses. If you are not sure, use the third: the portable file always works.
+أربع طرق يأخذ بها البرنامج التعليمات. اختر ما تستعمله أداتك. وإن لم تكن متأكدا فاختر الثالثة: الملف المحمول يعمل في كل مكان.
 
-## 1. A skills or rules directory
+## 1. مجلد مهارات أو قواعد
 
-Some tools read a directory of skill or rule files from the project root, usually a dot folder whose name is in the tool's own documentation.
+بعض الأدوات تقرأ مجلدا للمهارات أو ملفات القواعد من جذر المشروع، وغالبا مجلدا مخفيا اسمه في توثيق الأداة نفسها.
 
-- Copy the whole `webdesign-skill/` folder into that directory.
-- Copy nothing else. `webdesign.md`, `AGENTS.md` and `install.md` are for the other three routes.
-- This route gets everything: the rules, the process, the worksheet, the reference files and the example page.
+- انسخ مجلد `webdesign-skill/` كله إلى ذلك المجلد.
+- ولا تنسخ شيئا آخر. `webdesign.md` و`AGENTS.md` و`install.md` للطرق الثلاث الأخرى.
+- هذه الطريقة تنال كل شيء: القواعد، والعمل، وورقة التفكيك، والمراجع، وصفحة المثال.
 
-## 2. A root AGENTS.md
+## 2. ملف AGENTS.md في الجذر
 
-The most common convention: a file named `AGENTS.md` at the top of a project, read automatically by tools that look for project instructions.
+أشيع عرف: ملف اسمه `AGENTS.md` في أعلى المشروع، تقرأه تلقائيا الأدوات التي تبحث عن تعليمات المشروع.
 
-- Copy `AGENTS.md` to the project root.
-- Copy `webdesign-skill/` into the project as well, because the file points at it and the pointers are dead ends without it.
-- If the project already has an `AGENTS.md`, paste the sections in rather than replacing the file. Another tool may depend on what is already there.
+- انسخ `AGENTS.md` إلى جذر المشروع.
+- وانسخ `webdesign-skill/` معه، لأن الملف يشير إليه، وإشاراته تصير طرقا مسدودة بلا المجلد.
+- إن كان في المشروع `AGENTS.md` من قبل، فالصق فيه الأقسام ولا تستبدل الملف. أداة أخرى قد تعتمد على ما فيه.
 
-## 3. A custom instructions box
+## 3. صندوق التعليمات المخصصة
 
-The box in the settings of a chat tool, where you describe how you want answers.
+الصندوق في إعدادات أداة محادثة، حيث تصف كيف تريد الأجوبة.
 
-- Paste `webdesign.md`. It carries the six rules, the twenty two rules that change the most decisions, the order of work, the two tests, the twenty four marks, and a list of what to read next.
-- The files it names live in `webdesign-skill/`. Where a line points at one and the tool cannot open files, take the nearest thing you can see: your own reference, your own notes, or the browser in front of you. The line is a step, not a dead end.
-- It is about 115 lines. If the box has a hard character limit, paste the six rules and the twenty two rules and drop the rest, and keep `webdesign-skill/` in the project for the detail.
+- الصق `webdesign.md`. فيه القواعد الست، والاثنتان والعشرون قاعدة التي تغيّر أكثر القرارات، وترتيب العمل، والاختبارين، والأربعة والعشرون شكلا، وقائمة بما يُقرأ بعدها.
+- الملفات التي يسميها تقيم في `webdesign-skill/`. وحيث يشير سطر إلى ملف ولا تستطيع الأداة فتح الملفات، فخذ أقرب شيء تراه: مرجعك أنت، أو ملاحظاتك، أو المتصفح الذي أمامك. السطر خطوة، لا طريق مسدود.
+- نحو 120 سطرا. وإن كان للصندوق حد صارم للحروف، فالصق القواعد الست والاثنتين والعشرين، واحذف الباقي، وأبقِ `webdesign-skill/` في المشروع للتفصيل.
 
-## 4. A system prompt
+## 4. تعليمات نظام
 
-For a tool that takes a system prompt directly.
+لأداة تأخذ تعليمات النظام مباشرة.
 
-- Paste `webdesign.md` at the top, before the task.
-- If the budget is tight, paste the six rules and the two tests, and point at `webdesign-skill/SKILL.md` for the rest.
-- A system prompt that can also read files should read `webdesign-skill/SKILL.md` and use the portable file as a summary, not as the whole thing.
+- الصق `webdesign.md` في الأعلى، قبل المهمة.
+- وإن كان الحجم ضيقا، فالصق القواعد الست والاختبارين، وأشر إلى `webdesign-skill/SKILL.md` للباقي.
+- وتعليمات النظام التي تستطيع قراءة الملفات تقرأ `webdesign-skill/SKILL.md`، وتستعمل الملف المحمول ملخصا لا بديلا.
 
-## Keeping the two built files in step
+## إبقاء الملفين المبنيين متسقين
 
-`webdesign.md` and `AGENTS.md` are built from the folder, so they cannot drift from it.
+`webdesign.md` و`AGENTS.md` مبنيان من المجلد، فلا يمكن أن يبتعدا عنه.
 
     python3 build.py
 
-Run it from the folder that holds `webdesign-skill/`. It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. No dependencies, standard library only.
+شغّله من المجلد الذي يحمل `webdesign-skill/`. يقرأ `SKILL.md` و`taste.md` و`anti-patterns.md`، ويكتب الملفين. بلا مكتبات، بالمكتبة القياسية وحدها.
 
-It fails loudly if a section, a rule title or the rule count has changed, so a stale file cannot be produced silently. Editing `webdesign.md` or `AGENTS.md` by hand is pointless: the next run overwrites it.
+ويفشل بصوت عال إن تغيّر قسم أو عنوان قاعدة أو عدد القواعد، فلا يُنتج ملف قديم في صمت. وتحرير `webdesign.md` أو `AGENTS.md` بيدك بلا فائدة: التشغيل التالي يكتبهما من جديد.
 
-## One thing to do after installing
+## شيء واحد بعد التثبيت
 
-Open `webdesign-skill/examples/hero.html` in a browser. A real page teaches the rules faster than the rules do, and it is the quickest way to see what "depth" and "one motion" mean here.
+افتح `webdesign-skill/examples/hero.html` في المتصفح. الصفحة الحقيقية تعلّم القواعد أسرع من القواعد، وهي أسرع طريق لترى معنى «العمق» و«حركة واحدة» هنا.

@@ -1,53 +1,66 @@
-# Changelog
+# ما تغيّر
 
-What changed, release by release. Dates are the day the release was tagged.
+ما تغيّر، إصدارا بإصدار. والتاريخ هو يوم وسم الإصدار.
 
-## 1.1.0, 29 December 2026
+## 2.0.0، 29 ديسمبر 2026
 
-The folder is also a command now.
+المشروع كله صار عربيا، وصار له طريق ثان إلى الطرفية.
 
-- `kuiux`, a Python CLI over the skill: `install`, `list`, `fonts` and `search`, standard library only, one console script. It runs from a clone, from `python -m kuiux`, and from a wheel, on Python 3.8 and up, in a 40 column terminal or piped to a file.
-- `kuiux install` copies the folder and `AGENTS.md` into a project, prints every path it wrote, and refuses to overwrite without `--force`.
-- `kuiux search` prints `file:line: text` and exits 1 when nothing matches, so it works in a script.
-- `pyproject.toml` and `MANIFEST.in` for the package, and `kuiux/data/`, the copy of the folder an installed `kuiux` installs from, written by `build.py` so it cannot drift from the folder.
-- `tests/test_kuiux.py`, twenty tests over the four commands and the failure paths, run on every push on Python 3.8 and 3.12.
-- README, README.ar.md and install.md carry the CLI and how to install it.
+- الواجهة كلها عربية: مخرجات الأوامر، والشعار، والأخطاء، ورسائل الخروج، و`README.md`، و`CHANGELOG.md`، و`install.md`، وملفا الصفحتين، و`CREDITS.md`. ولا سطر إنجليزي في أي سطح يراه القارئ، واللاتيني محصور في أسماء الأوامر والمسارات والكود.
+- `node/`، نفس الأوامر الأربعة بـNode، بلا مكتبة واحدة: قراءة الملفات، والطي بالعرض نفسه، والشعار نفسه، ورموز الخروج نفسها.
+- `node/test/parity.js`، اختبار يشغّل النسختين بالأمر نفسه ويقارن المخرج حرفا بحرف: 295 مقارنة، تشمل العرض من 20 إلى 200 عمود، والمسارات التي تفشل، والتثبيت في مجلد جديد، ورفض الكتابة فوق موجود، و`--force`، ومحتوى كل ملف يثبته. أي فرق يفشل البناء.
+- `package.json`، حزمة جاهزة للنشر على npm بـ`npx kuiux`.
+- `kuiux list` و`kuiux fonts` و`kuiux search` تقرأ من المهارة نفسها، فما يعرضه الأمر هو ما في الملف.
+- `examples/hero.md` كتب من جديد: الواجهة صارت «مِداد»، أداة ضبط نص عربي قبل الطباعة، والملف يشرح قراراتها هي لا قرارات صفحة سابقة.
+- `examples/arabic.md` و`install.md` بالعربية.
+- ملف `README.ar.md` حُذف. `README.md` هو العربي، ولا نسخة ثانية تتفرع عنه وتتناقض معه.
 
-## 1.0.2, 29 December 2026
+## 1.1.0، 29 ديسمبر 2026
 
-What a second read of the same files turned up.
+المجلد صار أمرا أيضا.
 
-- `fonts.md` made the licence claim in two paragraphs. It makes it once, next to the rule it belongs to.
-- `brief.md` counted the note as seven lines when it is seven fields and a closing offer. Both are true now.
-- `README.md` and `README.ar.md` said the settings table has six columns. It has four, and the one it drops at 360 is the location column.
-- The hero's "How it works" link landed at the top of the page, where the reader already was. It lands on the spec row now, and the quiet link beside the button lands on the sheet.
-- Rendering the hero in a laptop-sized window showed the filmstrip sitting on the sheet's caption and cutting it in half. The caption steps aside when the window is short, which is what it already did below 1000px wide.
+- `kuiux`، سطر أوامر ببايثون فوق المهارة: `install` و`list` و`fonts` و`search`، بالمكتبة القياسية وحدها، وبسكربت واحد. يعمل من نسخة المستودع، ومن `python -m kuiux`، ومن حزمة مثبتة، على بايثون 3.8 وأحدث، في طرف بعرض 40 عمودا أو في أنبوب إلى ملف.
+- `kuiux install` ينسخ المجلد و`AGENTS.md` إلى مشروع، ويطبع كل مسار كتبه، ويرفض أن يكتب فوق شيء موجود بلا `--force`.
+- `kuiux search` يطبع `ملف:سطر: نص` ويخرج بالرمز 1 حين لا يجد، فيصلح داخل سكربت.
+- `pyproject.toml` و`MANIFEST.in` للحزمة، و`kuiux/data/`، نسخة المجلد التي يثبت منها `kuiux` بعد تثبيته، يكتبها `build.py` فلا تبتعد عن المجلد.
+- `tests/test_kuiux.py`، اثنان وعشرون اختبارا على الأوامر الأربعة ومسارات الفشل، تعمل عند كل دفع على بايثون 3.8 و3.12.
+- `README.md` و`README.ar.md` و`install.md` تحمل سطر الأوامر وطريقة تثبيته.
 
-## 1.0.1, 29 December 2026
+## 1.0.2، 29 ديسمبر 2026
 
-Fixes from a cold read of the whole folder by someone who had not written it.
+ما كشفته قراءة ثانية للملفات نفسها.
 
-- `arabic.html` scrolled sideways at 360, the width this skill asks for. The subscribe block's grid item kept its intrinsic width, so the form pushed the page wide. Fixed, and the four widths are now 360, 768, 1024 and 1440 everywhere.
-- `AGENTS.md` said three widths in two places and four in another, because the lines it is built from said three. `build.py` writes four in all three places now.
-- The font licences ship with the fonts: one OFL text per family in `examples/fonts/`.
-- Four stale counts: the rules and marks in `install.md`, the font count in `README.ar.md`, the font list in `CREDITS.md`, the field count in `brief.md`.
-- `hero.html` had two links to nowhere and now both land on the page; the ruler's two labels read from the same constants as the canvas, so they cannot drift from the art.
-- `settings.html` used a class it never defined, so a hidden table header showed, and its switch labels never followed the switch.
-- Two sentences in `hero.md` described code that was not there.
-- The contents in `arabic.html` was four links to the same place, and a link to a full poem the page does not have. It is a contents list now, and every link on the page lands somewhere real.
-- The demo's device names and locations are neutral. Nothing personal is in the folder.
-- `fonts.md` claims only the licence checks that were actually made.
+- `fonts.md` كان يقول حكم الرخصة في فقرتين. يقوله مرة واحدة، عند القاعدة التي يخصها.
+- `brief.md` عدّ الملاحظة سبعة أسطر وهي سبعة حقول وعرض ختامي. الاثنان صحيحان الآن.
+- `README.md` و`README.ar.md` قالا إن جدول الإعدادات ستة أعمدة. فيه أربعة، والذي يسقطه عند 360 هو عمود الموقع.
+- رابط «كيف يعمل» في الواجهة كان يهبط على أعلى الصفحة، حيث القارئ أصلا. صار يهبط على صف النموذج، والرابط الهادئ بجانب الزر يهبط على الورقة.
+- تصوير الواجهة في نافذة بحجم حاسوب أظهر شريط الصور جالسا على تعليق الورقة وقاطعه نصفين. التعليق يتنحى حين تقصر النافذة، وهو ما كان يفعله أصلا تحت 1000 بكسل عرضا.
 
-## 1.0.0, 29 December 2026
+## 1.0.1، 29 ديسمبر 2026
 
-First release.
+إصلاحات من قراءة باردة للمجلد كله بقلم من لم يكتبه.
 
-**The rules.** Six in `webdesign-skill/SKILL.md`, with the order of work and what to read before the first line of layout code.
+- `arabic.html` كان يتمرر أفقيا عند 360، وهو العرض الذي تطلبه هذه المهارة. عنصر الشبكة في بلوك الاشتراك كان يحفظ عرضه الأصلي، فدفع النموذج الصفحة إلى العرض الأكبر. أُصلح، والعروض الأربعة صارت 360 و768 و1024 و1440 في كل ملف.
+- `AGENTS.md` قال ثلاثة عروض في موضعين وأربعة في ثالث، لأن الأسطر التي بُني منها تقول ثلاثة. و`build.py` يكتب أربعة في المواضع الثلاثة الآن.
+- رخص الخطوط تُشحن مع الخطوط: نص OFL واحد لكل عائلة في `examples/fonts/`.
+- أربعة أعداد قديمة: القواعد والعلامات في `install.md`، وعدد الخطوط في `README.ar.md`، وقائمة الخطوط في `CREDITS.md`، وعدد الحقول في `brief.md`.
+- `hero.html` كان فيه رابطان إلى لا مكان، وكلاهما يهبط على الصفحة الآن؛ وعلامتا المسطرة تقرآن من الثوابت نفسها التي تقرأ منها اللوحة، فلا تبتعدان عن الرسم.
+- `settings.html` كان يستعمل صنفا لم يعرّفه، فظهر رأس جدول مخفي، ولم تتبع تسميات المفاتيح مفاتيحها.
+- جملتان في `hero.md` وصفتا كودا غير موجود.
+- فهرس `arabic.html` كان أربعة روابط إلى الموضع نفسه، ورابطا إلى قصيدة كاملة لا تملكها الصفحة. صار قائمة محتويات، وكل رابط في الصفحة يهبط على شيء حقيقي.
+- أسماء أجهزة المثال ومواقعه محايدة. ولا شيء شخصي في المجلد.
+- `fonts.md` لا يدّعي من فحوص الرخصة إلا ما جرى فعلا.
 
-**The references.** Twelve files: brief, taste, process, where to look, components, anti-patterns, fonts, Arabic, bilingual, 3D, Blender, free assets.
+## 1.0.0، 29 ديسمبر 2026
 
-**The pages.** Three, each a different kind of page, each carried to four rendered widths with the images in `docs/`: a hero for a sprite sheet cutter on paper, a magazine cover in Arabic built on the dot, and a settings screen.
+الإصدار الأول.
 
-**The type.** Five font files, all under the SIL Open Font License, all self-hosted in `examples/fonts/` and listed in `examples/fonts/LICENSES.md`.
+**القواعد.** ست في `webdesign-skill/SKILL.md`، مع ترتيب العمل وما يُقرأ قبل أول سطر من كود التخطيط.
 
-**The build.** `build.py` writes `webdesign.md` and `AGENTS.md` from the folder and stops if a rule title or the rule count changed, so the two portable files cannot drift from the references.
+**المراجع.** اثنا عشر ملفا: الموجز، والذوق، والعمل، وأين تنظر، والمكونات، والأنماط المضادة، والخطوط، والعربية، واللغتان، والعمق الثلاثي، وBlender، والأصول المجانية.
+
+**الصفحات.** ثلاث، كل واحدة نوع مختلف، وكل واحدة مصوّرة إلى أربعة عروض بالصور في `docs/`: واجهة منتج، وغلاف مجلة عربية مبني على النقطة، وشاشة إعدادات.
+
+**الخط.** خمسة ملفات خطوط، كلها تحت رخصة SIL للخطوط المفتوحة، وكلها مستضافة محليا في `examples/fonts/` ومسجلة في `examples/fonts/LICENSES.md`.
+
+**البناء.** `build.py` يكتب `webdesign.md` و`AGENTS.md` من المجلد، ويتوقف إن تغيّر عنوان قاعدة أو عدد القواعد، فلا يبتعد الملفان المحمولان عن المراجع.

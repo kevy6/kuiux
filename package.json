@@ -1,0 +1,33 @@
+{
+  "name": "kuiux",
+  "version": "2.0.0",
+  "description": "سطر الأوامر فوق مهارة التصميم: تثبيت، قائمة، خطوط، بحث.",
+  "license": "MIT",
+  "author": "Kevy",
+  "homepage": "https://github.com/kevy6/kuiux",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevy6/kuiux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kevy6/kuiux/issues"
+  },
+  "bin": {
+    "kuiux": "node/bin/kuiux.js"
+  },
+  "files": [
+    "node/",
+    "webdesign-skill/",
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node node/test/parity.js"
+  },
+  "keywords": ["rtl", "arabic", "design", "ui", "cli", "skill"]
+}
