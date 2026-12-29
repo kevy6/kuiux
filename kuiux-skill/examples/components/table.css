@@ -45,10 +45,17 @@
 
 .k-table tbody tr:last-child td { border-block-end: 0; }
 
+/* العمود الرقمي: الأرقام الهندية أعرض، والعمود يصطف على الفاصلة العشرية
+   بمحاذاة الطرف لا بمحاذاة البداية، فتقف الفاصلة في سطر واحد. */
 .k-table .num {
   font-variant-numeric: tabular-nums;
-  text-align: start;
+  text-align: end;
+  min-inline-size: 9ch;
 }
+
+
+/* التاريخ الصغير داخل خلية الطلب يظهر على الهاتف وحده، حيث يسقط عمود التاريخ. */
+.k-table__date-sm { display: none; }
 
 .k-table .order { font-weight: 600; }
 

@@ -199,6 +199,25 @@
   });
 
   /* التقويم: أسبوع يبدأ بالسبت، وأشهر بالعربية، وأرقام لاتينية. */
+  /* الأرقام المعروضة هندية، والحساب لاتيني: تحويل في الطرفين. */
+  var ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+
+  function toArabicDigits(value) {
+    return String(value).replace(/[0-9]/g, function (digit) {
+      return ARABIC_DIGITS.charAt(Number(digit));
+    });
+  }
+
+  function fromArabicDigits(text) {
+    return Number(
+      String(text)
+        .replace(/[٠-٩]/g, function (digit) {
+          return String(ARABIC_DIGITS.indexOf(digit));
+        })
+        .replace(/[^0-9-]/g, "")
+    );
+  }
+
   document.querySelectorAll("[data-date-picker]").forEach(function (root) {
     var grid = root.querySelector("[data-date-grid]");
     var label = root.querySelector("[data-date-month]");
@@ -210,7 +229,7 @@
 
     function render() {
       grid.textContent = "";
-      label.textContent = months[view.getMonth()] + " " + view.getFullYear();
+      label.textContent = months[view.getMonth()] + " " + toArabicDigits(view.getFullYear());
       names.forEach(function (name) {
         var cell = document.createElement("span");
         cell.className = "k-date__dayname";
@@ -230,14 +249,14 @@
         cell.type = "button";
         cell.className = "k-date__day";
         cell.setAttribute("role", "gridcell");
-        cell.textContent = String(day);
+        cell.textContent = toArabicDigits(day);
         var sameMonth = view.getMonth() === picked.getMonth() && view.getFullYear() === picked.getFullYear();
         if (sameMonth && day === picked.getDate()) cell.setAttribute("aria-selected", "true");
         if (day === today.getDate() && view.getMonth() === today.getMonth() && view.getFullYear() === today.getFullYear()) {
           cell.setAttribute("aria-current", "date");
         }
         cell.addEventListener("click", function (event) {
-          picked = new Date(view.getFullYear(), view.getMonth(), Number(event.currentTarget.textContent));
+          picked = new Date(view.getFullYear(), view.getMonth(), fromArabicDigits(event.currentTarget.textContent));
           render();
         });
         grid.appendChild(cell);
@@ -271,7 +290,7 @@
       });
       prev.disabled = index === 0;
       next.disabled = index === panels.length - 1;
-      count.textContent = "الخطوة " + (index + 1) + " من " + panels.length;
+      count.textContent = "الخطوة " + toArabicDigits(index + 1) + " من " + toArabicDigits(panels.length);
     }
 
     next.addEventListener("click", function () { if (index < panels.length - 1) { index += 1; render(); } });
