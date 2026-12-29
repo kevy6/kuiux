@@ -4,7 +4,7 @@ What changed, release by release. Dates are the day the release was tagged.
 
 ## 1.0.2, 29 December 2026
 
-Four things a second read of the same files found.
+What a second read of the same files turned up.
 
 - `fonts.md` made the licence claim in two paragraphs. It makes it once, next to the rule it belongs to.
 - `brief.md` counted the note as seven lines when it is seven fields and a closing offer. Both are true now.
