@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framecut, a sprite sheet cutter</title>
+<style>
+  /* Bricolage Grotesque and Inter, both SIL Open Font License. Licence text in fonts/LICENSES.md */
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/bricolage-grotesque-300-800.woff2") format("woff2");
+    font-weight: 300 800;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-400-600.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+  }
+
+  :root {
+    --paper: #e7eae4;
+    --paper-deep: #d8dcd4;
+    --surface: #f6f7f3;
+    --ink: #12151a;
+    --ink-soft: #3c4247;
+    --muted: #5f6663;
+    --accent: #dc4327;
+    --rule: rgba(18, 21, 26, 0.14);
+    --unit: 8px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.6 var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* the paper: a faint grid, and grain so the flat colour has a surface */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, rgba(18, 21, 26, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18, 21, 26, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1360px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: calc(var(--unit) * 4) calc(var(--unit) * 5) calc(var(--unit) * 6);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: calc(var(--unit) * 6);
+  }
+
+  .mark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+  }
+
+  .top nav { display: flex; align-items: center; gap: calc(var(--unit) * 4); }
+
+  .top nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .top nav a:hover { color: var(--ink); }
+  .top nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+  .top nav a.small-cta {
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    grid-template-areas:
+      "copy scene"
+      "specs scene";
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    column-gap: calc(var(--unit) * 3);
+    row-gap: calc(var(--unit) * 4);
+    flex: 1;
+    min-height: 580px;
+  }
+
+  .copy { grid-area: copy; position: relative; z-index: 3; max-width: 640px; align-self: end; }
+
+  .kicker {
+    margin: 0 0 calc(var(--unit) * 3);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0 0 calc(var(--unit) * 3);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(44px, 5.7vw, 82px);
+    line-height: 0.94;
+    letter-spacing: -0.042em;
+  }
+
+  .lede {
+    margin: 0 0 calc(var(--unit) * 4);
+    max-width: 34ch;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .actions { display: flex; align-items: center; gap: calc(var(--unit) * 3); }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 calc(var(--unit) * 3.5);
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff8f2;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 12px 24px -14px rgba(220, 67, 39, 0.9);
+    transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+
+  .button:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 16px 28px -14px rgba(220, 67, 39, 0.9); }
+  .button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .quiet {
+    color: var(--ink);
+    font-size: 15px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(18, 21, 26, 0.35);
+    padding-bottom: 2px;
+  }
+
+  .quiet:hover { border-bottom-color: var(--ink); }
+  .quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .specs {
+    grid-area: specs;
+    align-self: start;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--unit) * 3);
+    margin: 0;
+  }
+
+  .specs div {
+    padding-top: 10px;
+    border-top: 1px solid rgba(18, 21, 26, 0.28);
+  }
+
+  .specs dt {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .specs dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* the scene */
+
+  .scene {
+    grid-area: scene;
+    position: relative;
+    height: 100%;
+    min-height: 560px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    margin-left: calc(var(--unit) * -6);
+    padding-bottom: 36px;
+    perspective: 1500px;
+  }
+
+  .sheet {
+    position: relative;
+    width: min(620px, 100%);
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 2px 4px rgba(18, 21, 26, 0.08),
+      0 40px 70px -40px rgba(18, 21, 26, 0.55);
+    transform: rotateX(13deg) rotateY(-11deg) rotateZ(-3deg);
+    transform-style: preserve-3d;
+    animation: settle 900ms var(--ease) both;
+  }
+
+  /* the sheet has an edge, which is what makes it an object */
+  .sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 3px 0 var(--paper-deep), 0 4px 0 rgba(18, 21, 26, 0.12);
+    z-index: -1;
+  }
+
+  .ruler {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    background-image: repeating-linear-gradient(to right, rgba(18, 21, 26, 0.28) 0 1px, transparent 1px 14px);
+    background-size: 100% 6px;
+    background-position: 0 20px;
+    background-repeat: no-repeat;
+  }
+
+  .art {
+    position: absolute;
+    inset: 26px 0 0 0;
+    overflow: hidden;
+  }
+
+  .art canvas { display: block; width: 100%; height: 100%; }
+
+  /* the tool's grid overlay, on */
+  .art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(18, 21, 26, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18, 21, 26, 0.07) 1px, transparent 1px);
+    background-size: 25% 50%;
+  }
+
+  .selection {
+    position: absolute;
+    left: 75%;
+    top: 0;
+    width: 25%;
+    height: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  }
+
+  .selection i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border: 1px solid #fff;
+  }
+
+  .selection i:nth-child(1) { left: -4px; top: -4px; }
+  .selection i:nth-child(2) { right: -4px; top: -4px; }
+  .selection i:nth-child(3) { left: -4px; bottom: -4px; }
+  .selection i:nth-child(4) { right: -4px; bottom: -4px; }
+
+  .cut {
+    position: absolute;
+    left: 75%;
+    top: -2px;
+    bottom: -2px;
+    border-left: 2px dashed var(--accent);
+    transform-origin: top;
+    animation: draw 700ms 200ms var(--ease) both;
+  }
+
+  .loupe {
+    position: absolute;
+    right: 8px;
+    top: 34px;
+    width: 134px;
+    height: 134px;
+    border-radius: 50%;
+    background: var(--surface);
+    /* the light comes from the top left, so the shadow falls to the bottom right,
+       and it sits close to the paper because the lens is only a few millimetres thick */
+    box-shadow:
+      0 0 0 1px rgba(232, 234, 228, 0.95),
+      0 0 0 2px rgba(18, 21, 26, 0.16),
+      0 3px 5px rgba(18, 21, 26, 0.22),
+      0 12px 18px -8px rgba(18, 21, 26, 0.42);
+    overflow: hidden;
+    animation: lens 700ms 260ms var(--ease) both;
+  }
+
+  .loupe canvas { display: block; width: 100%; height: 100%; }
+
+  /* the glass: a rim of light, a soft inner shade, and one specular streak */
+  .loupe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(30% 24% at 33% 24%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 72%),
+      radial-gradient(120% 120% at 72% 90%, rgba(18, 21, 26, 0.10), rgba(18, 21, 26, 0) 58%);
+    box-shadow:
+      inset 0 0 0 1px rgba(18, 21, 26, 0.18),
+      inset 0 2px 3px rgba(255, 255, 255, 0.9),
+      inset 0 -12px 22px rgba(18, 21, 26, 0.10);
+  }
+
+  .marks span {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(18, 21, 26, 0.4);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .marks span:nth-child(1) { left: -22px; top: -22px; border-left-width: 1px; border-top-width: 1px; }
+  .marks span:nth-child(2) { right: -22px; top: -22px; border-right-width: 1px; border-top-width: 1px; }
+  .marks span:nth-child(3) { left: -22px; bottom: -22px; border-left-width: 1px; border-bottom-width: 1px; }
+  .marks span:nth-child(4) { right: -22px; bottom: -22px; border-right-width: 1px; border-bottom-width: 1px; }
+
+  .strip {
+    position: absolute;
+    right: -6px;
+    bottom: 28px;
+    width: 60%;
+    max-width: 350px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 8px;
+    transform: rotate(2.5deg);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 2px 3px rgba(18, 21, 26, 0.14),
+      0 18px 26px -18px rgba(18, 21, 26, 0.5);
+  }
+
+  .strip canvas { display: block; width: 100%; height: auto; }
+
+  .caption {
+    position: absolute;
+    left: 50%;
+    bottom: -52px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  @keyframes settle {
+    from { opacity: 0; transform: rotateX(16deg) rotateY(-13deg) rotateZ(-4.5deg) translateY(22px); }
+    to { opacity: 1; transform: rotateX(13deg) rotateY(-11deg) rotateZ(-3deg) translateY(0); }
+  }
+
+  @keyframes lens {
+    from { opacity: 0; transform: scale(0.86); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes draw {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  @media (max-width: 1100px) {
+    .scene { margin-left: 0; }
+    .sheet { width: min(500px, 90%); }
+  }
+
+  @media (max-width: 1000px) {
+    .page { padding: calc(var(--unit) * 3) calc(var(--unit) * 3) calc(var(--unit) * 5); }
+    .stage {
+      grid-template-columns: 1fr;
+      grid-template-areas: "copy" "scene" "specs";
+      grid-template-rows: auto;
+      row-gap: calc(var(--unit) * 5);
+      min-height: 0;
+    }
+    .copy { max-width: none; }
+    .scene { margin-left: 0; min-height: 480px; order: 2; }
+    .sheet { width: min(520px, 88%); }
+    h1 { font-size: clamp(42px, 8.4vw, 76px); }
+    .lede { max-width: 44ch; }
+    .strip { right: 3%; bottom: -6px; width: 54%; max-width: none; }
+    .caption { display: none; }
+  }
+
+  @media (max-width: 620px) {
+    .page { padding: calc(var(--unit) * 2) calc(var(--unit) * 2.5) calc(var(--unit) * 4); }
+    .top { padding-bottom: calc(var(--unit) * 4); }
+    .top nav { gap: calc(var(--unit) * 2.5); }
+    h1 { font-size: clamp(40px, 11vw, 56px); }
+    .scene { min-height: 340px; }
+    .sheet { width: 86%; transform: rotateX(9deg) rotateY(-8deg) rotateZ(-2deg); }
+    .loupe { width: 84px; height: 84px; right: 4px; top: 26px; }
+    .strip { width: 56%; max-width: none; right: 6px; bottom: -18px; transform: rotate(-2deg); }
+    .specs { grid-template-columns: 1fr; gap: calc(var(--unit) * 2); }
+    .marks span:nth-child(1) { left: -14px; top: -14px; }
+    .marks span:nth-child(2) { right: -14px; top: -14px; }
+    .marks span:nth-child(3) { left: -14px; bottom: -14px; }
+    .marks span:nth-child(4) { right: -14px; bottom: -14px; }
+    .top nav a:not(.small-cta) { display: none; }
+    .caption { display: none; }
+    .actions { flex-wrap: wrap; gap: calc(var(--unit) * 2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet, .loupe, .cut { animation: none; }
+    .button { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <span class="mark">Framecut</span>
+      <nav>
+        <a href="#how">How it works</a>
+        <a class="small-cta" href="#open">Open the cutter</a>
+      </nav>
+    </header>
+
+    <section class="stage">
+      <div class="copy">
+        <p class="kicker">Sprite sheet cutter</p>
+        <h1>One sheet in.<br>Every frame out.</h1>
+        <p class="lede">Drop a sheet, drag the grid onto the gaps, play the loop, then export each frame with the name your engine expects.</p>
+        <div class="actions">
+          <a class="button" href="#open">Open the cutter</a>
+          <a class="quiet" href="#how">See a sheet cut</a>
+        </div>
+      </div>
+
+      <dl class="specs">
+        <div><dt>Format</dt><dd>PNG and WebP</dd></div>
+        <div><dt>Runs</dt><dd>In the browser</dd></div>
+        <div><dt>Upload</dt><dd>None, the file stays local</dd></div>
+      </dl>
+
+      <div class="scene">
+        <div class="sheet">
+          <div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="ruler"><span>32 px</span><span>8 frames</span></div>
+          <div class="art">
+            <canvas id="art" aria-hidden="true"></canvas>
+            <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="cut" aria-hidden="true"></div>
+          </div>
+          <div class="caption">sheet_04.png, cut on a 4 by 2 grid</div>
+          <div class="loupe" aria-hidden="true"><canvas id="zoom"></canvas></div>
+        </div>
+
+        <div class="strip" aria-hidden="true">
+          <canvas id="strip"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const COLS = 4;
+    const ROWS = 2;
+    const CELL = 32;
+    const SELECTED = 3;
+    const ink = "#12151a";
+    const soft = "#8d949a";
+
+    function drawFrame(ctx, index, ox, oy, scale, cell) {
+      const half = cell / 2;
+      const turn = Math.cos((index / (COLS * ROWS)) * Math.PI * 2);
+      const rx = Math.max(1.2, Math.abs(turn) * 8.4);
+      const ry = 8.4;
+
+      for (let y = 0; y < cell; y++) {
+        for (let x = 0; x < cell; x++) {
+          const dx = (x + 0.5 - half) / rx;
+          const dy = (y + 0.5 - half) / ry;
+          const d = dx * dx + dy * dy;
+          if (d > 1) continue;
+          ctx.fillStyle = dx < -0.15 && dy < 0.2 ? soft : ink;
+          ctx.fillRect(ox + x * scale, oy + y * scale, scale, scale);
+        }
+      }
+    }
+
+    const art = document.getElementById("art");
+    const actx = art.getContext("2d");
+    const sheetW = COLS * CELL;
+    const sheetH = ROWS * CELL;
+    const scale = 6;
+    art.width = sheetW * scale;
+    art.height = sheetH * scale;
+    actx.imageSmoothingEnabled = false;
+
+    for (let i = 0; i < COLS * ROWS; i++) {
+      const ox = (i % COLS) * CELL * scale;
+      const oy = Math.floor(i / COLS) * CELL * scale;
+      drawFrame(actx, i, ox, oy, scale, CELL);
+    }
+
+    const zoom = document.getElementById("zoom");
+    const zctx = zoom.getContext("2d");
+    const zscale = 5;
+    zoom.width = CELL * zscale;
+    zoom.height = CELL * zscale;
+    zctx.imageSmoothingEnabled = false;
+    drawFrame(zctx, SELECTED, 0, 0, zscale, CELL);
+
+    const strip = document.getElementById("strip");
+    const sctx = strip.getContext("2d");
+    const gap = 6;
+    const sScale = 2;
+    strip.width = (COLS * ROWS * (CELL + gap) - gap) * sScale;
+    strip.height = CELL * sScale;
+    sctx.imageSmoothingEnabled = false;
+    sctx.fillStyle = "#f6f7f3";
+    sctx.fillRect(0, 0, strip.width, strip.height);
+    for (let i = 0; i < COLS * ROWS; i++) {
+      const ox = i * (CELL + gap) * sScale;
+      sctx.strokeStyle = "rgba(18, 21, 26, 0.16)";
+      sctx.lineWidth = 1;
+      sctx.strokeRect(ox + 0.5, 0.5, CELL * sScale - 1, CELL * sScale - 1);
+      drawFrame(sctx, i, ox, 0, sScale, CELL);
+    }
+  </script>
+</body>
+</html>
