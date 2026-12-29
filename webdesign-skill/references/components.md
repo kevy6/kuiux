@@ -1,206 +1,103 @@
-# Components, and whether they belong here
+# المكوّنات
 
-A component you took from somewhere was designed for a page you have never seen. It arrives with its own radius, its own border, its own idea of how much space a row needs and its own accent colour. Dropped into your page unchanged, it is the one element that looks borrowed, and people feel that before they can say why.
+## السؤال قبل أي مكوّن
 
-This file is the rule, the test, the adaptation, and the parts that go wrong per component.
+ثلاثة أسئلة، بالترتيب، قبل أن تنسخ مكوّنا أو تبنيه:
 
-## The rule, stated once
+1. **هل يحتاجه هذا المحتوى؟** البطاقة والتبويب والأكورديون ليست أشكالا محايدة، بل طرق لتنظيم محتوى له شكل معين. إن لم يكن المحتوى بهذا الشكل، فالمكوّن زخرفة.
+2. **هل يوجد بديل أبسط؟** قائمة بدل شبكة، ونص متصل بدل أكورديون، وجدول بدل بطاقات مقارنة. أبسط شكل يقبل المحتوى هو الصحيح في الغالب.
+3. **هل يعمل من اليمين إلى اليسار بلا نسخة ثانية؟** إن احتاج المكوّن ملف أنماط معكوسا، فهو غير جاهز.
 
-Nothing ships as it came.
+## التنقل
 
-Every component on the page follows it: buttons, cards, inputs, selects, navigation, tables, modals, tabs, toasts, empty states, footers. There are two routes and no third one.
+- **ينتمي حين** يكون في الموقع أكثر من قسمين يحتاجهما الزائر.
+- **ما يفسد فيه:** عناصر كثيرة في شريط واحد، وقائمة لا تعمل على 360، وروابط إلى صفحات غير موجودة.
+- **عربيا:** الشعار في أعلى اليمين، ومبدّل اللغة في الطرف الآخر، والقائمة المنسدلة تصطف مع حافة بدايتها. ولا تعكس ترتيب العناصر يدويا؛ المرن يتبع `dir`.
 
-**Route one, licensed.** The component has a licence that allows reuse, and it already shares at least four of the six axes below with your page. Take it, re-skin every value to the page's tokens before it ships, keep the credit the licence asks for, and record the licence and the source in `LICENSES.md`.
+## الواجهة
 
-**Route two, built.** Everything else. You are looking at how the thing works, the state handling, the keyboard behaviour, the way it composes, the trick in the CSS. Then you write it against your own markup and your own tokens.
+- **ينتمي حين** يكون في الصفحة شيء واحد يجب أن يُرى أولا: منتج، أو شاشة، أو جملة واحدة.
+- **ما يفسد فيها:** ارتفاع كامل الشاشة بلا شيء فيه، وعنوان لا يقول شيئا، وزر وحيد بلا سياق.
+- **عربيا:** العنوان أطول بالعربية في المتوسط، فاختبره على 360. ولا تجعل النص فوق صورة بلا حجاب.
 
-`SKILL.md` rule 2 has the test between the two: if you cannot point at a licence line, the code has to be yours.
+## البطاقات
 
-A component that keeps its own radius, its own shadow, its own spacing and its own motion is not a component of this page. It is a piece of someone else's page sitting in the middle of yours. Re-skinning is not a coat of paint at the end, it is the price of using the thing at all.
+- **تنتمي حين** تكون العناصر قابلة للمقارنة ومتساوية الأهمية، أو حين يكون لكل عنصر صورة.
+- **ما يفسد فيها:** شبكة بست بطاقات متطابقة، وبطاقة بمشهد ثلاثي الأبعاد بجانب بطاقتين مسطحتين، وظل واحد لكل الأحجام.
+- **عربيا:** الأيقونة على جهة البداية، والنص يبدأ من اليمين، والسهم (إن وُجد) يشير إلى اليسار.
 
-## The six axis test
+## الجدول
 
-Put the component next to the page's own scale and check six things.
+- **ينتمي حين** يكون المحتوى صفوفا بأعمدة قابلة للمقارنة: أسعار، أو مواصفات، أو سجل.
+- **ما يفسد فيه:** أعمدة كثيرة على 360 بدل إسقاط الأقل أهمية، وأرقام غير مصطفة، ورؤوس غير ثابتة في جدول طويل.
+- **عربيا:** العمود الأول على اليمين، وأرقام الجدول بأرقام جدولية، والأعمدة الرقمية اللاتينية مثبتة `dir="ltr"`.
 
-| Axis | The page's value | The component's value | Verdict |
-| --- | --- | --- | --- |
-| Radius | one scale, for example 16 cards, 12 inputs, 999 pills | a fourth radius that belongs to neither | change it |
-| Border | 1px at 8 to 9% white on dark, or 8% black on light | 1px solid grey, or none with a shadow instead | change it |
-| Density | padding in multiples of the page's unit | 10px and 14px and 18px, from nowhere | change it |
-| Shadow | one recipe: tight contact plus wide soft | one hard drop shadow | change it |
-| Motion | 160 to 220ms, ease-out, one property | 300ms on all properties, linear | change it |
-| Colour | one accent, one surface, one muted text | its own purple, its own grey | change it |
+## النموذج
 
-**A component fits if it shares at least four of the six.** Below that it does not need adapting, it needs rebuilding: the shape was designed for a different page.
+- **ينتمي حين** يكون في الصفحة إدخال بيانات.
+- **ما يفسد فيه:** تسمية داخل الحقل تختفي عند الكتابة، وحقل بلا حالة خطأ، وزر إرسال بلا حالة تحميل، وتعطيل بلا سبب مذكور.
+- **عربيا:** التسمية فوق الحقل ومحاذاة إلى البداية، وعلامة الخطأ إلى البداية، والبريد والهاتف معزولان، والأرقام تُقبل بالشكلين إن أمكن.
 
-## Adapting it, in order
+## التبويبات والأكورديون
 
-1. **Tokens first.** Radius, border colour, surface, text colour, accent, shadow. These are values, and changing them is safe.
-2. **Then spacing.** Put the padding on the page's unit. Re-check the height: a 44px control that becomes 38px is no longer a control on a phone.
-3. **Then type.** Restate the font size, line height and weight from the page's scale. A component that brings 13px text into a 15px page reads as a screenshot.
-4. **Then motion.** One property, the page's duration and curve. Delete any animation that is decoration.
-5. **Then remove what the page does not have.** Extra gradients, extra icons, a badge nobody asked for.
-6. **Last, the states.** Hover, focus, active, disabled, loading, error, empty. This is the part the original probably had right, so keep the behaviour even when you change every value.
+- **ينتميان حين** يكون المحتوى أقساما متبادلة لا يحتاج الزائر قراءتها كلها في وقت واحد.
+- **ما يفسد فيهما:** تبويبات كثيرة لا تُرى كلها على 360، وأكورديون يخفي المحتوى الأساسي، وفتح وإغلاق بلا حالة مرئية.
+- **عربيا:** التبويب الأول على اليمين، والسهم يشير إلى الأسفل لا إلى جهة واحدة، والفتح يزيح المحتوى بلا قفزة.
 
-Never change the structure before the values. Most "bolted on" components are a token problem wearing a layout costume.
+## الدوّارة والمنزلق
 
-## Before and after
+- **ينتميان حين** يكون في الصفحة أكثر من صورة أو شهادة، ولا تكون كلها ضرورية في وقت واحد.
+- **ما يفسدهما:** تشغيل تلقائي لا يتوقف، وأسهم على اليسار في صفحة عربية، ونقاط لا تعمل باللمس.
+- **عربيا:** الاتجاه من اليمين إلى اليسار، وحركة السحب تتبع الإصبع، والأسهم معكوسة، والشرائح تبدأ من اليمين.
 
-A field, taken from a component gallery and adapted to a page whose scale is 16px radius on cards, 12 on inputs, one accent, a 9% white border, and a 160ms ease-out.
+## النافذة المنبثقة
 
-Before, as it arrived:
+- **تنتمي حين** يكون في الصفحة فعل يحتاج قرارا قبل المتابعة.
+- **ما يفسد فيها:** نافذة عند التحميل بلا سبب، وإغلاق غير واضح، وتركيز لا يعود إلى ما كان عليه، ونافذة تفتح نافذة.
+- **عربيا:** زر الإغلاق في الطرف المنطقي، والتركيز يبدأ في أول عنصر، والاتجاه يرث `dir` من الصفحة.
 
-```css
-.field input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s;
-}
+## القائمة المنسدلة
 
-.field input:focus {
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px #ede9fe;
-}
-```
+- **تنتمي حين** يكون في الصفحة خيارات كثيرة لا تظهر كلها.
+- **ما يفسد فيها:** قائمة تخرج من الشاشة على 360، واختيار لا يُعلَم، وإغلاق بالنقر خارجها لا يعمل.
+- **عربيا:** تصطف مع حافة بداية الزر، وتنفتح إلى الأسفل، وتُقلب الأسهم.
 
-After, on this page:
+## الإشعار والتلميح
 
-```css
-.field input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  transition: border-color 160ms var(--ease-out);
-}
+- **ينتميان حين** يكون في الصفحة فعل يحتاج تأكيدا أو شرحا قصيرا.
+- **ما يفسد فيهما:** إشعار يبقى إلى الأبد، وتلميح هو الطريقة الوحيدة لفهم زر، وإشعار فوق زر أساسي.
+- **عربيا:** الإشعار ينزلق من جهة البداية، والنص العربي فيه لا يختلط برقم أو رابط بلا عزل.
 
-.field input::placeholder { color: var(--muted); }
-.field input:hover { border-color: rgba(255, 255, 255, 0.16); }
-.field input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-color: transparent;
-}
-.field input[aria-invalid="true"] { border-color: #ff8f8f; }
-```
+## البحث والترقيم
 
-Six changes, no restructuring: radius from the page scale, border from the page's line colour, a real surface instead of transparent, inherited type, one property in the transition at the page's duration, and a focus ring instead of a glow. The field now looks like it was drawn for this page, because every value in it was.
+- **ينتميان حين** يكون في الصفحة محتوى كثير يُبحث فيه أو يُتصفح.
+- **ما يفسدهما:** بحث بلا حالة فارغة، وترقيم يظهر مع صفحة واحدة، ونتائج لا تقول لماذا ظهرت.
+- **عربيا:** حقل البحث محاذى إلى البداية، وأيقونة العدسة على جهة البداية، والأرقام بحسب القرار العام للصفحة.
 
-## Buttons
+## الحالة الفارغة والهيكل العظمي
 
-The button is the one element every visitor looks at, and the one that most often arrives from somewhere else and does not fit. Treat it as the strictest case of the rule, not an exception to it.
+- **ينتميان حين** يجلب شيء بيانات.
+- **ما يفسد فيهما:** فراغ أبيض بلا كلمة، وهيكل عظمي يبقى بعد وصول البيانات، ورسالة خطأ بالإنجليزية في صفحة عربية.
+- **عربيا:** الرسالة العربية قصيرة وتقول ما يفعله الزائر الآن، والهيكل العظمي يحترم اتجاه التخطيط.
 
-### It is made of the page's own values
+## الخطوات ومنتقي التاريخ
 
-Height and radius come from the same scale as the cards and the inputs. Size and weight come from the type scale. The fill is the one accent the page already has, and its hover is a shade of that accent, not a second colour. The focus ring is the same ring the fields use.
+- **ينتميان حين** يكون في الصفحة إجراء من عدة مراحل أو تاريخ يجب اختياره.
+- **ما يفسدهما:** خطوات لا رجوع فيها، وتاريخ بصيغة لا يفهمها الجمهور، وتقويم ميلادي حيث يُتوقع هجري.
+- **عربيا:** التقدم من اليمين إلى اليسار، وأسماء الأشهر بالعربية، والأرقام بحسب قرار الصفحة، والأسبوع يبدأ يوم السبت أو الأحد بحسب الجمهور.
 
-A button that needed its own colour, its own radius or its own shadow to look right is telling you it does not belong. Fix the button, not the page.
+## الأسعار والتذييل
 
-```css
-.btn {
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid transparent;
-  border-radius: 12px;          /* the input radius, not a new one */
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 15px/1 var(--font-sans);
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  transition: background-color 160ms var(--ease-out),
-              transform 160ms var(--ease-out);
-}
+- **ينتميان حين** يكون في الصفحة بيع أو معلومات ثابتة في كل صفحة.
+- **ما يفسدهما:** ثلاثة أعمدة أسعار متطابقة الشكل، وتذييل بخمسة عشر رابطا إلى `#`.
+- **عربيا:** العمود المميز في المنتصف لا يهم؛ ما يهم أن يكون الأول في القراءة، أي على اليمين. والتذييل يبدأ من اليمين بعمود الشعار.
 
-.btn:hover { background: var(--accent-hover); }
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.btn:disabled {
-  background: var(--surface-2);
-  color: var(--muted);
-  cursor: not-allowed;
-}
-```
+## ما لا يُبنى
 
-### Two routes
+- **شريط تقدّم وهمي** يتحرك بلا تحميل حقيقي.
+- **زر "تحميل المزيد"** يعيد تحميل الصفحة.
+- **عداد** يعد رقما لم يحدث.
+- **نافذة دردشة** تفتح نفسها بعد ثلاث ثوان.
+- **إشعار كوكيز** يغطي زر الشراء.
 
-Take a licensed button only if it already shares at least four of the six axes with the page, and then re-skin it to the tokens before it ships. Otherwise build it. Building is usually faster than fighting someone else's padding, and you get to keep the states.
-
-### Every state, because a button with only a default state is a demo
-
-Hover, focus visible, active, disabled, and loading if the action waits on something. Error if the button submits something that can fail.
-
-- **Focus is never removed.** Not `outline: none` with nothing in its place. A real ring, offset from the edge so it reads against any surface.
-- **Each state changes one thing.** Hover changes the fill. Active moves it 1px or darkens it. Focus draws the ring. A state that changes fill, scale and shadow at once looks nervous.
-- **Disabled looks disabled and says why** in a title or a line next to it. A greyed button with no reason is a dead end.
-- **Loading keeps the width.** Swap the label for a spinner without the button shrinking, and set `aria-busy`. If the action can be repeated, block the second press.
-
-### Size and words
-
-44px minimum height at 360. That is a thumb, not a preference.
-
-The label is a verb that says what happens: "Cut the sheet", "Send the file", "Start the export". Not "Learn more", not "Submit", not "Continue". If you cannot name the action, the screen is not finished.
-
-### Glow and gradient, answered plainly
-
-A glow is a state or a signal, not decoration. Use it for focus, for a live indicator, for the one primary action on the screen. A glow on every button is a glow on none.
-
-A gradient on a button has to come from the page's idea: a material, a light source, a brand that actually uses one. Otherwise it is the default look, the one every generated page has, and it will read as such.
-
-### One primary per screen region
-
-A row of three equal primary buttons means nothing is primary. One filled button per region, everything beside it secondary or a plain link. In a form, the primary sits where the reading ends.
-
-### It has to survive a label
-
-Test the button with a long label at 360, and with an Arabic label at 360.
-
-- Let the button grow wider, not taller. `min-height`, never a fixed `height`.
-- Do not use `word-break: break-all` or `overflow-wrap: anywhere` on a label. Arabic joins, and breaking mid-join cuts the word in half.
-- If the label must wrap, `text-wrap: balance` and a `max-width` in `ch`, and keep the button's padding even on both sides.
-- Under `dir="rtl"`, padding is logical (`padding-inline`), the icon moves to the other side, and an arrow icon flips.
-- Never shrink the label to fit the button. Shorten the words.
-
-## The rest of the set
-
-The rule is the same for all of them. What follows is the one thing that usually goes wrong.
-
-**Cards.** Radius, border and shadow from the page. In a set, equal visual weight: same padding, same title size, same shadow, whatever the content length. The shadow sits inside the card's edge, not under it as a separate slab. One hover that moves one thing, usually the border or 2px of lift, not both.
-
-**Inputs and selects.** 44px, a real label above the field, and the placeholder is an example, never the label. Errors in words under the field, with `aria-invalid` and the message tied by `aria-describedby`. A select gets its own chevron and keeps the page's radius; the native arrow at a different inset is the giveaway that nobody looked.
-
-**Navigation.** One current state, marked once, with `aria-current`. At 360 it becomes a menu, not a squashed row of six links. A skip link to the main content is part of the nav, not an extra.
-
-**Tables.** Numbers right-aligned, text left, both flipped under RTL. A sticky header once the table is longer than a screen. At 360 either the table scrolls inside a wrapper with a visible edge, or the rows become stacked pairs of label and value. Never seven columns squeezed into 360.
-
-**Modals.** Focus moves in and is trapped, escape closes, a click outside closes, the page behind does not scroll, focus returns to the button that opened it. One primary action inside. At 360 it is a sheet from the bottom, not a box with 12px of margin.
-
-**Tabs.** Real `role="tab"` and `role="tabpanel"`, arrow keys move between tabs, the panel does not jump height when it changes. The indicator moves with a transform, not by re-laying out the row.
-
-**Toasts.** One stack position for the whole page, auto-dismiss with a pause on hover and focus, `aria-live="polite"` for confirmations and `assertive` only for errors. A toast is never the only place an error is said.
-
-**Empty states.** Say what is missing and give the one action that fills it. An illustration with no sentence and no button is a dead end with a picture in it.
-
-**Footers.** The same type scale as the page, one step down in colour, links grouped the way a person would look for them. No giant logo, no second navigation that repeats the header, no badge for whatever built it.
-
-## The check before it ships
-
-1. Keyboard: tab reaches it, space and enter work, escape closes what it opened.
-2. Focus: a visible ring, not a removed outline.
-3. Disabled and loading: both exist, and neither looks the same as broken.
-4. Error and empty: the component says what went wrong, in words.
-5. 360, 768, 1024 and 1440: it does not overflow, and its label does not clip at any of them.
-6. Direction: it works with `dir="rtl"`, with logical properties and mirrored icons.
-7. Both themes: if the page has a light and a dark version, the component does too.
-8. Contrast: its text passes at its real size, and its border is visible against the surface.
-9. Tokens: search the component's CSS for a value that is not a variable. Each one is either a page token or a decision you have not made yet.
+كل واحد من هذه يجعل الصفحة تبدو غير منتهية، وكلها تُحذف بلا بديل.

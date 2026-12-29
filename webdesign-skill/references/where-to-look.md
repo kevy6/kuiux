@@ -1,66 +1,70 @@
-# Where to look
+# من أين تنظر
 
-Every link here was opened and read while writing this file. Sites move, so if one is dead, find the replacement rather than citing it.
+كل رابط هنا فُتح وقُرئ أثناء كتابة هذا الملف. والمواقع تنتقل، فإن مات واحد فابحث عن بديله بدل أن تستشهد به.
 
-How to use the page: take one reference for composition, one for the kind of block you are actually building, one for motion if the page has motion, and one for depth if the page has depth. Deconstruct each one into numbers with the worksheet in `process.md`.
+كيف تستخدم الصفحة: خذ مرجعا للتكوين، ومرجعا لنوع الكتلة التي تبنيها فعلا، ومرجعا للحركة إن كان في الصفحة حركة، ومرجعا للعمق إن كان فيها عمق. وفكّك كل واحد إلى أرقام بورقة `process.md`.
 
-This page is for studying. For files you can actually ship (models, textures, HDRIs, icons, illustrations, fonts), use `free-assets.md`, which states the licence for each source. For a shortlist of families to actually set text in, use `fonts.md`. A gallery gives you a whole site, which is usually too much to copy and too little to learn from. Take the technique, not the mood.
+هذه الصفحة للدراسة. أما الملفات التي تستطيع شحنها فعلا (نماذج، وخامات، وخرائط بيئة، وأيقونات، ورسوم، وخطوط) ففي `free-assets.md` الذي يذكر رخصة كل مصدر. وأما قائمة العائلات التي تضبط بها نصا فعلا ففي `fonts.md`. المعرض يعطيك موقعا كاملا، وهذا عادة أكثر مما يُنسخ وأقل مما يُتعلم. خذ التقنية، لا المزاج.
 
-## Whole pages, for composition
+## صفحات كاملة، للتكوين
 
-- **https://godly.website/** a curated gallery of sites, one poster per entry with the designer credited. Take: how a first screen is composed, and how a long page is paced between dense and quiet sections.
-- **https://land-book.com/** a landing page gallery with a category split into Websites, Sections and Mobile. Take: the Sections category, one block at a time, which is the closest thing to the piece you are building.
-- **https://www.awwwards.com/** award entries and current nominees, heavy on motion and WebGL. Take: motion ideas and how far a page can be pushed. Treat it as a ceiling, not a floor: most entries are far heavier than a product page should be.
-- **https://onepagelove.com/** hand-picked since 2008, tagged by type (landing page, service, startup) and also indexing sections, typefaces and templates. Take: a single section that solves the same problem you have, and the tag that tells you what kind of page it is.
+- **https://godly.website/** معرض منسق، ملصق لكل مدخل والمصمم مذكور. خذ: كيف يُكوَّن أول شاشة، وكيف تُوزَّع صفحة طويلة بين أقسام كثيفة وهادئة.
+- **https://land-book.com/** معرض صفحات هبوط، مصنف إلى مواقع وأقسام وهواتف. خذ: قسم الأقسام، كتلة واحدة في المرة، وهو أقرب شيء إلى القطعة التي تبنيها.
+- **https://www.awwwards.com/** الأعمال المرشحة والحالية، وفيها حركة وWebGL كثير. خذ: أفكار حركة، ومدى ما يمكن دفع الصفحة إليه. تعامل معه كسقف لا كأرضية: معظم المداخل أثقل بكثير مما يجب أن تكون صفحة منتج.
+- **https://onepagelove.com/** مختارة بيد منذ 2008، موسومة بالنوع (صفحة هبوط، خدمة، شركة ناشئة)، وتفهرس أقساما وخطوطا وقوالب. خذ: قسما واحدا يحل المشكلة نفسها التي عندك، والوسم الذي يقول لك نوع الصفحة.
 
-## Product screens and flows
+## شاشات المنتجات ومساراتها
 
-- **https://refero.design/** real product screens grouped into flows: signing up and onboarding, logging in, subscribing, adding to cart, chatting. Take: how a real product lays out a step, a settings row, an empty state. Look here when the page is an interface rather than a landing page.
+- **https://refero.design/** شاشات منتجات حقيقية مجموعة في مسارات: التسجيل والتعريف، والدخول، والاشتراك، والإضافة إلى السلة، والمحادثة. خذ: كيف يرتب منتج حقيقي خطوة، أو صف إعدادات، أو حالة فارغة. انظر هنا حين تكون الصفحة واجهة لا صفحة هبوط.
 
-## Components and effects
+## العربية والاتجاه
 
-Read the licence before you reuse anything. A component library that is open source still has a licence file, and a community gallery does not license its items for you just because the site says it is free.
+- **https://rtlstyling.com/** دليل طويل لتنسيق الاتجاه من اليمين إلى اليسار في CSS. خذ: أنماط القلب، والخصائص المنطقية، والنص مختلط الاتجاه.
+- **https://www.w3.org/International/questions/qa-html-dir** الجانب البنيوي: ضبط الاتجاه على مستوى الوثيقة والكتلة، وتفاعله مع الجداول والنماذج. خذ: إعداد `dir` و`lang` الصحيح، والحالات التي تحتاج فيها كتلة اتجاهها الخاص.
+- **https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values** مرجع الخصائص المنطقية: البداية والنهاية بدل اليسار واليمين. خذ: أسماء الخصائص، حتى ينقلب التخطيط بلا ملف أنماط ثانٍ.
+- **https://fonts.google.com/?subset=arabic** المجموعة العربية من الكتالوج. خذ: عائلة، ثم اقرأ رخصتها في صفحتها قبل شحنها.
+- **https://www.khtt.net/** مؤسسة الخط العربي، ومقالات ومشاريع عن الخط والطباعة العربية. خذ: سياق تاريخي ونقدي يجعلك تسمي ما تراه في الخط، لا أن تشعر به فقط.
+- **https://www.awwwards.com/websites/arabic/** المواقع العربية المرشحة في المعرض. خذ: صفحات عربية كاملة، بقوائمها واتجاهها وخطوطها، لا لقطات مفردة.
 
-- **https://21st.dev/** a large library of React and Tailwind components, templates and theme presets, with live previews. Take: the composition of a hero or a pricing block, and the way a shader or gradient is layered. Build it yourself against your content.
-- **https://ui.aceternity.com/** over 200 React and Tailwind components aimed at landing pages, effect heavy: carousels, sliders, hero blocks. Take: an effect idea and the shape of its timing.
-- **https://uiverse.io/** thousands of community buttons, inputs, loaders and cards, copyable as HTML, CSS, Tailwind, React or Figma. Take: a treatment for a small element you are stuck on. Check the licence on the individual item, not the site's headline claim.
-- **https://ui.shadcn.com/** composable, accessible components with sensible defaults and code you own. Take: the behaviour of a control, meaning focus, disabled, error and keyboard handling, rather than its look. This is the reference for how a form should feel, not how it should be styled.
+## المكوّنات والمؤثرات
 
-## Motion
+اقرأ الرخصة قبل أن تعيد استخدام أي شيء. مكتبة مكوّنات مفتوحة المصدر ما زال لها ملف رخصة، والمعرض المجتمعي لا يرخص عناصره لك لأن الموقع يقول إنه مجاني.
 
-- **https://easings.net/** a cheat sheet of easing curves with their CSS values. Take: choose the curve by its shape, then copy the value. Arrivals ease out, exits ease in.
-- **https://motion.dev/docs** animation for React, JavaScript and Vue, with springs and gestures. Take: spring settings for anything that should feel physical.
-- **https://gsap.com/** a timeline based animation library, free for everyone now. Take: timelines for sequences, where one thing waits for another.
-- **https://gsap.com/docs/v3/Plugins/ScrollTrigger/** the scroll plugin: trigger, scrub, pin, snap. Take: how to tie a sequence to scroll position and how to pin a section while a story plays.
-- **https://scroll-driven-animations.style/** demos and tools for scroll driven animations built on CSS rather than a library. Take: parallax and reading indicators done with no script at all, which is the cheapest way to get them.
-- **https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations** the reference for the CSS scroll timeline itself. Take: the property list and the browser support note before you promise the effect.
-- **https://tympanus.net/codrops/** long running tutorials and demos, each one a technique explained rather than a component to paste. Take: the technique, then write it against your own markup.
+- **https://21st.dev/** مكتبة كبيرة من مكوّنات React وTailwind وقوالب وإعدادات سمات، بمعاينات حية. خذ: تكوين واجهة أو كتلة أسعار، وطريقة رصف شيدر أو تدرج. وابنِه أنت على محتواك.
+- **https://ui.aceternity.com/** أكثر من 200 مكوّن React وTailwind موجهة لصفحات الهبوط، مليئة بالمؤثرات: شرائط دوارة، ومنزلقات، وكتل واجهة. خذ: فكرة مؤثر وشكل توقيته.
+- **https://uiverse.io/** آلاف الأزرار والحقول والحمّالات والبطاقات من المجتمع، قابلة للنسخ كـHTML أو CSS أو Tailwind أو React أو Figma. خذ: معالجة عنصر صغير علقت فيه. افحص رخصة العنصر نفسه، لا شعار الموقع.
+- **https://ui.shadcn.com/** مكوّنات مركبة يمكن الوصول إليها، بافتراضيات معقولة وكود تملكه. خذ: سلوك عنصر تحكم، أي التركيز والتعطيل والخطأ والتعامل مع لوحة المفاتيح، لا شكله. هذا مرجع كيف يجب أن يكون النموذج، لا كيف يُنسق.
 
-## Type
+## الحركة
 
-- **https://fonts.google.com/knowledge** original guides to typography from the Google Fonts team, from choosing a face to setting a scale. Take: the vocabulary, so you can name what is wrong with a heading instead of just feeling it.
-- **https://fontpair.co/** browsing and remixing font pairings. Take: a display and text pairing that was drawn to sit together, rather than two fonts that look fine alone.
-- **https://utopia.fyi/** fluid type and space scales: define a small screen scale and a large screen scale, then let the browser interpolate between them. Take: the generated custom properties for type and space, which removes most of the breakpoint fiddling.
-- **https://fonts.google.com/?subset=arabic** the Arabic subset of the catalogue, which listed 47 families at the time of writing. Take: a family, then read the licence on its own page before shipping it.
+- **https://easings.net/** ورقة منحنيات التسارع بقيم CSS. خذ: اختر المنحنى بشكله ثم انسخ القيمة. الدخول بتسارع خارجي، والخروج بتسارع داخلي.
+- **https://motion.dev/docs** حركة لـReact وJavaScript وVue، بنوابض وإيماءات. خذ: إعدادات النابض لكل ما يجب أن يبدو ماديا.
+- **https://gsap.com/** مكتبة حركة بالخط الزمني، مجانية للجميع الآن. خذ: الخطوط الزمنية للتسلسلات، حيث ينتظر شيء شيئا آخر.
+- **https://gsap.com/docs/v3/Plugins/ScrollTrigger/** ملحق التمرير: التشغيل، والكشط، والتثبيت، والالتقاط. خذ: كيف تربط تسلسلا بموضع التمرير، وكيف تثبّت قسما بينما تُروى حكاية.
+- **https://scroll-driven-animations.style/** عروض وأدوات لحركات مدفوعة بالتمرير مبنية على CSS لا على مكتبة. خذ: بارالاكس ومؤشرات قراءة بلا سكربت، وهي أرخص طريق للحصول عليهما.
+- **https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations** مرجع خط زمن التمرير في CSS. خذ: قائمة الخصائص وملاحظة دعم المتصفحات قبل أن تعِد بالمؤثر.
+- **https://tympanus.net/codrops/** دروس وعروض قديمة، كل واحد تقنية مشروحة لا مكوّن يُلصق. خذ: التقنية، ثم اكتبها على ترميزك أنت.
 
-## Colour
+## الخط
 
-- **https://realtimecolors.com/** puts a palette and a type pairing onto a real page layout instead of onto swatches. Take: a check that the palette survives contact with real text and real buttons.
-- **https://webaim.org/resources/contrastchecker/** contrast pass or fail for a pair of hex values, at normal and large text sizes, against WCAG AA and AAA. Take: the actual ratio for your muted text, which is the one that usually fails.
+- **https://fonts.google.com/knowledge** أدلة أصلية في الطباعة من فريق جوجل فونتس، من اختيار الخط إلى ضبط المقياس. خذ: المفردات، حتى تسمي ما خطأ في العنوان بدل أن تشعر به.
+- **https://fontpair.co/** استعراض وتوليف أزواج الخطوط. خذ: زوج عرض ونص صُنع ليجلس معا، لا خطين يبدوان جيدين وحدهما.
+- **https://utopia.fyi/** مقاييس سائلة للخط والمسافة: عرّف مقياسا لشاشة صغيرة ومقياسا لشاشة كبيرة، ودع المتصفح يتداخل بينهما. خذ: الخصائص المولدة للخط والمسافة، وهي تزيل معظم العبث بنقاط الانكسار.
+- **https://29lt.com/** مكتبة 29LT: خطوط عربية معاصرة برخص واضحة لكل وزن. خذ: خط عرض عربي بشخصية، بعد قراءة الرخصة.
+- **https://aliftype.com/** مسبك حروف ألف: خطوط عربية بجودة عالية. خذ: خطا عربيا مصمما بجدية، واقرأ رخصته في صفحته قبل الشحن.
 
-## 3D
+## اللون
 
-- **https://threejs.org/examples/** the example index for three.js: hundreds of scenes, each with source. Take: the closest existing scene to what you want, then adapt it. Do not start a scene from an empty canvas.
-- **https://spline.design/** a browser based 3D editor with animation and export for the web. Take: a scene you can compose and export instead of modelling by hand, when the 3D is decoration rather than the product.
+- **https://realtimecolors.com/** يضع لوحة وزوج خطوط على تخطيط صفحة حقيقي بدل العينات. خذ: فحصا بأن اللوحة تصمد مع نص حقيقي وأزرار حقيقية.
+- **https://webaim.org/resources/contrastchecker/** نجاح أو فشل التباين لزوج قيم سداسية، في الأحجام العادية والكبيرة، على WCAG AA وAAA. خذ: النسبة الفعلية لنصك الهادئ، وهو الذي يفشل عادة.
 
-For models, textures and environment maps that are free to ship, see `free-assets.md`. For the route decision and the numbers, see `3d.md`.
+## ثلاثية الأبعاد
 
-## Arabic and right to left
+- **https://threejs.org/examples/** فهرس أمثلة three.js: مئات المشاهد، كل واحد بمصدره. خذ: أقرب مشهد موجود لما تريد، ثم عدّله. لا تبدأ مشهدا من لوحة فارغة.
+- **https://spline.design/** محرر ثلاثي الأبعاد في المتصفح، بحركة وتصدير للويب. خذ: مشهدا تركّبه وتصدّره بدل النمذجة بيدك، حين يكون البعد الثالث زخرفة لا منتجا.
 
-- **https://rtlstyling.com/** "RTL Styling 101", a long guide to styling for right to left in CSS. Take: the patterns for mirrors, logical properties and mixed direction text.
-- **https://www.w3.org/International/questions/qa-html-dir** the structural side: setting direction at the document and block level, and how it interacts with tables and forms. Take: the correct `dir` and `lang` setup, and the cases where a block needs its own direction.
-- **https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values** the logical property reference: start and end instead of left and right. Take: the property names, so the layout flips without a second stylesheet.
+وللنماذج والخامات وخرائط البيئة التي يجوز شحنها، انظر `free-assets.md`. ولقرار الطريق والأرقام، انظر `3d.md`.
 
-## Speed
+## السرعة
 
-- **https://web.dev/articles/vitals/** the core metrics and what counts as good: largest contentful paint, interaction to next paint, cumulative layout shift. Take: the thresholds, so "fast enough" is a number rather than a feeling.
+- **https://web.dev/articles/vitals/** المقاييس الأساسية وما يُعد جيدا: أكبر رسم للمحتوى، والتفاعل إلى الرسم التالي، والإزاحة التراكمية للتخطيط. خذ: الحدود، حتى تكون "سريع بما يكفي" رقما لا شعورا.

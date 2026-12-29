@@ -52,7 +52,8 @@ def find_skill():
         )
 
     here = os.path.dirname(os.path.abspath(__file__))
-    for start in (os.path.join(here, "data"), here, os.getcwd()):
+    # من نسخة المستودع أولا، ثم النسخة التي تشحن مع الحزمة، ثم المجلد الحالي.
+    for start in (here, os.path.join(here, "data"), os.getcwd()):
         found = _walk_up(start)
         if found:
             return found

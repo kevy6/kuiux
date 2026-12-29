@@ -1,58 +1,58 @@
-# Free assets you can actually ship
+# أصول مجانية يجوز شحنها فعلا
 
-Every source below was opened and read while writing this file. The licence line comes from the source's own page, not from memory. Check it again on the day you ship, because a library can change its terms.
+كل مصدر هنا فُتح وقُرئ أثناء كتابة هذا الملف. وسطر الرخصة مأخوذ من صفحة المصدر نفسه، لا من الذاكرة. افحصه مرة أخرى يوم الشحن، لأن مكتبة يمكن أن تغيّر شروطها.
 
-## The ten second check
+## فحص عشر ثوان
 
-Before an asset goes into a project, answer five questions. If any answer is "not stated", the asset does not ship.
+قبل أن يدخل أصل إلى مشروع، أجب عن خمسة أسئلة. وإن كان جواب أحدها "غير مذكور"، فلا يُشحن الأصل.
 
-1. **Where is the licence?** On the item's own page, or in a LICENCE file in the repository. A line on the homepage is not a licence for the item.
-2. **What four things does it allow?** Commercial use, modification, redistribution inside a product, and whether attribution is required.
-3. **Is it per item or per collection?** A free gallery does not license its items. A free model site mixes licences model by model.
-4. **Is there a trademark on it?** A logo, a brand mark or a recognisable character is not covered by an icon set's open licence. The trademark belongs to its owner.
-5. **Can you write it down?** Item, source URL, licence name, date. If you cannot, you do not know what you have.
+1. **أين الرخصة؟** في صفحة العنصر نفسه، أو في ملف LICENCE داخل المستودع. سطر في الصفحة الرئيسية ليس رخصة للعنصر.
+2. **ماذا تسمح به أربعة أشياء؟** الاستخدام التجاري، والتعديل، وإعادة التوزيع داخل منتج، وهل تشترط ذكر المصدر.
+3. **هل الرخصة للعنصر أم للمجموعة؟** المعرض المجاني لا يرخص عناصره. وموقع النماذج المجانية يخلط الرخص نموذجا بنموذج.
+4. **هل عليها علامة تجارية؟** شعار أو علامة أو شخصية معروفة ليست مغطاة برخصة مفتوحة لطقم أيقونات. العلامة ملك صاحبها.
+5. **أتستطيع كتابتها؟** العنصر، ورابط المصدر، واسم الرخصة، والتاريخ. وإن لم تستطع، فأنت لا تعرف ما الذي في يدك.
 
-## 3D models, textures, HDRIs
+## نماذج وخامات وخرائط بيئة
 
-- **https://polyhaven.com/license** Poly Haven, the public 3D asset library: HDRIs, PBR textures and models, all CC0. The licence page says the assets are CC0, effectively public domain, usable for any purpose including commercial. This is the safest source for an environment map or a texture you need to ship.
-- **https://ambientcg.com/license** ambientCG: PBR materials, HDRIs and models, all CC0 1.0. The licence page says explicitly that you can copy, modify and distribute them, including commercially, and include the raw files in a project such as a game.
-- **https://kenney.nl/assets** Kenney: 2D and 3D game assets, thousands of them, each asset page states its licence. The pages I opened, such as the 3D Cube Pets pack, state CC0. Good for props, kits and UI frames in a stylised look.
-- **https://poly.pizza/** Poly Pizza: a large library of low poly models with packs by different authors. I could not reach a licence page for the site itself, so treat it as per model: open the model, find its licence, and only then use it. That is the general rule anyway.
-- **https://sketchfab.com/licenses** Sketchfab mixes two worlds. Paid models come with a royalty free licence, and some assets are editorial only: no commercial or promotional use, and only in work that comments on the subject. Free downloads carry their own Creative Commons licence, shown on the model page. Read the model page, every time.
+- **https://polyhaven.com/license** Poly Haven: مكتبة أصول ثلاثية الأبعاد عامة، خرائط بيئة وخامات PBR ونماذج، كلها CC0. صفحة الرخصة تقول إن الأصول CC0، أي في الملك العام عمليا، تُستخدم لأي غرض بما فيه التجاري. وهذا أسلم مصدر لخريطة بيئة أو خامة تحتاج شحنها.
+- **https://ambientcg.com/license** ambientCG: خامات PBR وخرائط بيئة ونماذج، كلها CC0 1.0. الصفحة تقول صراحة إنك تستطيع نسخها وتعديلها وتوزيعها، بما في ذلك تجاريا، وإدراج الملفات الخام في مشروع مثل لعبة.
+- **https://kenney.nl/assets** Kenney: أصول ألعاب ثنائية وثلاثية الأبعاد، آلاف منها، وكل صفحة أصل تذكر رخصته. الصفحات التي فُتحت، مثل حزمة 3D Cube Pets، تذكر CC0. جيدة للإكسسوارات والحزم وأطر الواجهة بطابع مبسّط.
+- **https://poly.pizza/** Poly Pizza: مكتبة كبيرة من النماذج منخفضة التفاصيل بحزم لمؤلفين مختلفين. لم أصل إلى صفحة رخصة للموقع نفسه، فتعامل معه نموذجا بنموذج: افتح النموذج، واعرف رخصته، ثم استخدمه. وهذه القاعدة العامة على أي حال.
+- **https://sketchfab.com/licenses** Sketchfab يخلط عالمين. النماذج المدفوعة برخصة بلا عوائد، وبعض الأصول للاستخدام التحريري فقط: لا استخدام تجاري ولا ترويجي، وفي أعمال تتناول الموضوع فقط. والتنزيلات المجانية تحمل رخصة Creative Commons خاصة بها تظهر في صفحة النموذج. اقرأ صفحة النموذج، كل مرة.
 
-## Icons
+## الأيقونات
 
-- **https://lucide.dev/license** Lucide icons, ISC licence: use, copy, modify and distribute, provided the copyright notice travels with it. Consistent 24px grid, outline style, good default for an interface.
-- **https://tabler.io/icons** Tabler Icons, over 7,000 icons on a 24px grid, outline and filled. The repository licence is MIT. Good when a set needs both styles.
-- **https://simpleicons.org/** Simple Icons: brand marks only, one per company. The repository licence is CC0, which covers the SVG files. It does not give you the trademark, so a brand logo still needs to be used the way that brand allows.
-- **https://www.svgrepo.com/** SVG Repo: hundreds of thousands of vectors in collections. The licence differs per collection and is shown per icon, so the site is a search tool rather than a single licence.
-- **https://iconify.design/** Iconify aggregates over 300,000 open source icons from many sets. The site states that its own code is MIT or Apache, and that the licence does not cover the icons: each set carries its own. Check the set, not the site.
+- **https://lucide.dev/license** أيقونات Lucide برخصة ISC: استخدم وانسخ وعدّل ووزّع، بشرط أن يسافر إشعار الحقوق معها. شبكة 24 بكسل متسقة، وطراز خطي، وبديل جيد للواجهة.
+- **https://tabler.io/icons** Tabler Icons: أكثر من 7000 أيقونة على شبكة 24 بكسل، خطية ومصمتة. رخصة المستودع MIT. جيدة حين يحتاج الطقم الطرازين.
+- **https://simpleicons.org/** Simple Icons: علامات شركات فقط، واحدة لكل شركة. رخصة المستودع CC0، وهي تغطي ملفات SVG. ولا تعطيك العلامة التجارية، فشعار شركة ما زال يحتاج استخداما تسمح به الشركة.
+- **https://www.svgrepo.com/** SVG Repo: مئات الآلاف من المتجهات في مجموعات. الرخصة تختلف بحسب المجموعة وتظهر لكل أيقونة، فالموقع أداة بحث لا رخصة واحدة.
+- **https://iconify.design/** Iconify يجمع أكثر من 300,000 أيقونة مفتوحة من أطقم كثيرة. الموقع يذكر أن كوده MIT أو Apache، وأن الرخصة لا تغطي الأيقونات: كل طقم برخصته. افحص الطقم، لا الموقع.
 
-## Illustrations and photography
+## الرسوم والصور
 
-- **https://undraw.co/license** unDraw: illustrations, free for commercial and personal projects, no attribution needed. The licence excludes redistributing them as packs, building an integration around them, and training a model on them.
-- **https://unsplash.com/license** Unsplash: free to download and use, commercial or not, no permission needed. Not allowed: selling an image without significant modification, or compiling images to replicate a competing service. Attribution is appreciated, not required.
-- **https://www.pexels.com/license/** Pexels: photos and video, free, no attribution required, modification allowed. Not allowed: selling an unaltered copy, implying endorsement by the people or brands in the image, or redistributing on another stock site.
+- **https://undraw.co/license** unDraw: رسوم، مجانية للمشاريع التجارية والشخصية، بلا ذكر مصدر. والرخصة تستثني إعادة توزيعها كحزم، وبناء تكامل حولها، وتدريب نموذج عليها.
+- **https://unsplash.com/license** Unsplash: مجاني للتنزيل والاستخدام، تجاريا أو لا، بلا إذن. وغير المسموح: بيع صورة بلا تعديل جوهري، أو تجميع صور لتقليد خدمة منافسة. وذكر المصدر مستحسن لا مطلوب.
+- **https://www.pexels.com/license/** Pexels: صور وفيديو، مجانية، بلا ذكر مصدر، والتعديل مسموح. وغير المسموح: بيع نسخة غير معدلة، أو الإيحاء بتأييد من الأشخاص أو العلامات في الصورة، أو إعادة التوزيع على موقع صور آخر.
 
-## Fonts
+## الخطوط
 
-- **https://openfontlicense.org/** the SIL Open Font License: the standard open licence for fonts. It allows embedding, self hosting and modification, including in commercial work, provided the font is not sold on its own and the licence text ships with it.
-- **https://github.com/google/fonts** the Google Fonts repository: the font files and their licence files together. Take the family from the family page, and take the licence file with it.
-- Paid faces are normal, especially for Arabic. If the licence is not in hand, use an OFL face instead. `fonts.md` has a shortlist of families that are free to ship, and `arabic.md` covers the Arabic side of that decision.
+- **https://openfontlicense.org/** رخصة SIL للخطوط المفتوحة: الرخصة المفتوحة القياسية للخطوط. تسمح بالتضمين والاستضافة والتعديل، بما في ذلك في العمل التجاري، بشرط ألا يُباع الخط وحده وأن يسافر نص الرخصة معه.
+- **https://github.com/google/fonts** مستودع جوجل فونتس: ملفات الخطوط وملفات رخصها معا. خذ العائلة من صفحتها، وخذ ملف الرخصة معها.
+- الخطوط المدفوعة عادية، وخصوصا العربية. وإن لم تكن الرخصة في يدك، فاستخدم خطا من OFL بدلا منه. `fonts.md` فيه قائمة العائلات التي يجوز شحنها، و`arabic.md` يغطي الجانب العربي من القرار.
 
-## Components and code
+## المكوّنات والكود
 
-- **https://ui.shadcn.com/** shadcn/ui: components you copy into your own project, MIT licensed. The licence allows commercial use and modification. Keep the licence file.
-- **https://uiverse.io/** Uiverse: thousands of community made buttons, inputs, loaders and cards. The site says its elements are free for personal and commercial use, but each item is published by an individual, so check the item. Take the treatment, rebuild it against your own markup, and keep the credit if the item asks for one.
-- **https://21st.dev/** 21st: thousands of React and Tailwind components and templates. Licences are per component, so read the component's page before you take it.
-- **https://ui.aceternity.com/** Aceternity: over 200 landing page components, effect heavy. Read the licence on the component before you ship it.
+- **https://ui.shadcn.com/** shadcn/ui: مكوّنات تنسخها إلى مشروعك، برخصة MIT. الرخصة تسمح بالاستخدام التجاري والتعديل. أبق ملف الرخصة.
+- **https://uiverse.io/** Uiverse: آلاف الأزرار والحقول والحمّالات والبطاقات من المجتمع. الموقع يقول إن عناصره مجانية للاستخدام الشخصي والتجاري، لكن كل عنصر ينشره فرد، فافحص العنصر. خذ المعالجة، وأعد بناءها على ترميزك، واحفظ الحق إن طلبه العنصر.
+- **https://21st.dev/** 21st: آلاف مكوّنات React وTailwind وقوالب. الرخص لكل مكوّن، فاقرأ صفحة المكوّن قبل أن تأخذه.
+- **https://ui.aceternity.com/** Aceternity: أكثر من 200 مكوّن لصفحات الهبوط، مليئة بالمؤثرات. اقرأ الرخصة في صفحة المكوّن قبل شحنه.
 
-## The traps
+## الفخاخ
 
-- **A free gallery does not license its items.** The gallery is a search engine. The item's author holds the rights, and the item's page says what they allow.
-- **A free model site mixes licences.** Two models side by side on the same search page can be CC0 and CC BY, or free and editorial only. The search page tells you nothing.
-- **A font file on a public site is not a licence.** Downloading a woff2 from someone's page copies their asset, whatever the page says about being free.
-- **CC0 does not cover trademarks.** Icons of brand logos are free files wrapped around marks that are not.
-- **"Free for personal use" is not commercial.** If the page says personal, the answer for a client project is no.
-- **Generated assets are not automatically clean.** A generated image or model has no clear author to grant you rights, and some generated sets inherit terms from their training data. Treat the licence as unknown unless the source states one.
-- **Attribution is a file, not a memory.** Keep a LICENSES.md in the repository: item, source URL, licence, date, and the line the licence asks you to print. Ship it with the project.
+- **معرض مجاني لا يرخص عناصره.** المعرض محرك بحث. صاحب العنصر يملك الحقوق، وصفحة العنصر تقول ما يسمح به.
+- **موقع نماذج مجانية يخلط الرخص.** نموذجان جنبا إلى جنب في صفحة البحث نفسها يمكن أن يكون أحدهما CC0 والآخر CC BY، أو أحدهما مجانيا والآخر تحريريا فقط. صفحة البحث لا تقول شيئا.
+- **ملف خط على موقع عام ليس رخصة.** تنزيل woff2 من صفحة غيرك ينسخ أصلهم، مهما قالت الصفحة عن كونها مجانية.
+- **CC0 لا تغطي العلامات التجارية.** أيقونات شعارات الشركات ملفات مجانية تحيط بعلامات ليست مجانية.
+- **"مجاني للاستخدام الشخصي" ليس تجاريا.** إن قالت الصفحة شخصي، فالجواب في مشروع عميل لا.
+- **الأصول المولدة ليست نظيفة تلقائيا.** صورة أو نموذج مولّد لا مؤلف واضحا له يمنحك حقوقا، وبعض المجموعات المولدة ترث شروطا من بيانات تدريبها. تعامل مع الرخصة كمجهولة إلا أن يذكر المصدر رخصة.
+- **ذكر المصدر ملف، لا ذاكرة.** أبق `LICENSES.md` في المستودع: العنصر، ورابط المصدر، والرخصة، والتاريخ، والسطر الذي تطلب الرخصة طبعه. واشحنه مع المشروع.
