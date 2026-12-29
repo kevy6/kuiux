@@ -3,3 +3,6 @@ Thumbs.db
 *.log
 __pycache__/
 .venv/
+build/
+dist/
+*.egg-info/

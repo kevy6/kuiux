@@ -38,9 +38,10 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/examples/settings.html` | A settings interface, where the component rules are visible. | 579 |
 | `webdesign.md` | Everything above, compressed into one portable file for a paste box. Built from this folder by `build.py`. | 118 |
 | `AGENTS.md` | The short version for a project root, built the same way. | 31 |
-| `install.md` | The four install routes, in detail. | 49 |
+| `install.md` | The four install routes, in detail. | 51 |
+| `kuiux/cli.py` | The command line: the banner, the four commands, and the width handling. | 364 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
-| `CHANGELOG.md` | What changed in each release. | 42 |
+| `CHANGELOG.md` | What changed in each release. | 53 |
 
 Plain Markdown, three HTML files, five font files, and a build script with no dependencies.
 
@@ -60,6 +61,26 @@ python3 build.py
 ```
 
 It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. Standard library only. It fails loudly if a rule title or the rule count changed, so a stale file cannot be produced quietly. Editing either output by hand is pointless.
+
+## The command line
+
+`kuiux` is a small Python CLI over this folder, for when copying the files by hand is the slow part.
+
+```bash
+pip install git+https://github.com/kevy6/webdesign-skill
+```
+
+| Command | What it does |
+| --- | --- |
+| `kuiux` | The name, what this is, and the four commands |
+| `kuiux install [target]` | Copies `webdesign-skill/` and `AGENTS.md` into a project |
+| `kuiux list` | The six rules, and every file with what it is for |
+| `kuiux fonts` | The font table, the Latin side and the Arabic side |
+| `kuiux search <words>` | Every line that has all the words, with the file and the line number |
+
+`install` prints every path it wrote, and refuses to touch a skill folder or an `AGENTS.md` that is already there unless you pass `--force`. `search` prints `file:line: text` and exits 1 when nothing matches, so it works inside a script.
+
+No dependencies, Python 3.8 or newer, and it prints the same thing in a 40 column terminal as in a wide one. Exit codes: 0 done, 1 refused or nothing found, 2 a command that does not exist or a directory that does not. From a clone, `python3 -m kuiux` does the same without installing anything.
 
 ## Three pages, built all the way through
 
@@ -137,6 +158,6 @@ MIT, copyright 2026 Kevy. See `LICENSE`.
 
 The fonts in `webdesign-skill/examples/fonts/` are under the SIL Open Font License: Bricolage Grotesque by Mathieu Triay, Inter by Rasmus Andersson, Alexandria by the Alexandria Project Authors, and IBM Plex Sans Arabic by IBM. The licence table is in `examples/fonts/LICENSES.md`.
 
-Version 1.0.2, December 2026. What each release changed is in `CHANGELOG.md`.
+Version 1.1.0, December 2026. What each release changed is in `CHANGELOG.md`.
 
 `CREDITS.md` names the sources whose thinking shaped the rules, with what was taken from each and what was rewritten.

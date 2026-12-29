@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Build the portable versions of the web design skill.
 
-Reads the folder in webdesign-skill/ and writes two files beside it:
+Reads the folder in webdesign-skill/ and writes three things beside it:
 
-    webdesign.md   the single portable file, for a custom instructions box
-    AGENTS.md      the short root file, for a project root
+    webdesign.md        the single portable file, for a custom instructions box
+    AGENTS.md           the short root file, for a project root
+    kuiux/data/         the copy the installed CLI reads, so pip install works
 
 Run it from the folder that holds webdesign-skill/:
 
@@ -15,6 +16,7 @@ Edit the folder, then run this again.
 """
 
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -118,6 +120,17 @@ def anti_patterns(anti):
     return tests, titles
 
 
+def copy_skill():
+    """Refresh kuiux/data, the copy the installed CLI reads."""
+    data = ROOT / "kuiux" / "data"
+    folder = data / FOLDER.name
+    if folder.exists():
+        shutil.rmtree(folder)
+    shutil.copytree(FOLDER, folder)
+    shutil.copy2(ROOT / "AGENTS.md", data / "AGENTS.md")
+    return sum(1 for path in folder.rglob("*") if path.is_file()) + 1
+
+
 def main():
     skill = read(FOLDER / "SKILL.md")
     taste = read(FOLDER / "references" / "taste.md")
@@ -214,6 +227,8 @@ def main():
     for name in ("webdesign.md", "AGENTS.md"):
         count = len((ROOT / name).read_text(encoding="utf-8").splitlines())
         print(f"{name}: {count} lines")
+
+    print(f"kuiux/data: {copy_skill()} files")
 
 
 if __name__ == "__main__":

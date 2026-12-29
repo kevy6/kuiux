@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kuiux"
+dynamic = ["version"]
+description = "The command line over the web design skill: install, list, fonts, search."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Kevy" }]
+keywords = ["design", "web", "cli", "skill", "agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Software Development :: Documentation",
+]
+
+[project.urls]
+Homepage = "https://github.com/kevy6/webdesign-skill"
+
+[project.scripts]
+kuiux = "kuiux.cli:main"
+
+[tool.setuptools]
+packages = ["kuiux"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "kuiux.__version__" }
+
+[tool.setuptools.package-data]
+kuiux = [
+  "data/AGENTS.md",
+  "data/webdesign-skill/*",
+  "data/webdesign-skill/*/*",
+  "data/webdesign-skill/*/*/*",
+]

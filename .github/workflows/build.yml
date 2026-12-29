@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   portable-files:
-    name: webdesign.md and AGENTS.md match the folder
+    name: the built files match the folder
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,8 +19,43 @@ jobs:
       - run: python3 build.py
       - name: Fail if the build changed anything
         run: |
-          if ! git diff --quiet -- webdesign.md AGENTS.md; then
-            echo "webdesign.md or AGENTS.md is out of step with the folder."
-            git --no-pager diff --stat -- webdesign.md AGENTS.md
+          if ! git diff --quiet -- webdesign.md AGENTS.md kuiux/data; then
+            echo "webdesign.md, AGENTS.md or kuiux/data is out of step with the folder."
+            git --no-pager diff --stat -- webdesign.md AGENTS.md kuiux/data
+            exit 1
+          fi
+
+  cli:
+    name: kuiux on Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.8 is the oldest version kuiux claims, and the newest images no
+          # longer carry it, so that one runs on the older image.
+          - python-version: '3.8'
+            os: ubuntu-22.04
+          - python-version: '3.12'
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+      - name: Install the package and run every command
+        run: |
+          python -m pip install --quiet .
+          cd "$RUNNER_TEMP"
+          kuiux
+          kuiux list
+          kuiux fonts
+          kuiux search stagger
+          mkdir -p "$RUNNER_TEMP/project"
+          kuiux install "$RUNNER_TEMP/project"
+          if kuiux install "$RUNNER_TEMP/project"; then
+            echo "install overwrote a project without --force"
             exit 1
           fi

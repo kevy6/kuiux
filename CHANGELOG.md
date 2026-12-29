@@ -2,6 +2,17 @@
 
 What changed, release by release. Dates are the day the release was tagged.
 
+## 1.1.0, 29 December 2026
+
+The folder is also a command now.
+
+- `kuiux`, a Python CLI over the skill: `install`, `list`, `fonts` and `search`, standard library only, one console script. It runs from a clone, from `python -m kuiux`, and from a wheel, on Python 3.8 and up, in a 40 column terminal or piped to a file.
+- `kuiux install` copies the folder and `AGENTS.md` into a project, prints every path it wrote, and refuses to overwrite without `--force`.
+- `kuiux search` prints `file:line: text` and exits 1 when nothing matches, so it works in a script.
+- `pyproject.toml` and `MANIFEST.in` for the package, and `kuiux/data/`, the copy of the folder an installed `kuiux` installs from, written by `build.py` so it cannot drift from the folder.
+- `tests/test_kuiux.py`, twenty tests over the four commands and the failure paths, run on every push on Python 3.8 and 3.12.
+- README, README.ar.md and install.md carry the CLI and how to install it.
+
 ## 1.0.2, 29 December 2026
 
 What a second read of the same files turned up.

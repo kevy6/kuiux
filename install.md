@@ -1,5 +1,7 @@
 # Install
 
+The shortest route is the command line: `pip install git+https://github.com/kevy6/webdesign-skill` puts `kuiux` on the path, and `kuiux install .` copies the folder and `AGENTS.md` into the project. The four below are for when you are pasting into a tool by hand.
+
 Four ways a tool takes instructions. Pick the one yours uses. If you are not sure, use the third: the portable file always works.
 
 ## 1. A skills or rules directory
