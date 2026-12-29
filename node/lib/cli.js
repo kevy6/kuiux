@@ -63,7 +63,7 @@ if (new Set(ART.map((line) => line.length)).size !== 1 || ART.length !== 6) {
   throw new Error("سطور الشعار ليست ستة سطور متساوية الطول");
 }
 
-const FOLDER = "webdesign-skill";
+const FOLDER = "kuiux-skill";
 const TEXT = [".md", ".html", ".css", ".js", ".txt", ".json", ".toml", ".yml"];
 
 function say(line = "") {

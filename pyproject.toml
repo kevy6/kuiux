@@ -35,7 +35,7 @@ version = { attr = "kuiux.__version__" }
 [tool.setuptools.package-data]
 kuiux = [
   "data/AGENTS.md",
-  "data/webdesign-skill/*",
-  "data/webdesign-skill/*/*",
-  "data/webdesign-skill/*/*/*",
+  "data/kuiux-skill/*",
+  "data/kuiux-skill/*/*",
+  "data/kuiux-skill/*/*/*",
 ]

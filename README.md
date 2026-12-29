@@ -6,6 +6,8 @@
 
 هذا المجلد يقرأه من يكتب تخطيطا أو خطا أو لونا أو حركة لواجهة عربية، قبل أن يكتب أول سطر. فيه ست قواعد، واثنا عشر مرجعا، ومئة نمط واجهة، وثلاث صفحات عربية مبنية حتى النهاية على أربعة عروض.
 
+<img src="docs/widths.png" width="900" alt="الواجهة العربية نفسها عند أربعة عروض: 360 و768 و1024 و1440، والتخطيط يتغيّر في كل واحد">
+
 **ما لا يفعله:** لا يبني الصفحة عنك، ولا يختار خطك، ولا يعطيك قالبا جاهزا. يعطيك ما تقرأه قبل أن تبني، وسبيلا تثبته به في مشروعك.
 
 **الشيء الوحيد الذي يجب ألا تخطئ فيه:** الواجهة العربية تُصمم بالعربية أولا، لا تُصمم بالإنجليزية ثم تُقلب. القلب يقلب الشعارات والأيقونات والظلال واتجاه القراءة، وينتج صفحة تبدو مترجمة. ابدأ من `dir="rtl"` ونص عربي حقيقي، وابنِ عليها.
@@ -35,8 +37,8 @@ git clone https://github.com/kevy6/kuiux && cd kuiux && python3 -m kuiux
 ```
 ██╗  ██╗  ██╗  ██╗  ██╗   ██╗  ██╗  ██╗  ██╗
 ██║ ██╔╝  ██║  ██║  ╚═╝   ██║  ██║  ╚██╗██╔╝
-█████╔╝   ██║  ██║  ██╗   ██║  ██║   ╚███╔╝
-██╔═██╗   ██║  ██║  ██║   ██║  ██║   ██╔██╗
+█████╔╝   ██║  ██║  ██╗   ██║  ██║   ╚███╔╝ 
+██╔═██╗   ██║  ██║  ██║   ██║  ██║   ██╔██╗ 
 ██║ ╚██╗  ╚█████╔╝  ██║   ╚█████╔╝  ██╔╝╚██╗
 ╚═╝  ╚═╝   ╚════╝   ╚═╝    ╚════╝   ╚═╝  ╚═╝
 
@@ -62,50 +64,50 @@ git clone https://github.com/kevy6/kuiux && cd kuiux && python3 -m kuiux
 ```
 $ kuiux install /home/you/project
 نُسخ إلى /home/you/project
-  webdesign-skill/CREDITS.md
-  webdesign-skill/SKILL.md
-  webdesign-skill/examples/arabic.html
-  webdesign-skill/examples/arabic.md
-  webdesign-skill/examples/hero.html
-  webdesign-skill/examples/hero.md
-  webdesign-skill/examples/settings.html
-  webdesign-skill/examples/fonts/LICENSES.md
-  webdesign-skill/examples/fonts/OFL-alexandria.txt
-  webdesign-skill/examples/fonts/OFL-bricolage-grotesque.txt
-  webdesign-skill/examples/fonts/OFL-ibm-plex-sans-arabic.txt
-  webdesign-skill/examples/fonts/OFL-inter.txt
-  webdesign-skill/examples/fonts/alexandria-700.woff2
-  webdesign-skill/examples/fonts/bricolage-grotesque-300-800.woff2
-  webdesign-skill/examples/fonts/ibm-plex-sans-arabic-400.woff2
-  webdesign-skill/examples/fonts/ibm-plex-sans-arabic-600.woff2
-  webdesign-skill/examples/fonts/inter-400-600.woff2
-  webdesign-skill/references/3d.md
-  webdesign-skill/references/anti-patterns.md
-  webdesign-skill/references/arabic.md
-  webdesign-skill/references/bilingual.md
-  webdesign-skill/references/blender.md
-  webdesign-skill/references/brief.md
-  webdesign-skill/references/components.md
-  webdesign-skill/references/fonts.md
-  webdesign-skill/references/free-assets.md
-  webdesign-skill/references/process.md
-  webdesign-skill/references/taste.md
-  webdesign-skill/references/where-to-look.md
-  webdesign-skill/references/patterns/apps.md
-  webdesign-skill/references/patterns/commerce.md
-  webdesign-skill/references/patterns/content.md
-  webdesign-skill/references/patterns/dashboards.md
-  webdesign-skill/references/patterns/forms.md
+  kuiux-skill/CREDITS.md
+  kuiux-skill/SKILL.md
+  kuiux-skill/examples/arabic.html
+  kuiux-skill/examples/arabic.md
+  kuiux-skill/examples/hero.html
+  kuiux-skill/examples/hero.md
+  kuiux-skill/examples/settings.html
+  kuiux-skill/examples/fonts/LICENSES.md
+  kuiux-skill/examples/fonts/OFL-alexandria.txt
+  kuiux-skill/examples/fonts/OFL-bricolage-grotesque.txt
+  kuiux-skill/examples/fonts/OFL-ibm-plex-sans-arabic.txt
+  kuiux-skill/examples/fonts/OFL-inter.txt
+  kuiux-skill/examples/fonts/alexandria-700.woff2
+  kuiux-skill/examples/fonts/bricolage-grotesque-300-800.woff2
+  kuiux-skill/examples/fonts/ibm-plex-sans-arabic-400.woff2
+  kuiux-skill/examples/fonts/ibm-plex-sans-arabic-600.woff2
+  kuiux-skill/examples/fonts/inter-400-600.woff2
+  kuiux-skill/references/3d.md
+  kuiux-skill/references/anti-patterns.md
+  kuiux-skill/references/arabic.md
+  kuiux-skill/references/bilingual.md
+  kuiux-skill/references/blender.md
+  kuiux-skill/references/brief.md
+  kuiux-skill/references/components.md
+  kuiux-skill/references/fonts.md
+  kuiux-skill/references/free-assets.md
+  kuiux-skill/references/process.md
+  kuiux-skill/references/taste.md
+  kuiux-skill/references/where-to-look.md
+  kuiux-skill/references/patterns/apps.md
+  kuiux-skill/references/patterns/commerce.md
+  kuiux-skill/references/patterns/content.md
+  kuiux-skill/references/patterns/dashboards.md
+  kuiux-skill/references/patterns/forms.md
   AGENTS.md
 
-35 ملفا. ابدأ من webdesign-skill/SKILL.md.
+35 ملفا. ابدأ من kuiux-skill/SKILL.md.
 ```
 
 وفي المرة الثانية، والملفات موجودة:
 
 ```
 $ kuiux install /home/you/project
-kuiux: موجود من قبل: /home/you/project/webdesign-skill
+kuiux: موجود من قبل: /home/you/project/kuiux-skill
 kuiux: موجود من قبل: /home/you/project/AGENTS.md
 kuiux: لم يُكتب شيء. kuiux install --force يستبدلها
 ```
@@ -200,6 +202,22 @@ $ npm test
 
 0 تم. 1 رفض، أو بحث لم يجد شيئا. 2 أمر غير موجود، أو مجلد غير موجود، أو مجلد المهارة غير موجود.
 
+## الصفحات الثلاث
+
+ثلاث صفحات عربية كاملة داخل `kuiux-skill/examples/`، كل واحدة ملف واحد وخطوطها المحلية معها، وبلا طلب شبكة واحد. تُفتح في المتصفح كما هي، ويُقرأ قبلها ملف `.md` الذي يشرح قراراتها.
+
+**واجهة منتج.** أداة تضبط النص العربي قبل الطباعة. العنوان يحمل الصفحة، والنموذج إلى جانبه، وحركة واحدة تستقر ثم تسكن.
+
+<img src="docs/hero.png" width="760" alt="واجهة عربية لمنتج اسمه مداد: عنوان كبير على اليمين، ونموذج نص عربي في إطار على اليسار، وتحته ثلاثة أعمدة تشرح كيف يعمل">
+
+**صفحة مجلة.** فصلية للشعر القصير، نظامها البصري كله النقطة، لأن النقطة وحدها تحوّل حرفا عربيا إلى آخر.
+
+<img src="docs/arabic.png" width="560" alt="صفحة مجلة عربية اسمها نقطة: اسم المجلة بخط عريض كبير، وتحته شريط الحروف الخمسة بعدد نقاطها، وفهرس قصائد">
+
+**شاشة إعدادات.** الصفحة التي تُرى فيها قواعد المكوّنات: الحقول، والمفاتيح، والجدول، ومنطقة الخطر.
+
+<img src="docs/settings.png" width="760" alt="شاشة إعدادات عربية: قائمة أقسام على اليمين، وبطاقات الحساب والتفضيلات والأجهزة المسجلة ومنطقة الخطر على اليسار">
+
 ## ما لا يفعله
 
 - لا يبني صفحة، ولا يصدّر HTML، ولا يختار لك خطا.
@@ -212,20 +230,20 @@ $ npm test
 
 | الملف | ما فيه |
 | --- | --- |
-| `webdesign-skill/SKILL.md` | المدخل: القواعد الست، وترتيب العمل، وما يُقرأ بعدها. |
-| `webdesign-skill/references/taste.md` | القواعد بالأرقام: المسافة، والخط، واللون، والعمق، والحركة، والعروض. |
-| `webdesign-skill/references/brief.md` | ما يُطلب من صاحب المشروع، والجداول التي تحوّل الشعار والموضوع إلى قرارات. |
-| `webdesign-skill/references/process.md` | حلقة العمل، وورقة تفكيك المرجع إلى أرقام. |
-| `webdesign-skill/references/arabic.md` | الاتجاه، والأرقام، والخط العربي، والترخيص. |
-| `webdesign-skill/references/fonts.md` | خمس عشرة عائلة عربية، وست لاتينية تُزاوج معها، وقواعد المزاوجة. |
-| `webdesign-skill/references/patterns/` | مئة نمط واجهة عربية في خمسة ملفات. |
-| `webdesign-skill/references/components.md` | هل ينتمي المكوّن إلى الصفحة، وكيف يُعاد تشكيله. |
-| `webdesign-skill/references/anti-patterns.md` | أربعة وعشرون شكلا يجعل الصفحة تبدو مصنوعة آليا. |
-| `webdesign-skill/references/bilingual.md` | موقع واحد بلغتين. |
-| `webdesign-skill/references/3d.md` و`blender.md` | العمق، والأصل الثلاثي الأبعاد حتى التصدير. |
-| `webdesign-skill/references/free-assets.md` | أصول يجوز شحنها، ورخصها، والفخاخ. |
-| `webdesign-skill/references/where-to-look.md` | من أين تدرس، بالعربية أولا. |
-| `webdesign-skill/examples/` | ثلاث صفحات عربية كاملة: واجهة منتج، وصفحة مجلة، وشاشة إعدادات. |
+| `kuiux-skill/SKILL.md` | المدخل: القواعد الست، وترتيب العمل، وما يُقرأ بعدها. |
+| `kuiux-skill/references/taste.md` | القواعد بالأرقام: المسافة، والخط، واللون، والعمق، والحركة، والعروض. |
+| `kuiux-skill/references/brief.md` | ما يُطلب من صاحب المشروع، والجداول التي تحوّل الشعار والموضوع إلى قرارات. |
+| `kuiux-skill/references/process.md` | حلقة العمل، وورقة تفكيك المرجع إلى أرقام. |
+| `kuiux-skill/references/arabic.md` | الاتجاه، والأرقام، والخط العربي، والترخيص. |
+| `kuiux-skill/references/fonts.md` | خمس عشرة عائلة عربية، وست لاتينية تُزاوج معها، وقواعد المزاوجة. |
+| `kuiux-skill/references/patterns/` | مئة نمط واجهة عربية في خمسة ملفات. |
+| `kuiux-skill/references/components.md` | هل ينتمي المكوّن إلى الصفحة، وكيف يُعاد تشكيله. |
+| `kuiux-skill/references/anti-patterns.md` | أربعة وعشرون شكلا يجعل الصفحة تبدو مصنوعة آليا. |
+| `kuiux-skill/references/bilingual.md` | موقع واحد بلغتين. |
+| `kuiux-skill/references/3d.md` و`blender.md` | العمق، والأصل الثلاثي الأبعاد حتى التصدير. |
+| `kuiux-skill/references/free-assets.md` | أصول يجوز شحنها، ورخصها، والفخاخ. |
+| `kuiux-skill/references/where-to-look.md` | من أين تدرس، بالعربية أولا. |
+| `kuiux-skill/examples/` | ثلاث صفحات عربية كاملة: واجهة منتج، وصفحة مجلة، وشاشة إعدادات. |
 | `kuiux/` | سطر الأوامر: `install` و`list` و`fonts` و`search`. |
 | `node/` | نفس الأوامر بـNode، واختبار التطابق مع نسخة بايثون. |
 | `AGENTS.md` و`webdesign.md` | نسختان محمولتان، يكتبهما `build.py` من المجلد. |

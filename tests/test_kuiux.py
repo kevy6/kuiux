@@ -5,6 +5,7 @@
 
 import io
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -154,7 +155,7 @@ class Install(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertTrue(os.path.isfile(os.path.join(project, "AGENTS.md")))
             self.assertTrue(
-                os.path.isfile(os.path.join(project, "webdesign-skill", "SKILL.md"))
+                os.path.isfile(os.path.join(project, "kuiux-skill", "SKILL.md"))
             )
             self.assertIn("نُسخ إلى " + project, out)
 
@@ -209,6 +210,47 @@ class Wording(unittest.TestCase):
                 self.assertNotIn("\u2014", text)
                 self.assertNotIn("!", text)
                 self.assertTrue(all(ord(character) < 0x2500 for character in text))
+
+
+class Readme(unittest.TestCase):
+    """ما في الـREADME من رسم، لا بد أن يكون ما يطبعه الأمر نفسه."""
+
+    def setUp(self):
+        self.interactive = cli.interactive
+        self.columns = os.environ.get("COLUMNS")
+        cli.interactive = lambda: True
+        os.environ["COLUMNS"] = "80"
+
+    def tearDown(self):
+        cli.interactive = self.interactive
+        if self.columns is None:
+            os.environ.pop("COLUMNS", None)
+        else:
+            os.environ["COLUMNS"] = self.columns
+
+    def block_after(self, marker):
+        text = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        start = text.index(marker)
+        fence = text.index("```", start)
+        body_start = text.index("\n", fence) + 1
+        body_end = text.index("```", body_start)
+        return text[body_start:body_end].rstrip("\n")
+
+    def test_the_readme_shows_what_the_bare_command_prints(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            cli.main([])
+        printed = out.getvalue().rstrip("\n")
+        self.assertEqual(self.block_after("### `kuiux`"), printed)
+        self.assertIn(cli.ART[0], printed)
+
+    def test_every_image_in_the_readme_is_in_the_repo(self):
+        text = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        images = re.findall(r'src="([^"]+)"', text)
+        self.assertTrue(images, "الـREADME بلا صور")
+        for image in images:
+            self.assertTrue(os.path.exists(os.path.join(ROOT, image)), image)
+            self.assertFalse(image.startswith("/"), image)
 
 
 if __name__ == "__main__":

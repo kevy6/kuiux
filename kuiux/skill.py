@@ -8,7 +8,7 @@ directory tree the code sits in, then the one you are standing in.
 
 import os
 
-FOLDER = "webdesign-skill"
+FOLDER = "kuiux-skill"
 TEXT = (".md", ".html", ".css", ".js", ".txt", ".json", ".toml", ".yml")
 
 

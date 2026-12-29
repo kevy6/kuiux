@@ -2,7 +2,7 @@
 
 قواعد بناء واجهات عربية تُقرأ من اليمين إلى اليسار. تُقرأ قبل كتابة أي تخطيط أو خط أو لون أو حركة أو مكوّن لموقع أو صفحة هبوط أو شاشة منتج بالعربية.
 
-This is the portable version. The full version is a folder of files, and the detail lives there. If the place you are working can read files, read `webdesign-skill/SKILL.md` and the files in `webdesign-skill/references/` instead of this page. If it cannot, this page is enough to build a page that does not look machine-made.
+This is the portable version. The full version is a folder of files, and the detail lives there. If the place you are working can read files, read `kuiux-skill/SKILL.md` and the files in `kuiux-skill/references/` instead of this page. If it cannot, this page is enough to build a page that does not look machine-made.
 
 ## The six rules
 
@@ -97,7 +97,7 @@ This is the portable version. The full version is a folder of files, and the det
 23. صفحة شبه سوداء بلون صارخ واحد
 24. سهم بعد كل رابط
 
-Each mark, and the fix for it, is in `webdesign-skill/references/anti-patterns.md`.
+Each mark, and the fix for it, is in `kuiux-skill/references/anti-patterns.md`.
 
 ## What to read when files are available
 

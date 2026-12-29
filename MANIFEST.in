@@ -4,7 +4,7 @@ include AGENTS.md
 include CHANGELOG.md
 include LICENSE
 include install.md
-graft webdesign-skill
+graft kuiux-skill
 graft kuiux/data
 global-exclude *.py[cod]
 global-exclude __pycache__

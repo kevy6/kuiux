@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build the portable versions of the web design skill.
 
-Reads the folder in webdesign-skill/ and writes three things beside it:
+Reads the folder in kuiux-skill/ and writes three things beside it:
 
     webdesign.md        the single portable file, for a custom instructions box
     AGENTS.md           the short root file, for a project root
     kuiux/data/         the copy the installed CLI reads, so pip install works
 
-Run it from the folder that holds webdesign-skill/:
+Run it from the folder that holds kuiux-skill/:
 
     python3 build.py
 
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FOLDER = ROOT / "webdesign-skill"
+FOLDER = ROOT / "kuiux-skill"
 
 # The rules from taste.md that change the most decisions, by their bold title.
 # If a title disappears from taste.md, the build fails instead of going stale.
@@ -158,7 +158,7 @@ def main():
         "",
         description(skill),
         "",
-        "This is the portable version. The full version is a folder of files, and the detail lives there. If the place you are working can read files, read `webdesign-skill/SKILL.md` and the files in `webdesign-skill/references/` instead of this page. If it cannot, this page is enough to build a page that does not look machine-made.",
+        "This is the portable version. The full version is a folder of files, and the detail lives there. If the place you are working can read files, read `kuiux-skill/SKILL.md` and the files in `kuiux-skill/references/` instead of this page. If it cannot, this page is enough to build a page that does not look machine-made.",
         "",
         "## The six rules",
         "",
@@ -180,7 +180,7 @@ def main():
         "",
         "\n".join(f"{number}. {title}" for number, title in titles),
         "",
-        "Each mark, and the fix for it, is in `webdesign-skill/references/anti-patterns.md`.",
+        "Each mark, and the fix for it, is in `kuiux-skill/references/anti-patterns.md`.",
         "",
         "## What to read when files are available",
         "",
@@ -193,7 +193,7 @@ def main():
     agents = [
         "# Design rules",
         "",
-        "Before writing layout, type, colour, motion or component code in this project, read `webdesign-skill/SKILL.md`. The short version:",
+        "Before writing layout, type, colour, motion or component code in this project, read `kuiux-skill/SKILL.md`. The short version:",
         "",
         "\n".join(f"{number}. **{title}** {line}" for (number, title, body, first), line in zip(blocks, AGENTS_ONE)),
         "",
@@ -211,11 +211,11 @@ def main():
         "## Before you call it done",
         "",
         "- Four screenshots, 360, 768, 1024 and 1440, looked at with your own eyes. No image, no done.",
-        "- The page checked against `webdesign-skill/references/anti-patterns.md`.",
+        "- The page checked against `kuiux-skill/references/anti-patterns.md`.",
         "- No invented numbers, names, logos or testimonials anywhere on the page.",
         "- The page still usable with the motion stopped and the scene missing.",
         "",
-        "Full detail, in `webdesign-skill/references/`: taste, process, where-to-look, fonts, 3d, blender, free-assets, components, bilingual, arabic, anti-patterns.",
+        "Full detail, in `kuiux-skill/references/`: taste, process, where-to-look, fonts, 3d, blender, free-assets, components, bilingual, arabic, anti-patterns.",
         "",
         "مبني من المجلد بـbuild.py. عدّل المجلد، ثم شغّل build.py مرة أخرى.",
         "",
