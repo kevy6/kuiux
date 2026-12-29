@@ -1,0 +1,26 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-files:
+    name: webdesign.md and AGENTS.md match the folder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 build.py
+      - name: Fail if the build changed anything
+        run: |
+          if ! git diff --quiet -- webdesign.md AGENTS.md; then
+            echo "webdesign.md or AGENTS.md is out of step with the folder."
+            git --no-pager diff --stat -- webdesign.md AGENTS.md
+            exit 1
+          fi
