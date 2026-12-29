@@ -40,6 +40,7 @@
 | `AGENTS.md` | النسخة القصيرة لجذر مشروع، يُبنى بالطريقة نفسها. | 31 |
 | `install.md` | طرق التثبيت الأربع بالتفصيل. | 48 |
 | `webdesign-skill/CREDITS.md` | المصادر التي شكّلت التفكير، وما أُخذ من كل واحد. | 11 |
+| `CHANGELOG.md` | ما تغيّر في كل إصدار. | 17 |
 
 ماركداون عادي، وملف HTML واحد، وملفا خطوط، وسكربت بناء بلا أي اعتماديات.
 
@@ -134,6 +135,8 @@ python3 build.py
 
 MIT، حقوق النشر 2026 Kevy. التفاصيل في `LICENSE`.
 
-الخطان في `webdesign-skill/examples/fonts/` تحت رخصة SIL للخطوط المفتوحة: Bricolage Grotesque لماتيو ترياي، وInter لراسموس أندرسون. نص الرخصة في `webdesign-skill/examples/fonts/LICENSES.md`.
+الخطوط في `webdesign-skill/examples/fonts/` تحت رخصة SIL للخطوط المفتوحة: Bricolage Grotesque لماتيو ترياي، وInter لراسموس أندرسون، وAlexandria لمشروع Alexandria، وIBM Plex Sans Arabic لشركة IBM. وجدول الرخصة في `webdesign-skill/examples/fonts/LICENSES.md`.
+
+الإصدار 1.0.0، ديسمبر 2026. وما تغيّر في كل إصدار في `CHANGELOG.md`.
 
 `webdesign-skill/CREDITS.md` يذكر المصادر التي شكّلت القواعد، وما أُخذ من كل واحد، وما أُعيدت صياغته.

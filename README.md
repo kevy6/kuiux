@@ -40,6 +40,7 @@ This folder is what I want read before layout code gets written. Not a component
 | `AGENTS.md` | The short version for a project root, built the same way. | 31 |
 | `install.md` | The four install routes, in detail. | 48 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
+| `CHANGELOG.md` | What changed in each release. | 17 |
 
 Plain Markdown, three HTML files, five font files, and a build script with no dependencies.
 
@@ -134,6 +135,8 @@ Six, short enough to remember. `webdesign-skill/references/taste.md` has the res
 
 MIT, copyright 2026 Kevy. See `LICENSE`.
 
-The two fonts in `webdesign-skill/examples/fonts/` are under the SIL Open Font License: Bricolage Grotesque by Mathieu Triay, and Inter by Rasmus Andersson. Their licence text is in `examples/fonts/LICENSES.md`.
+The fonts in `webdesign-skill/examples/fonts/` are under the SIL Open Font License: Bricolage Grotesque by Mathieu Triay, Inter by Rasmus Andersson, Alexandria by the Alexandria Project Authors, and IBM Plex Sans Arabic by IBM. The licence table is in `examples/fonts/LICENSES.md`.
+
+Version 1.0.0, December 2026. What each release changed is in `CHANGELOG.md`.
 
 `CREDITS.md` names the sources whose thinking shaped the rules, with what was taken from each and what was rewritten.
