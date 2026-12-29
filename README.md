@@ -25,7 +25,7 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/references/where-to-look.md` | Where to study first, by what each place is good for. | 66 |
 | `webdesign-skill/references/components.md` | Whether a component belongs on this page, how to re-skin it if it does, and what goes wrong per component. | 206 |
 | `webdesign-skill/references/anti-patterns.md` | Twenty-four shapes that make a page read as machine-made, and what to do instead. | 163 |
-| `webdesign-skill/references/fonts.md` | Families that are free to ship, by script and by job, and the rules for pairing them. | 102 |
+| `webdesign-skill/references/fonts.md` | Families that are free to ship, sorted by what each does to a page, and the rules for pairing them. | 109 |
 | `webdesign-skill/references/arabic.md` | Right-to-left layout, Arabic type, font licensing. | 45 |
 | `webdesign-skill/references/bilingual.md` | One site in two languages, built that way from the start. | 82 |
 | `webdesign-skill/references/3d.md` | Which route to use for depth, the craft of lighting and materials, the phone budget. | 99 |
@@ -33,10 +33,11 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/references/free-assets.md` | Models, textures, icons, illustrations and fonts that are free to ship, with the licence that applies. | 58 |
 | `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 580 |
 | `webdesign-skill/examples/hero.md` | The nine decisions behind it, in order. | 62 |
-| `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 377 |
+| `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 690 |
+| `webdesign-skill/examples/arabic.md` | The idea behind it, the pairing and why, and the decisions in order. | 55 |
 | `webdesign-skill/examples/settings.html` | A settings interface, where the component rules are visible. | 559 |
-| `webdesign.md` | Everything above, compressed into one portable file for a paste box. Generated. | 118 |
-| `AGENTS.md` | The short version for a project root. Generated. | 31 |
+| `webdesign.md` | Everything above, compressed into one portable file for a paste box. Built from this folder by `build.py`. | 118 |
+| `AGENTS.md` | The short version for a project root, built the same way. | 31 |
 | `install.md` | The four install routes, in detail. | 48 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
 
@@ -51,13 +52,13 @@ Four routes, depending on what you are pasting into. `install.md` has the detail
 3. **A custom instructions box.** Paste `webdesign.md`. One file, about 115 lines, stands alone.
 4. **A system prompt.** Paste `webdesign.md` at the top. If it can also read files, let it read `webdesign-skill/SKILL.md` and use the portable file as a summary.
 
-`webdesign.md` and `AGENTS.md` are generated from the folder, so they cannot drift from it:
+`webdesign.md` and `AGENTS.md` are written out of the folder by `build.py`, so they cannot drift from it:
 
 ```bash
 python3 build.py
 ```
 
-It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. Standard library only. It fails loudly if a rule title or the rule count changed, so a stale file cannot be produced quietly. Editing the two generated files by hand is pointless.
+It reads `SKILL.md`, `taste.md` and `anti-patterns.md` and rewrites both files. Standard library only. It fails loudly if a rule title or the rule count changed, so a stale file cannot be produced quietly. Editing either output by hand is pointless.
 
 ## Three pages, built all the way through
 
@@ -87,17 +88,21 @@ Four widths, rendered and looked at: 360, 768, 1024, 1440. At 360 the sheet move
 
 ### A page in Arabic
 
-![An Arabic book page on warm paper, with the title in a kufi face, a red rubricated first line, a marginal note, and a chapter list](docs/arabic.png)
+![An Arabic magazine cover on paper, with a huge headline ending in a blue dot, a strip of five letters with their dot counts, a poem and a contents list](docs/arabic.png)
 
-A book page for كليلة ودمنة, the fables Ibn al-Muqaffa translated into Arabic in the second century of the Hijra. It is not a translation of the hero. Arabic is the language of the subject, so the page starts there and the design follows: a folio frame, a ruled baseline that the text sits on, a rubricated opening line, a marginal note in the outer margin, a chapter list, a colophon.
+نقطة, a quarterly of very short Arabic poems published in Cairo. The magazine and its poets are invented, and the page says so in its footer. Everything else is a real editorial decision.
+
+The idea belongs to the language. ب ت ث ن ي share one body, and the dots above and below are what make them five different letters, so the dot is the page's whole graphic system: the cover headline ends in one, the five letters sit in a strip with their counts, and the contents numbers carry the same accent. One idea, used four times, never explained twice.
 
 What it demonstrates, rule by rule:
 
-- `lang="ar"` and `dir="rtl"` on the html element, and not one physical direction property in the CSS. Everything is `padding-inline`, `inset-inline-start`, `border-inline-end`, `text-align: end`.
-- The Latin publisher name inside an Arabic header is isolated with its own `lang`, `dir="ltr"` and `unicode-bidi: isolate`, set in Inter. Arabic and Latin never share a face.
-- Numbers go through `Intl.NumberFormat('ar-EG')`, with the Arabic-Indic digits written in the markup as the fallback, so the page still reads with script off.
-- Two Arabic faces from the shortlist in `fonts.md`: Noto Naskh Arabic for reading, Noto Kufi Arabic for the title, both self hosted, both under the OFL, both recorded in `examples/fonts/LICENSES.md`.
-- Leading at 41px on a ruled baseline, which is the Arabic line height the reference asks for, not the Latin one.
+- `lang="ar"` and `dir="rtl"` on the html element, and not one physical direction property in the CSS. Everything is `padding-inline`, `inset-inline-start`, `border-inline-start`, `text-align: start`, and the one Latin run, the email address, is isolated with `unicode-bidi: isolate`.
+- Numbers go through `Intl.NumberFormat('ar-EG')`, with Arabic-Indic digits already in the markup as the fallback, so the page reads with script off.
+- Leading at 1.9 for body and 2.1 for the poem, no letter-spacing, no fake italic, and display leading at 1.24 because the marks collide below that.
+- Alexandria for display and IBM Plex Sans Arabic for text, both chosen from the specimen pages at the sizes they are used, and both self-hosted, under the OFL, and listed in `examples/fonts/LICENSES.md`. The reason for each is one line in `examples/arabic.md`.
+- One motion: the cover settles once, in 700ms, with a 90ms stagger. Nothing else on the page moves.
+
+The first version of this page was a manuscript facsimile: folio frame, ruled baseline, rubricated opening line, marginal note, Noto Naskh under Noto Kufi. It was correct, and it read as an old book, which is not what a magazine looks like now. `examples/arabic.md` lists what replaced it and why.
 
 ### A settings interface
 

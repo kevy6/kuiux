@@ -3,39 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كليلة ودمنة، دار المحبرة</title>
+<title>نقطة — مجلة شعر قصير</title>
+<meta name="description" content="نقطة، مجلة شعر قصير تصدر أربع مرات في السنة من القاهرة.">
+<link rel="preload" href="fonts/alexandria-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
-    font-family: 'Noto Naskh Arabic';
-    src: url('fonts/noto-naskh-arabic-400-700.woff2') format('woff2');
-    font-weight: 400 700;
+    font-family: 'Alexandria';
+    src: url('fonts/alexandria-700.woff2') format('woff2');
+    font-weight: 700;
     font-display: swap;
   }
   @font-face {
-    font-family: 'Noto Kufi Arabic';
-    src: url('fonts/noto-kufi-arabic-500-700.woff2') format('woff2');
-    font-weight: 500 700;
+    font-family: 'Plex Arabic';
+    src: url('fonts/ibm-plex-sans-arabic-400.woff2') format('woff2');
+    font-weight: 400;
     font-display: swap;
   }
   @font-face {
-    font-family: 'Inter';
-    src: url('fonts/inter-400-600.woff2') format('woff2');
-    font-weight: 400 600;
+    font-family: 'Plex Arabic';
+    src: url('fonts/ibm-plex-sans-arabic-600.woff2') format('woff2');
+    font-weight: 600;
     font-display: swap;
   }
 
   :root {
-    --paper: #f3ecdd;
-    --paper-2: #ece3d0;
-    --ink: #221c14;
-    --ink-2: #4e4436;
-    --rubric: #96291d;
-    --rule: rgba(34, 28, 20, 0.22);
-    --rule-soft: rgba(34, 28, 20, 0.08);
-    --naskh: 'Noto Naskh Arabic', 'Times New Roman', serif;
-    --kufi: 'Noto Kufi Arabic', 'Noto Naskh Arabic', sans-serif;
-    --latin: 'Inter', system-ui, sans-serif;
-    --baseline: 41px;
+    --paper: #fbf9f5;
+    --ink: #14110f;
+    --ink-soft: #5d574f;
+    --line: #e5dfd4;
+    --accent: #1e35c8;
+    --display: 'Alexandria', 'Segoe UI', sans-serif;
+    --text: 'Plex Arabic', 'Segoe UI', sans-serif;
+    --pad: clamp(20px, 5vw, 56px);
   }
 
   * { box-sizing: border-box; }
@@ -46,332 +46,645 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--naskh);
-    font-size: 20px;
-    line-height: var(--baseline);
-    font-feature-settings: 'kern' 1, 'liga' 1;
+    font-family: var(--text);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.9;
     text-rendering: optimizeLegibility;
   }
 
-  .page {
-    max-width: 1180px;
-    margin-inline: auto;
-    padding-inline: clamp(18px, 4vw, 56px);
-    padding-block: 0 clamp(40px, 6vw, 88px);
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: var(--pad);
   }
+
+  .sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .skip {
+    position: absolute;
+    inset-block-start: -60px;
+    inset-inline-start: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 16px;
+    border-radius: 6px;
+    z-index: 20;
+  }
+  .skip:focus { inset-block-start: 12px; }
 
   .latin {
-    font-family: var(--latin);
+    font-family: var(--text);
     direction: ltr;
     unicode-bidi: isolate;
-    font-size: 0.72em;
-    letter-spacing: 0.06em;
-    color: var(--ink-2);
+    display: inline-block;
   }
 
-  /* the frame the page sits in, the way a printed folio sits inside its margin */
-  .folio {
-    border: 1px solid var(--rule);
-    padding: clamp(18px, 3vw, 40px);
-    margin-block-start: clamp(16px, 2vw, 28px);
-    position: relative;
-  }
-
-  .folio-no {
-    font-family: var(--naskh);
-    font-size: 15px;
-    color: var(--rubric);
-    min-width: 1.4em;
-    text-align: end;
-  }
+  /* header */
 
   .top {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 20px;
-    padding-block-end: 14px;
-    border-block-end: 1px solid var(--rule);
+    gap: 24px;
+    padding-block: 28px 20px;
+    border-block-end: 1px solid var(--line);
   }
 
   .brand {
-    font-family: var(--kufi);
+    font-family: var(--display);
     font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0;
+    font-size: 26px;
+    line-height: 1.4;
   }
 
-  .brand .latin { font-size: 11px; }
-
-  .top nav {
+  .nav {
     display: flex;
-    gap: clamp(14px, 2.4vw, 28px);
+    gap: 28px;
     font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
   }
 
-  .top nav a {
-    color: var(--ink-2);
+  .nav a {
     text-decoration: none;
     padding-block-end: 2px;
     border-block-end: 1px solid transparent;
+    transition: color .18s ease, border-color .18s ease;
   }
 
-  .top nav a:hover { border-block-end-color: var(--rule); }
-  .top nav a:focus-visible {
-    outline: 2px solid var(--rubric);
-    outline-offset: 3px;
+  .nav a:hover,
+  .nav a:focus-visible {
+    color: var(--ink);
+    border-block-end-color: var(--accent);
   }
 
-  .masthead {
-    padding-block: clamp(28px, 5vw, 60px) clamp(18px, 3vw, 32px);
-    border-block-end: 1px solid var(--rule);
+  .issue {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
   }
+
+  /* cover */
+
+  .cover { padding-block: clamp(40px, 7vw, 96px) clamp(36px, 5vw, 64px); }
 
   .kicker {
+    margin: 0 0 26px;
     font-size: 14px;
-    color: var(--rubric);
-    margin: 0 0 10px;
-    letter-spacing: 0.02em;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .6fr;
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
   }
 
   h1 {
-    font-family: var(--kufi);
+    margin: 0;
+    font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(38px, 7.4vw, 84px);
-    line-height: 1.16;
-    letter-spacing: -0.01em;
-    margin: 0 0 6px;
+    font-size: clamp(52px, 8.4vw, 118px);
+    line-height: 1.24;
   }
 
-  .byline {
-    font-size: 19px;
-    color: var(--ink-2);
-    margin: 0 0 clamp(14px, 2vw, 22px);
+  h1 .line { display: block; }
+
+  .dot {
+    display: inline-block;
+    inline-size: .13em;
+    block-size: .13em;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: .04em;
+    margin-inline-start: .1em;
   }
 
   .lede {
-    font-size: clamp(20px, 2.1vw, 24px);
-    line-height: 1.85;
-    max-width: 30em;
-    margin: 0;
-    color: var(--ink);
+    margin: 0 0 10px;
+    padding-block-start: .35em;
+    font-size: 19px;
+    line-height: 1.95;
+    color: var(--ink-soft);
+    max-width: 34ch;
   }
 
-  .body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 240px);
-    column-gap: clamp(28px, 4vw, 64px);
-    padding-block-start: clamp(26px, 4vw, 44px);
+  /* the letter strip: the idea of the page */
+
+  .sect {
+    margin: 0 0 clamp(14px, 2vw, 20px);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.55;
   }
 
-  /* the text column sits on a ruled baseline, the way a manuscript page is ruled */
-  .text {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(var(--baseline) - 1px),
-      var(--rule-soft) calc(var(--baseline) - 1px),
-      var(--rule-soft) var(--baseline)
-    );
-    background-position: 0 13px;
-    max-width: 33em;
-  }
-
-  .text p { margin: 0 0 var(--baseline); }
-
-  .text p:first-child::first-line { color: var(--rubric); }
-
-  .margin-note {
+  .strip-note {
+    margin: 0 0 22px;
     font-size: 15px;
     line-height: 1.85;
-    color: var(--ink-2);
-    border-inline-start: 1px solid var(--rule);
-    padding-inline-start: 16px;
-    align-self: start;
-    position: sticky;
-    top: 24px;
+    color: var(--ink-soft);
+    max-width: 62ch;
   }
 
-  .margin-note .label {
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-block: 1px solid var(--line);
+  }
+
+  .cell {
+    padding-block: clamp(18px, 2.4vw, 30px) clamp(14px, 2vw, 24px);
+    padding-inline: clamp(8px, 1.4vw, 18px);
+    text-align: center;
+  }
+
+  .cell + .cell { border-inline-start: 1px solid var(--line); }
+
+  .glyph {
     display: block;
-    font-family: var(--kufi);
-    font-size: 12px;
+    font-family: var(--display);
     font-weight: 700;
-    color: var(--rubric);
-    margin-block-end: 6px;
+    font-size: clamp(38px, 5.2vw, 68px);
+    line-height: 1.7;
   }
 
-  .chapters {
-    grid-column: 1 / -1;
-    margin-block-start: clamp(30px, 5vw, 56px);
-    border-block-start: 1px solid var(--rule);
+  .count {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-block-start: 8px;
   }
 
-  .chapters h2 {
-    font-family: var(--kufi);
+  .name {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* featured poem */
+
+  .poem {
+    padding-block: clamp(44px, 6vw, 88px);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .label {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .poem h2 {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.45;
+  }
+
+  .byline {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+
+  .verses {
+    margin: clamp(22px, 3vw, 34px) 0 0;
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 2.1;
+    max-width: 30ch;
+  }
+
+  .verses span { display: block; }
+
+  .more {
+    display: inline-block;
+    margin-block-start: 26px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-block-end: 1px solid var(--accent);
+    padding-block-end: 2px;
+  }
+
+  .more:hover,
+  .more:focus-visible { color: var(--accent); }
+
+  /* index */
+
+  .index { padding-block: clamp(40px, 5vw, 72px); border-block-start: 1px solid var(--line); }
+
+  .index h2,
+  .about h2,
+  .sub h2 {
+    margin: 0 0 clamp(20px, 3vw, 32px);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.5;
+  }
+
+  .rows { display: grid; gap: 0; }
+
+  .row {
+    display: grid;
+    grid-template-columns: 52px auto 1fr auto;
+    align-items: baseline;
+    gap: 20px;
+    padding-block: 18px;
+    border-block-start: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .row:last-child { border-block-end: 1px solid var(--line); }
+
+  .row .no {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .row .title {
+    font-family: var(--display);
     font-weight: 700;
     font-size: 20px;
-    margin: 18px 0 6px;
+    line-height: 1.6;
   }
 
-  .chapters ol {
-    max-width: 36em;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+  .row .poet { font-size: 15px; color: var(--ink-soft); text-align: start; }
 
-  .chapters li {
-    display: grid;
-    grid-template-columns: 3.2em minmax(0, 1fr) auto;
-    gap: 16px;
-    align-items: baseline;
-    padding-block: 13px;
-    border-block-start: 1px solid var(--rule-soft);
-  }
-
-  .chapters li:first-child { border-block-start: 0; }
-
-  .chapters .num {
-    font-family: var(--naskh);
-    font-size: 17px;
-    color: var(--rubric);
-  }
-
-  .chapters .title { font-size: 19px; }
-
-  .chapters .note {
+  .row .len {
     font-size: 14px;
-    color: var(--ink-2);
+    font-weight: 600;
+    color: var(--ink-soft);
+    min-inline-size: 74px;
     text-align: end;
   }
 
-  .colophon {
-    grid-column: 1 / -1;
-    margin-block-start: clamp(34px, 5vw, 60px);
-    padding-block: 18px;
-    border-block: 1px solid var(--rule);
-    text-align: center;
-    font-family: var(--kufi);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-2);
+  .row .len { padding-inline-start: 24px; }
+
+  .row:hover .title,
+  .row:focus-visible .title { color: var(--accent); }
+
+  /* about */
+
+  .about {
+    padding-block: clamp(40px, 5vw, 72px);
+    border-block-start: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: clamp(24px, 4vw, 56px);
   }
 
-  footer {
+  .about p { margin: 0 0 18px; max-width: 56ch; }
+  .about p:last-child { margin-block-end: 0; }
+
+  .sign {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  /* subscribe */
+
+  .sub {
+    padding-block: clamp(40px, 5vw, 72px);
+    border-block-start: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .price {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.6;
+  }
+
+  .price small {
+    display: block;
+    font-family: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  form { margin: 0; }
+
+  .field {
+    display: flex;
+    gap: 10px;
+    border-block-end: 1px solid var(--ink);
+    padding-block-end: 10px;
+  }
+
+  .field input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: none;
+    font-family: var(--text);
+    font-size: 17px;
+    color: var(--ink);
+    padding: 8px 2px;
+  }
+
+  .field input::placeholder { color: #9b948a; }
+
+  .field input:focus { outline: none; }
+
+  .field:focus-within { border-block-end-color: var(--accent); }
+
+  .field button {
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 26px;
+    cursor: pointer;
+    transition: background .18s ease;
+  }
+
+  .field button:hover,
+  .field button:focus-visible { background: var(--accent); }
+
+  .hint {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  /* footer */
+
+  .foot {
+    border-block-start: 1px solid var(--line);
+    padding-block: 32px 48px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 24px;
-    align-items: baseline;
+    gap: 12px 32px;
     justify-content: space-between;
-    padding-block-start: 18px;
+    align-items: baseline;
     font-size: 14px;
-    color: var(--ink-2);
+    color: var(--ink-soft);
   }
 
-  footer .note { font-size: 12px; color: var(--ink-2); opacity: 0.85; }
+  .foot .links { display: flex; gap: 18px; }
 
-  @media (max-width: 1000px) {
-    .body {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 26px;
-    }
-    .margin-note {
-      position: static;
-      order: -1;
-      border-inline-start: 0;
-      border-inline-end: 3px solid var(--rubric);
-      padding-inline-start: 0;
-      padding-inline-end: 14px;
-      max-width: none;
-    }
-    .text { max-width: 36em; }
+  .foot a { text-decoration: none; }
+  .foot a:hover, .foot a:focus-visible { color: var(--ink); }
+
+  .note {
+    flex-basis: 100%;
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: #8a8378;
+    max-width: 60ch;
   }
 
-  @media (max-width: 620px) {
-    body { font-size: 19px; --baseline: 38px; }
-    .folio { padding: 16px 14px 20px; }
-    .top { flex-wrap: wrap; gap: 10px 16px; }
-    .top nav { flex-basis: 100%; order: 3; gap: 16px; font-size: 14px; }
-    .chapters li { grid-template-columns: 2.4em minmax(0, 1fr); row-gap: 2px; }
-    .chapters .note { grid-column: 2; text-align: start; }
-    .text { background-image: none; }
-    footer { flex-direction: column; gap: 8px; }
+  /* motion: one move, the cover settles once */
+
+  .rise {
+    opacity: 0;
+    transform: translateY(.28em);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .masthead > * { animation: rise 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-    .masthead > *:nth-child(2) { animation-delay: 70ms; }
-    .masthead > *:nth-child(3) { animation-delay: 140ms; }
-    .masthead > *:nth-child(4) { animation-delay: 210ms; }
+  .ready .rise { opacity: 1; transform: none; }
+
+  .ready .d1 { transition-delay: .05s; }
+  .ready .d2 { transition-delay: .14s; }
+  .ready .d3 { transition-delay: .23s; }
+  .ready .d4 { transition-delay: .32s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; transform: none; transition: none; }
   }
 
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: none; }
+  /* widths */
+
+  @media (max-width: 1024px) {
+    .cover-grid { grid-template-columns: 1fr; gap: 28px; }
+    .lede { max-width: 46ch; }
+    .about, .sub { grid-template-columns: 1fr; gap: 24px; }
+    .verses { max-width: 34ch; }
+  }
+
+  @media (max-width: 768px) {
+    body { font-size: 18px; }
+    .top { flex-wrap: wrap; gap: 10px 20px; }
+    .nav { gap: 20px; font-size: 14px; order: 3; flex-basis: 100%; }
+    .row { grid-template-columns: 36px 1fr; gap: 4px 14px; }
+    .row .poet { grid-column: 2; }
+    .row .len { grid-column: 2; text-align: start; }
+    .strip { grid-template-columns: repeat(5, 1fr); }
+    .cell { padding-inline: 4px; }
+    .name { font-size: 12px; }
+  }
+
+  @media (max-width: 430px) {
+    .strip { grid-template-columns: repeat(3, 1fr); }
+    .cell { border-block-start: 1px solid var(--line); }
+    .cell:nth-child(-n+3) { border-block-start: 0; }
+    .cell:nth-child(4) { border-inline-start: 0; }
+    .field { flex-wrap: wrap; }
+    .field button { inline-size: 100%; padding-block: 14px; }
+    .foot { flex-direction: column; gap: 8px; }
   }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="folio">
-    <header class="top">
-      <div class="brand">دار المحبرة <span class="latin" lang="en">Dar al-Mihbara</span></div>
-      <nav aria-label="القائمة">
-        <a href="#kitab">الكتاب</a>
-        <a href="#abwab">الأبواب</a>
-        <a href="#colophon">عن الدار</a>
-      </nav>
-      <span class="folio-no"><span class="num" data-num="2">٢</span></span>
-    </header>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
 
-    <div class="masthead">
-      <p class="kicker">من مطبوعات الدار</p>
-      <h1>كليلة ودمنة</h1>
-      <p class="byline">ترجمة عبد الله بن المقفع</p>
-      <p class="lede">حكايات على ألسنة الحيوان، نقلها ابن المقفع إلى العربية في القرن الثاني الهجري عن الفارسية، وأصلها هندي. ظاهرها حديث بين الوحوش، وباطنها كتاب سياسة وأخلاق.</p>
-    </div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">نقطة</div>
+    <nav class="nav" aria-label="أقسام المجلة">
+      <a href="#issue">العدد الحالي</a>
+      <a href="#poems">القصائد</a>
+      <a href="#about">عن المجلة</a>
+      <a href="#sub">اشترك</a>
+    </nav>
+    <div class="issue">العدد <span data-num="4">٤</span>، خريف <span data-num="2026">٢٠٢٦</span></div>
+  </header>
 
-    <div class="body" id="kitab">
-      <div class="text">
-        <p>إطار الكتاب ملك يُسمّى دبشليم، وفيلسوف يُسمّى بيدبا، يضع له كتابا على ألسنة الحيوان لينتفع به في سياسته. وأشهر شخصياته ابنا آوى، كليلة ودمنة، ومنهما أخذ الكتاب اسمه.</p>
-        <p>وكل باب حكاية داخل حكاية. تبدأ الحكاية الكبرى، ثم يدخل فيها المحاور حكاية أصغر شاهدا على قوله، فتصير الحكايات كطبقات الورق في نسخة مخطوطة. ومن هذا التركيب جاء صيت الكتاب عند من كتبوا في السياسة والأخلاق.</p>
-        <p>وقد قُرئ الكتاب على الملوك كما قُرئ على العامة، لأنه لا يخاطب أحدا بلغة الأمر. يجعل الحيوان يتكلم، ويترك القارئ يستخرج من الحكاية ما يخصه، وهذا أبلغ من النصيحة المباشرة.</p>
+  <main id="main">
+    <section class="cover" id="issue">
+      <p class="kicker rise d1">مجلة شعر قصير، تصدر أربع مرات في السنة من القاهرة</p>
+      <div class="cover-grid">
+        <h1>
+          <span class="line rise d2">الشعر يبدأ</span>
+          <span class="line rise d3">بنقطة<span class="dot" aria-hidden="true"></span></span>
+        </h1>
+        <p class="lede rise d4">
+          لا ننشر قصيدة تزيد على اثني عشر سطراً. نبحث عن السطر الذي يحمل المعنى كله، ونترك ما بعده للقارئ.
+        </p>
       </div>
+    </section>
 
-      <aside class="margin-note">
-        <span class="label">حاشية</span>
-        في النسخ القديمة تُكتب عناوين الأبواب بالأحمر، ويُسمّى ذلك التوريق. ومن هذا التقليد جاء لون العنوان في هذه الصفحة.
-      </aside>
+    <section aria-labelledby="strip-h">
+      <h2 class="sect" id="strip-h">الحرف العربي يتغيّر بنقطة واحدة</h2>
+      <p class="strip-note">
+        نفس الجسم، ونقطة فوقه أو تحته أو فوقه اثنتان، فيصير حرفاً آخر. من هذه النقطة يبدأ الحرف، ومنها بدأنا.
+      </p>
+      <div class="strip">
+        <div class="cell rise d1">
+          <span class="glyph">ب</span>
+          <span class="count"><span data-num="1">١</span> نقطة</span>
+          <span class="name">باء</span>
+        </div>
+        <div class="cell rise d1">
+          <span class="glyph">ت</span>
+          <span class="count"><span data-num="2">٢</span> نقطتان</span>
+          <span class="name">تاء</span>
+        </div>
+        <div class="cell rise d2">
+          <span class="glyph">ث</span>
+          <span class="count"><span data-num="3">٣</span> نقاط</span>
+          <span class="name">ثاء</span>
+        </div>
+        <div class="cell rise d2">
+          <span class="glyph">ن</span>
+          <span class="count"><span data-num="1">١</span> نقطة</span>
+          <span class="name">نون</span>
+        </div>
+        <div class="cell rise d3">
+          <span class="glyph">ي</span>
+          <span class="count"><span data-num="2">٢</span> نقطتان</span>
+          <span class="name">ياء</span>
+        </div>
+      </div>
+    </section>
 
-      <section class="chapters" id="abwab">
-        <h2>الأبواب</h2>
-        <ol>
-          <li><span class="num" data-num="1">١</span><span class="title">الأسد والثور</span><span class="note">في الصحبة وسوء الظن</span></li>
-          <li><span class="num" data-num="2">٢</span><span class="title">الحمامة المطوقة</span><span class="note">في التعاون ونجاة الجماعة</span></li>
-          <li><span class="num" data-num="3">٣</span><span class="title">البوم والغربان</span><span class="note">في الحيلة والخداع</span></li>
-          <li><span class="num" data-num="4">٤</span><span class="title">القرد والغيلم</span><span class="note">في الحرص والرضا</span></li>
-          <li><span class="num" data-num="5">٥</span><span class="title">الناسك والضيف</span><span class="note">في الكرم وحسن الضيافة</span></li>
-        </ol>
-      </section>
+    <section class="poem" id="poems" aria-labelledby="poem-h">
+      <div>
+        <p class="label">من العدد الرابع</p>
+        <h2 id="poem-h">ضوء صغير</h2>
+        <p class="byline">سلمى ناصر، مقتطف من قصيدة من <span data-num="9">٩</span> أسطر</p>
+      </div>
+      <div>
+        <p class="verses">
+          <span>أُطفئُ المصباحَ لأرى الشارع</span>
+          <span>أُغلقُ النافذةَ لأسمعَ المطر</span>
+          <span>ثم أجلسُ في المنتصف</span>
+          <span>أنتظرُ ما لا يأتي</span>
+        </p>
+        <a class="more" href="#poems">اقرأ القصيدة كاملة</a>
+      </div>
+    </section>
 
-      <p class="colophon" id="colophon">تمّ الكتاب، والحمد لله وحده</p>
+    <section class="index" aria-labelledby="index-h">
+      <h2 id="index-h">في هذا العدد</h2>
+      <div class="rows">
+        <a class="row" href="#poems">
+          <span class="no"><span data-num="1">١</span></span>
+          <span class="title">ضوء صغير</span>
+          <span class="poet">سلمى ناصر</span>
+          <span class="len"><span data-num="9">٩</span> أسطر</span>
+        </a>
+        <a class="row" href="#poems">
+          <span class="no"><span data-num="2">٢</span></span>
+          <span class="title">حجر على حجر</span>
+          <span class="poet">كريم فؤاد</span>
+          <span class="len"><span data-num="11">١١</span> سطراً</span>
+        </a>
+        <a class="row" href="#poems">
+          <span class="no"><span data-num="3">٣</span></span>
+          <span class="title">ما تبقى من المساء</span>
+          <span class="poet">هدى سالم</span>
+          <span class="len"><span data-num="7">٧</span> أسطر</span>
+        </a>
+        <a class="row" href="#poems">
+          <span class="no"><span data-num="4">٤</span></span>
+          <span class="title">حوار مع النافذة</span>
+          <span class="poet">منى رشدي</span>
+          <span class="len"><span data-num="12">١٢</span> سطراً</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">عن العدد</h2>
+      <div>
+        <p>
+          جمعنا في العدد الرابع أربع قصائد كتبت في أربع مدن، وترجمتين لشاعرين لم ينشرا بالعربية من قبل. القصيدة القصيرة ليست القصيدة السهلة؛ هي التي تحذف ولا تخسر.
+        </p>
+        <p>
+          نقرأ كل ما يصلنا، ونرد على كل من يكتب إلينا. الشعر الذي نبحث عنه يعرف متى يسكت.
+        </p>
+        <p class="sign">هيئة التحرير</p>
+      </div>
+    </section>
+
+    <section class="sub" id="sub" aria-labelledby="sub-h">
+      <div>
+        <h2 id="sub-h">اشترك</h2>
+        <p class="price">
+          <span data-num="480">٤٨٠</span> جنيهاً في السنة
+          <small>أربعة أعداد، تصلك بالبريد قبل المكتبات</small>
+        </p>
+      </div>
+      <div>
+        <form action="#sub" method="post">
+          <div class="field">
+            <label class="sr" for="email">بريدك الإلكتروني</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="بريدك الإلكتروني" required>
+            <button type="submit">اشترك</button>
+          </div>
+          <p class="hint">رسالة تأكيد واحدة، ثم الأعداد في موعدها. لا نشارك بريدك مع أحد.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>نقطة، القاهرة</div>
+    <div><span class="latin">hello@nuqta.example</span></div>
+    <div class="links">
+      <a href="#issue">العدد الحالي</a>
+      <a href="#about">عن المجلة</a>
+      <a href="#sub">اشترك</a>
     </div>
-
-    <footer>
-      <span>دار المحبرة <span class="latin" lang="en">Dar al-Mihbara</span></span>
-      <span class="note">صفحة توضيحية داخل مجلد مهارة التصميم، والدار خيالية والكتاب حقيقي.</span>
-    </footer>
-  </div>
+    <p class="note">هذه صفحة توضيحية داخل مجلد التصميم. المجلة والشعراء والأسعار غير حقيقية.</p>
+  </footer>
 </div>
 
 <script>
-  // Arabic-Indic digits through Intl, with the plain digits already in the markup
-  // as the fallback when script does not run.
-  const arabic = new Intl.NumberFormat('ar-EG');
-  document.querySelectorAll('.num').forEach(function (el) {
-    el.textContent = arabic.format(Number(el.dataset.num));
-  });
+  (function () {
+    var fmt = new Intl.NumberFormat('ar-EG');
+    document.querySelectorAll('[data-num]').forEach(function (el) {
+      el.textContent = fmt.format(Number(el.dataset.num));
+    });
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      document.body.classList.add('ready');
+      return;
+    }
+    requestAnimationFrame(function () {
+      document.body.classList.add('ready');
+    });
+  })();
 </script>
 </body>
 </html>

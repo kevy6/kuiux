@@ -4,7 +4,7 @@
 
 Not a thousand fonts. A thousand fonts is an archive, and most of an archive is not licensed to ship. A font you cannot ship is not an option, so the archive is worth nothing to a page that has to go live.
 
-This is a shortlist you can use today. Twenty four families, every one free to ship, split by script and by job, with what each is for and when it is wrong. Then the method for choosing in a minute, the pairing rules, and how to search the rest of the open catalogue when nothing here fits.
+This is a shortlist you can use today. Twenty five families, every one free to ship, split by script and by job, with what each is for and when it is wrong. Then the method for choosing in a minute, the pairing rules, and how to search the rest of the open catalogue when nothing here fits.
 
 ## The rule that comes before all of them
 
@@ -27,36 +27,43 @@ Every family below is on Google Fonts, and Google Fonts distributes open licence
 | Newsreader | text, reading | Screen-first serif for long reading | A dense UI, where it costs vertical space |
 | JetBrains Mono | mono | Code, figures, tabular data | Prose, headings, buttons |
 
-## Arabic, by style
+## Arabic, by what it does to the page
 
-### Naskh, for reading
+This section used to be sorted by style: naskh here, kufi there, sans at the bottom. That sort is how a page ends up with Noto Naskh for reading and Noto Kufi for the title. Each is the safest member of its group, so the pair is safe twice and has no voice once. Sort by character instead, and take the character the subject needs.
 
-| Family | What it is for | When it is wrong |
-| --- | --- | --- |
-| Amiri | Classical naskh with real calligraphic detail, for long reading and religious text | Small UI sizes, and headings that need weight |
-| Noto Naskh Arabic | Neutral naskh with wide coverage, a safe body face | A page that needs character rather than clarity |
+| Family | What it is | Good for | Wrong when |
+| --- | --- | --- | --- |
+| Alexandria | Geometric and wide, heavy round dots, kufi bones under a contemporary surface | A masthead, a wordmark, numbers at 60px and up | Body copy, and anything under 16px, where the width costs lines |
+| Fustat | Contemporary sans with slightly hand-cut terminals, variable weight | Headings and product copy that should feel warm rather than corporate | Very small interface text, where the terminals blur |
+| El Messiri | Sans with a calligraphic flavour and soft joins | Section titles, a pull quote, a magazine's running heads | Long body copy, because the detail tires the eye |
+| Amiri | Naskh with real calligraphic contrast, the best free naskh there is | Long reading, poetry, religious text, anything set as a book | Interface, buttons, and anything under 18px |
+| Aref Ruqaa | Ruqaa, dense and sharp, strongly calligraphic | One short display line, a logo, a poster | Any text longer than a line. At body size it is unreadable |
+| Reem Kufi | Geometric kufi, angular, wide, with a real weight range | A wordmark, one big word, a cover | Paragraphs, and any page that needs to look soft |
+| IBM Plex Sans Arabic | Humanist sans drawn for screens, made to sit beside Latin Plex | Body, interface, tables, a page that also carries Latin | A page that needs an editorial voice, because it has none on purpose |
+| Readex Pro | Wide, legibility-led, low contrast, big counters | Long text at a generous measure, interfaces for readers who need them | Tight layouts, because it is wide |
+| Almarai | Clean neutral sans, three weights | Product interface, dashboards, settings | Display, where it has no personality |
+| Tajawal | Friendly sans with a rounded feel | App interface, onboarding, a friendly product's headings | Formal, legal or editorial pages |
+| Cairo | The default Arabic interface sans | A product that wants to look like the category's standard | Any page that must not look like every other Arabic site |
+| Changa | Slightly condensed sans | Headings, dense interface, a sidebar | Very small text, where the tightness hurts |
+| Rubik | Geometric sans with an Arabic cut, round and friendly | Playful products, a soft heading | Formal or official pages |
+| Noto Naskh Arabic | Neutral naskh with very wide coverage | A body face when coverage matters more than voice, and the fallback when nothing else is licensed | A page that needs character rather than clarity |
+| Noto Kufi Arabic | Simplified kufi built for larger sizes | A title you do not want to think about | Any page where the title is the design |
 
-### Kufi, for display
+### The trap
 
-| Family | What it is for | When it is wrong |
-| --- | --- | --- |
-| Reem Kufi | Geometric kufi, strong in a short heading or a wordmark | Body text of any length |
-| Noto Kufi Arabic | Simplified kufi built for larger sizes | Paragraphs, where it slows the reader down |
+If you pick Arabic type by style, you pick the two Notos. If you pick by safety, you pick Cairo and Almarai. Both moves are the same move: the face is chosen because it is the one everybody uses, and the page arrives with the voice of every other Arabic page. A default is not a decision.
 
-### Modern sans, for interface and text
+Pick two faces that disagree on purpose. A display face with one strong idea, a text face that stays out of its way. Or one family in two cuts when it has a real range, which is cheaper and always coherent.
 
-| Family | What it is for | When it is wrong |
-| --- | --- | --- |
-| IBM Plex Sans Arabic | A system face: UI, tables, body, built to sit next to Latin Plex | A page that needs an editorial voice |
-| Alexandria | Contemporary sans with kufi roots, strong in headlines | Dense body text |
-| Almarai | Clean sans, three weights, good for product UI | Display, where it has no personality |
-| Tajawal | Friendly sans, good for headings and app UI | Formal or legal documents |
-| Fustat | Variable contemporary sans, good for a modern product | Classical or religious text |
-| Readex Pro | Wide, legibility-led sans for long text | Tight layouts, because it is wide |
-| Cairo | The default Arabic UI sans, everywhere, familiar | A page that must not look like every other Arabic site |
-| Changa | Slightly condensed sans, good for headings and UI | Very small text, where the tightness hurts |
-| El Messiri | Sans with a calligraphic flavour, good in headings | Long body copy |
-| Rubik | Geometric sans with an Arabic cut, friendly and round | Formal or official pages |
+### Choosing an Arabic display face in five minutes
+
+1. **Type your headline, not the specimen's.** Every family page has a box for your own text. Put the real words in it, with the real marks and the real length.
+2. **Set the size you will actually use.** A masthead is 72 to 140px, a section title 22 to 32px. A face that is beautiful at 90px can fall apart at 28.
+3. **Look at the dots and the marks at that size.** In Arabic the dots carry the letter's identity, so they are the first thing a display size exposes. Round, square, tight to the body, or floating: that is the face's character, and it is the thing you are choosing.
+4. **Put the two candidates side by side, same size, same words.** If the only difference you can name is "one is heavier", you have not chosen. Name what changed: the width, the contrast, the terminals, the dots.
+5. **Check it against the text face before you commit.** The pair has to work at 19px as well as at 118px, because the display face sets the voice and the text face does the reading.
+
+`examples/arabic.md` records the pair that came out of this method for one page, with the reason for each face in one line.
 
 ## Choosing in a minute
 
