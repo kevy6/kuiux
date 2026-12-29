@@ -4,6 +4,12 @@
 const fs = require("fs");
 const path = require("path");
 
+// الأنبوب يُغلق قبل نهاية الخرج (kuiux fonts | head) فليس ذلك خطأ.
+process.stdout.on("error", (error) => {
+  if (error.code === "EPIPE") process.exit(0);
+  throw error;
+});
+
 const OK = 0;
 const REFUSED = 1;
 const USAGE = 2;

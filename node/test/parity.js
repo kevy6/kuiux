@@ -194,6 +194,33 @@ if (normal(pyForce.stdout, first) !== normal(jsForce.stdout, second) || pyForce.
   });
 }
 
+// الأنبوب الذي يُغلق قبل نهاية الخرج: كلاهما يخرج بلا خطأ ولا أثر.
+const pipeEnv = Object.assign({}, process.env);
+delete pipeEnv.COLUMNS;
+const pipeCommands = [
+  JSON.stringify(process.env.PYTHON || "python3") + " -m kuiux fonts | head -2",
+  JSON.stringify(process.execPath) + " " + JSON.stringify(nodeBin) + " fonts | head -2",
+];
+for (const command of pipeCommands) {
+  checked += 1;
+  const result = spawnSync("bash", ["-o", "pipefail", "-c", command], {
+    cwd: root,
+    env: pipeEnv,
+    encoding: "utf8",
+  });
+  const stderr = (result.stderr || "").trim();
+  if (result.status !== 0 || stderr !== "") {
+    failures.push({
+      label: "الأنبوب المغلق مبكرا",
+      args: "fonts | head -2",
+      columns: null,
+      diffs: ["exit " + result.status + ", stderr " + JSON.stringify(stderr.slice(0, 200))],
+      python: { stdout: "", stderr: "", code: 0 },
+      node: { stdout: "", stderr: "", code: 0 },
+    });
+  }
+}
+
 fs.rmSync(first, { recursive: true, force: true });
 fs.rmSync(second, { recursive: true, force: true });
 
