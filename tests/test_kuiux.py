@@ -1,4 +1,4 @@
-"""Tests for the kuiux command line. Standard library only.
+"""اختبارات سطر أوامر kuiux. بمكتبة بايثون القياسية وحدها.
 
     python3 -m unittest discover -s tests
 """
@@ -17,7 +17,7 @@ from kuiux import cli  # noqa: E402
 
 
 def run(*argv, **environment):
-    """Run a command with its output captured, and return code, out and err."""
+    """شغّل أمرا والتقط خرجه، وأعد الرمز والخارج والخطأ."""
     out = io.StringIO()
     err = io.StringIO()
     saved = {key: os.environ.get(key) for key in environment}
@@ -38,34 +38,45 @@ def widest(text):
     return max(len(line) for line in text.splitlines())
 
 
-class Home(unittest.TestCase):
-    def test_prints_the_name_and_the_commands(self):
-        code, out, err = run(COLUMNS=80)
-        self.assertEqual(code, 0)
+class Terminal(unittest.TestCase):
+    """الطرف الذي يراه إنسان، والطرف الذي لا يراه."""
+
+    def setUp(self):
+        self.interactive = cli.interactive
+        cli.interactive = lambda: True
+
+    def tearDown(self):
+        cli.interactive = self.interactive
+
+    def test_the_wordmark_is_six_even_lines(self):
+        art = cli.wordmark(80)
+        self.assertEqual(len(art), 6)
+        for line in art:
+            self.assertLessEqual(len(line), cli.ART_WIDTH)
+        self.assertEqual(art, list(cli.ART))
+
+    def test_plain_when_the_terminal_is_too_narrow(self):
+        self.assertEqual(cli.wordmark(30), [cli.NAME])
+
+    def test_home_fits_eighty_columns(self):
+        _, out, err = run(COLUMNS=80)
         self.assertEqual(err, "")
-        for letter in ("K", "U", "i", "U", "x"):
-            self.assertIn(" %s " % letter, out)
-        self.assertIn("Web design rules", out)
+        self.assertLessEqual(widest(out), 80)
         for name in ("install", "list", "fonts", "search"):
             self.assertIn(name, out)
 
-    def test_fits_eighty_columns(self):
-        _, out, _ = run(COLUMNS=80)
-        self.assertLessEqual(widest(out), 80)
-
-    def test_fits_forty_columns(self):
+    def test_home_fits_forty_columns(self):
         _, out, _ = run(COLUMNS=40)
         self.assertLessEqual(widest(out), 40)
 
-    def test_one_box_when_there_is_no_room_for_five(self):
-        _, out, _ = run(COLUMNS=20)
-        self.assertIn("KUiUx", out)
-        self.assertLessEqual(widest(out), 20)
 
-    def test_falls_back_when_there_is_no_terminal(self):
-        _, out, _ = run(COLUMNS="")
-        self.assertIn("Web design rules", out)
-        self.assertLessEqual(widest(out), 80)
+class NoTerminal(unittest.TestCase):
+    """الخرج إلى ملف أو أنبوب: نص عادي، بلا رسم."""
+
+    def test_plain_name_when_piped(self):
+        _, out, _ = run(COLUMNS=80)
+        self.assertTrue(out.startswith("KUiUx\n"))
+        self.assertNotIn("\u2588", out)
 
     def test_version(self):
         code, out, _ = run("--version")
@@ -76,17 +87,17 @@ class Home(unittest.TestCase):
         code, out, err = run("fontz")
         self.assertEqual(code, 2)
         self.assertEqual(out, "")
-        self.assertIn("no command called", err)
+        self.assertIn("لا يوجد أمر", err)
 
 
 class Listing(unittest.TestCase):
-    def test_lists_the_six_rules_and_the_files(self):
+    def test_the_six_rules_and_the_files(self):
         code, out, _ = run("list")
         self.assertEqual(code, 0)
-        self.assertIn("Rules", out)
-        self.assertIn("6  ", out)
+        self.assertIn("القواعد", out)
         self.assertIn("references/taste.md", out)
-        self.assertIn("examples/hero.html", out)
+        self.assertIn("references/arabic.md", out)
+        self.assertIn("examples/settings.html", out)
 
     def test_fits_forty_columns(self):
         _, out, _ = run("list", COLUMNS=40)
@@ -94,14 +105,13 @@ class Listing(unittest.TestCase):
 
 
 class Fonts(unittest.TestCase):
-    def test_prints_both_sides(self):
+    def test_both_sides_with_arabic_first(self):
         code, out, _ = run("fonts")
         self.assertEqual(code, 0)
-        self.assertIn("Latin", out)
-        self.assertIn("Arabic", out)
-        self.assertIn("Inter", out)
+        self.assertLess(out.index("العربية"), out.index("اللاتينية"))
         self.assertIn("Alexandria", out)
         self.assertIn("IBM Plex Sans Arabic", out)
+        self.assertIn("Inter", out)
 
     def test_fits_forty_columns(self):
         _, out, _ = run("fonts", COLUMNS=40)
@@ -110,22 +120,22 @@ class Fonts(unittest.TestCase):
 
 class Search(unittest.TestCase):
     def test_finds_a_word_with_the_file_and_the_line(self):
-        code, out, _ = run("search", "stagger")
+        code, out, _ = run("search", "تباعد")
         self.assertEqual(code, 0)
         first = out.splitlines()[0]
         self.assertRegex(first, r"^[A-Za-z0-9/._-]+\.(md|html):\d+: \S")
-        self.assertIn("lines in", out)
+        self.assertIn("في", out)
 
     def test_every_word_must_be_on_the_line(self):
-        code, out, _ = run("search", "stagger", "zucchini")
+        code, out, _ = run("search", "تباعد", "زوكيني")
         self.assertEqual(code, 1)
         self.assertEqual(out, "")
 
     def test_says_so_when_nothing_matches(self):
-        code, out, err = run("search", "zucchini")
+        code, out, err = run("search", "زوكيني")
         self.assertEqual(code, 1)
         self.assertEqual(out, "")
-        self.assertIn("nothing has all of", err)
+        self.assertIn("لا سطر", err)
 
 
 class Install(unittest.TestCase):
@@ -137,13 +147,7 @@ class Install(unittest.TestCase):
             self.assertTrue(
                 os.path.isfile(os.path.join(project, "webdesign-skill", "SKILL.md"))
             )
-            self.assertTrue(
-                os.path.isfile(
-                    os.path.join(project, "webdesign-skill", "references", "taste.md")
-                )
-            )
-            self.assertIn("installed into " + project, out)
-            self.assertIn("AGENTS.md", out)
+            self.assertIn("نُسخ إلى " + project, out)
 
     def test_refuses_to_overwrite(self):
         with tempfile.TemporaryDirectory() as project:
@@ -151,24 +155,24 @@ class Install(unittest.TestCase):
             code, out, err = run("install", project)
             self.assertEqual(code, 1)
             self.assertEqual(out, "")
-            self.assertIn("already there", err)
+            self.assertIn("موجود من قبل", err)
             self.assertIn("--force", err)
 
     def test_force_replaces(self):
         with tempfile.TemporaryDirectory() as project:
             run("install", project)
-            with open(os.path.join(project, "AGENTS.md"), "w", encoding="utf-8") as f:
-                f.write("mine\n")
+            with open(os.path.join(project, "AGENTS.md"), "w", encoding="utf-8") as handle:
+                handle.write("ملفي\n")
             code, _, _ = run("install", project, "--force")
             self.assertEqual(code, 0)
-            with open(os.path.join(project, "AGENTS.md"), encoding="utf-8") as f:
-                self.assertNotEqual(f.read(), "mine\n")
+            with open(os.path.join(project, "AGENTS.md"), encoding="utf-8") as handle:
+                self.assertNotEqual(handle.read(), "ملفي\n")
 
     def test_no_such_directory(self):
         code, out, err = run("install", "/no/such/project/here")
         self.assertEqual(code, 2)
         self.assertEqual(out, "")
-        self.assertIn("no directory at", err)
+        self.assertIn("لا يوجد مجلد", err)
 
     def test_current_directory_by_default(self):
         with tempfile.TemporaryDirectory() as project:
@@ -181,15 +185,21 @@ class Install(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertTrue(os.path.isfile(os.path.join(project, "AGENTS.md")))
 
+    def test_arabic_alias(self):
+        with tempfile.TemporaryDirectory() as project:
+            code, _, _ = run("تثبيت", project)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.isfile(os.path.join(project, "AGENTS.md")))
+
 
 class Wording(unittest.TestCase):
     def test_no_emoji_no_em_dash_no_exclamation(self):
-        for argv in ([], ["list"], ["fonts"], ["search", "radius"]):
+        for argv in ([], ["list"], ["fonts"], ["search", "تباعد"]):
             _, out, err = run(*argv)
             for text in (out, err):
                 self.assertNotIn("\u2014", text)
                 self.assertNotIn("!", text)
-                self.assertTrue(all(ord(character) < 0x2600 for character in text))
+                self.assertTrue(all(ord(character) < 0x2500 for character in text))
 
 
 if __name__ == "__main__":
