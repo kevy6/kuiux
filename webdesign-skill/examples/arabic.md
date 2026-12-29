@@ -19,7 +19,7 @@ The magazine and its poets are invented, and the footer says so in one line. Eve
 ## The pairing, one line each
 
 - **Alexandria, display.** Geometric and wide, with heavy round dots, so the masthead at 118px has weight and a flat contemporary voice instead of calligraphic nostalgia.
-- **IBM Plex Sans Arabic, text.** A humanist text face drawn for screens, narrower than the display, so a 19px column still reads at 390 without the line turning into a ladder.
+- **IBM Plex Sans Arabic, text.** A humanist text face drawn for screens, narrower than the display, so a 19px column still reads at 360 without the line turning into a ladder.
 
 Both are under the SIL Open Font License, both are self-hosted in `fonts/`, both are in `fonts/LICENSES.md`. No third party request at any width.
 
