@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة الرقم: مكوّنات kuiux</title>
+<meta name="description" content="بطاقة رقم عربي: قيمة، وتغير عن فترة مذكورة، ولا رقم بلا مقارنة.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kpi.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>بطاقة الرقم</h1>
+<p class="k-lede">رقم يقرر شيئا. معه ما يقارن به وفترته، فالقيمة وحدها لا تقول إن كانت كثيرة أم قليلة.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-kpi-row">
+  <div class="k-kpi">
+    <span class="k-kpi__label">إجمالي المبيعات</span>
+    <span class="k-kpi__value">48,120<span class="k-kpi__unit">ج.م</span></span>
+    <span class="k-kpi__delta k-kpi__delta--up">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      12% أعلى
+    </span>
+    <span class="k-kpi__period">عن الشهر الماضي، والبيانات مثال.</span>
+  </div>
+
+  <div class="k-kpi">
+    <span class="k-kpi__label">الطلبات المتأخرة</span>
+    <span class="k-kpi__value">7</span>
+    <span class="k-kpi__delta k-kpi__delta--down">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      3 أكثر
+    </span>
+    <span class="k-kpi__period">عن الأسبوع الماضي، والبيانات مثال.</span>
+  </div>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الاتجاه يحمل سهما وكلمة: أعلى أو أكثر. اللون يسرّع القراءة، ولا يحمل المعنى وحده. والفترة مكتوبة تحت الرقم لا مفترضة.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

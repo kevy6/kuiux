@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهيكل العظمي: مكوّنات kuiux</title>
+<meta name="description" content="هيكل تحميل عربي بمقاسات المحتوى الحقيقي، يتوقف عن الحركة عند تقليل الحركة.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="skeleton.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الهيكل العظمي</h1>
+<p class="k-lede">محتوى يعرف شكله قبل أن يصل. الصفوف تأخذ مقاسات الصفوف الحقيقية، فلا يقفز التخطيط في اللحظة التي تصل البيانات.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-skeleton" role="status" aria-label="جارٍ تحميل الطلبات">
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__block k-skeleton__block--title"></span>
+  </div>
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__stack">
+      <span class="k-skeleton__block k-skeleton__block--wide"></span>
+      <span class="k-skeleton__block k-skeleton__block--mid"></span>
+    </span>
+  </div>
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__stack">
+      <span class="k-skeleton__block k-skeleton__block--wide"></span>
+      <span class="k-skeleton__block k-skeleton__block--short"></span>
+    </span>
+  </div>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">لا شيء يتحرك حين يكون الانتظار أقصر من 300 مللي ثانية. والهيكل يبقى حتى تصل البيانات، ثم يُزال هو، لا يبقى تحتها. والنبض شفافية وحدها، لا انزلاق.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

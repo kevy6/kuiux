@@ -1,0 +1,88 @@
+/* 18 منتقي التاريخ. أسماء الأشهر عربية، والأسبوع يبدأ بالسبت، والشبكة تسير مع الاتجاه. */
+
+.k-date {
+  inline-size: 100%;
+  max-inline-size: 340px;
+  padding: var(--k-2);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow-touch);
+}
+
+.k-date__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-1);
+  margin-block-end: var(--k-1);
+}
+
+.k-date__month {
+  font-size: var(--k-fs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.k-date__nav {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-sm);
+  background: var(--k-surface);
+  color: var(--k-ink-2);
+  cursor: pointer;
+}
+.k-date__nav:hover { border-color: var(--k-ink-2); }
+.k-date__nav:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-date__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.k-date__dayname {
+  padding-block: 4px;
+  font-size: 11px;
+  color: var(--k-muted);
+  text-align: center;
+}
+
+.k-date__day {
+  display: grid;
+  place-items: center;
+  min-block-size: 38px;
+  border: 1px solid transparent;
+  border-radius: var(--k-r-sm);
+  background: none;
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.k-date__day:hover { background: var(--k-paper); border-color: var(--k-line); }
+.k-date__day:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 1px; }
+
+.k-date__day[aria-selected="true"] {
+  background: var(--k-ink);
+  border-color: var(--k-ink);
+  color: var(--k-surface);
+  font-weight: 600;
+}
+
+.k-date__day[aria-current="date"] { border-color: var(--k-ink-2); }
+
+.k-date__day:disabled { color: var(--k-line-2); cursor: not-allowed; }
+
+.k-date__day--blank { visibility: hidden; }
+
+.k-date__hint { font-size: var(--k-fs-xs); color: var(--k-muted); margin-block-start: var(--k-1); }
+
+@media (max-width: 359px) {
+  .k-date__day { min-block-size: 34px; }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجدول: مكوّنات kuiux</title>
+<meta name="description" content="جدول طلبات عربي: عمود أول على اليمين، وأرقام جدولية، وعمودان فقط على 360.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="table.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الجدول</h1>
+<p class="k-lede">صفوف بأعمدة تُقارن. العمود الأول هو الأول في القراءة، والأرقام تصطف على الفاصلة، وعلى الهاتف يسقط العمود الذي لا يقرر شيئا.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-table-wrap">
+  <table class="k-table">
+    <caption>آخر أربعة طلبات، والبيانات مثال.</caption>
+    <thead>
+      <tr>
+        <th scope="col">الطلب</th>
+        <th scope="col">الحالة</th>
+        <th scope="col">التاريخ</th>
+        <th scope="col" class="num">المبلغ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="order">4821<span class="k-table__date-sm">21 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--paid"><span class="k-badge__dot"></span>مدفوع</span></td>
+        <td class="when">21 ديسمبر</td>
+        <td class="num">1,240.00</td>
+      </tr>
+      <tr>
+        <th scope="row" class="order">4820<span class="k-table__date-sm">19 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--wait"><span class="k-badge__dot"></span>قيد المراجعة</span></td>
+        <td class="when">19 ديسمبر</td>
+        <td class="num">318.50</td>
+      </tr>
+      <tr>
+        <th scope="row" class="order">4817<span class="k-table__date-sm">14 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--late"><span class="k-badge__dot"></span>متأخر يومين</span></td>
+        <td class="when">14 ديسمبر</td>
+        <td class="num">96.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الأرقام في عمود واحد بأرقام جدولية، فتصطف الفاصلة العشرية وإن اختلفت الخانات. والأسماء رؤوس صفوف لا خلايا، فيقرأ قارئ الشاشة الطلب قبل مبلغه.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

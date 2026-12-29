@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التبويبات: مكوّنات kuiux</title>
+<meta name="description" content="تبويبات عربية بمؤشر خط، وأسهم تقلب الاتجاه، ولا لوحة مخفية تقرأ.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>التبويبات</h1>
+<p class="k-lede">أقسام متبادلة لا يحتاج القارئ قراءتها معا. المؤشر خط، والتبويب الأول على اليمين، والأسهم تعمل بالعكس لأن القراءة بالعكس.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-tabs">
+  <div class="k-tabs__list" role="tablist" aria-label="تفاصيل الطلب">
+    <button class="k-tab" role="tab" id="t-details" aria-controls="p-details" aria-selected="true">التفاصيل</button>
+    <button class="k-tab" role="tab" id="t-ship" aria-controls="p-ship" aria-selected="false" tabindex="-1">الشحن</button>
+    <button class="k-tab" role="tab" id="t-back" aria-controls="p-back" aria-selected="false" tabindex="-1">المرتجعات</button>
+  </div>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-details" aria-labelledby="t-details" tabindex="0">
+    <h2>طلب رقم 4821</h2>
+    <p>أُرسل من الجيزة في 21 ديسمبر، وفيه ثلاثة أصناف.</p>
+  </section>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-ship" aria-labelledby="t-ship" tabindex="0" hidden>
+    <h2>يصل بين 27 و29 ديسمبر</h2>
+    <p>الشحن إلى العنوان المسجل، ورقم التتبع يظهر هنا بعد تسليم الشحنة للشركة.</p>
+  </section>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-back" aria-labelledby="t-back" tabindex="0" hidden>
+    <h2>الإرجاع داخل 14 يوما</h2>
+    <p>يُفتح الطلب من صفحة الطلب نفسها، ولا يحتاج اتصالا بخدمة العملاء.</p>
+  </section>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">السهم الأيمن ينتقل إلى التبويب السابق، لأن يمين الشاشة هو بداية القراءة هنا. واللوحة المخفية تحمل <span class="k-latin">hidden</span> فلا يقرأها قارئ الشاشة ولا تصلها علامة الجدولة.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

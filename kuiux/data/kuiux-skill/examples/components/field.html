@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحقل: مكوّنات kuiux</title>
+<meta name="description" content="حقل نص عربي: تسمية فوقه، وسطر مساعدة، وخطأ في السطر نفسه، وفتحة محجوزة للعلامة.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="field.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الحقل</h1>
+<p class="k-lede">الإدخال الكتابي. التسمية فوق الحقل وتبقى، والعلامة والنص يسكنان في سطر محجوز فلا يقفز التخطيط حين يظهر خطأ.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-fields">
+  <div class="k-field">
+    <label class="k-field__label" for="f-mail">البريد الإلكتروني</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-mail" type="email" dir="ltr" value="salma@nuktah.example" autocomplete="email">
+    </div>
+    <p class="k-field__help" id="f-mail-help">نرسل رمز التحقق إلى هذا العنوان.</p>
+  </div>
+
+  <div class="k-field" data-state="error">
+    <label class="k-field__label" for="f-user">اسم المستخدم</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-user" type="text" value="nuktah" aria-invalid="true" aria-describedby="f-user-help">
+      <span class="k-field__slot"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+    </div>
+    <p class="k-field__help" id="f-user-help">الاسم محجوز. جرّب اسما آخر.</p>
+  </div>
+
+  <div class="k-field">
+    <label class="k-field__label" for="f-tax">الرقم الضريبي</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-tax" type="text" value="558" disabled>
+    </div>
+    <p class="k-field__help">يُملأ من بيانات الشركة، ولا يُعدّل هنا.</p>
+  </div>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">قيمة لاتينية داخل حقل عربي تُعزل بـ<span class="k-latin">dir=ltr</span> وإلا وقفت علامة الترقيم في طرفها الخطأ. وحدود الحقل لا تغيّر سماكتها في أي حالة: الخطأ في اللون والسطر، لا في العرض.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

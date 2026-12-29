@@ -1,0 +1,43 @@
+/* 03 القائمة المنسدلة. القائمة الأصلية للمتصفح، والسهم وحده مرسوم. */
+
+.k-select { display: grid; gap: var(--k-1); inline-size: 100%; max-inline-size: 380px; }
+
+.k-select__label { font-size: var(--k-fs-sm); font-weight: 600; }
+
+.k-select__box { position: relative; display: flex; align-items: center; }
+
+.k-select__control {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: var(--k-2) calc(var(--k-2) + 24px);
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs);
+  line-height: 1.5;
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  appearance: none;
+  transition: background-color var(--k-dur) var(--k-ease),
+              outline-color var(--k-dur) var(--k-ease);
+}
+
+.k-select__control:hover { background: var(--k-paper); }
+.k-select__control:focus-visible { outline-color: var(--k-focus); }
+.k-select__control:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.k-select__arrow {
+  position: absolute;
+  inset-inline-end: var(--k-1);
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--k-muted);
+  pointer-events: none;
+}
+
+.k-select__help { font-size: var(--k-fs-xs); line-height: 1.5; color: var(--k-muted); }

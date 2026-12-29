@@ -1,0 +1,71 @@
+/* 04 المفتاح. مربع اختيار أصلي، ومؤشر يتحرك بمتغير الاتجاه. */
+
+.k-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--k-2);
+  min-block-size: 44px;
+  padding-block: 6px;
+  cursor: pointer;
+}
+
+.k-switch__input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+
+.k-switch__track {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 44px;
+  block-size: 26px;
+  margin-block-start: 2px;
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r-pill);
+  background: var(--k-line);
+  transition: background-color var(--k-dur) var(--k-ease),
+              border-color var(--k-dur) var(--k-ease);
+}
+
+.k-switch__thumb {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--k-r-pill);
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow-touch);
+  transition: transform var(--k-dur) var(--k-ease);
+}
+
+.k-switch__input:checked + .k-switch__track {
+  background: var(--k-accent);
+  border-color: var(--k-accent);
+}
+
+.k-switch__input:checked + .k-switch__track .k-switch__thumb {
+  transform: translateX(calc(18px * var(--k-dir)));
+}
+
+.k-switch__input:focus-visible + .k-switch__track {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+
+.k-switch__input:disabled + .k-switch__track { opacity: 0.55; }
+
+.k-switch__text { display: grid; gap: 2px; }
+
+.k-switch__title { font-size: var(--k-fs); line-height: 1.5; }
+
+.k-switch__desc { font-size: var(--k-fs-xs); line-height: 1.6; color: var(--k-muted); }
+
+.k-switch__state { font-size: var(--k-fs-xs); color: var(--k-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-switch__track,
+  .k-switch__thumb { transition: none; }
+}

@@ -1,0 +1,67 @@
+/* 12 الجدول. العمود الأول هو الأول قراءة، والأرقام تصطف على الفاصلة. */
+
+.k-table-wrap {
+  inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  background: var(--k-surface);
+}
+
+.k-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--k-fs-sm);
+}
+
+.k-table caption {
+  text-align: start;
+  padding: var(--k-2) var(--k-2) var(--k-1);
+  font-size: var(--k-fs-xs);
+  color: var(--k-muted);
+}
+
+.k-table th,
+.k-table td {
+  padding-block: 12px;
+  padding-inline: var(--k-2);
+  text-align: start;
+  border-block-end: 1px solid var(--k-line);
+  white-space: nowrap;
+}
+
+.k-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--k-surface);
+  font-size: var(--k-fs-xs);
+  font-weight: 600;
+  color: var(--k-muted);
+  border-block-end-color: var(--k-line-2);
+}
+
+.k-table tbody tr:hover { background: var(--k-paper); }
+
+.k-table tbody tr:last-child td { border-block-end: 0; }
+
+.k-table .num {
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+
+.k-table .order { font-weight: 600; }
+
+.k-table .when { color: var(--k-muted); font-size: var(--k-fs-xs); }
+
+.k-table__sub { display: block; font-size: var(--k-fs-xs); color: var(--k-muted); font-weight: 400; }
+
+
+/* على 360 يبقى العمودان اللذان يقرران: الطلب والمبلغ، والتاريخ ينزل تحت الاسم */
+@media (max-width: 639px) {
+  .k-table th:nth-child(3),
+  .k-table td:nth-child(3) { display: none; }
+  .k-table th,
+  .k-table td { padding-inline: var(--k-2) var(--k-1); }
+  .k-table__date-sm { display: block; font-size: var(--k-fs-xs); color: var(--k-muted); font-weight: 400; }
+}

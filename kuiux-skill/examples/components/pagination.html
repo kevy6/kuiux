@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الترقيم: مكوّنات kuiux</title>
+<meta name="description" content="ترقيم صفحات عربي: أسهم مقلوبة، والصفحة الحالية ليست رابطا، ويضيق على 360.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="pagination.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الترقيم</h1>
+<p class="k-lede">قائمة طويلة يعود إليها القارئ ويرسل رابطها. الصفحة الحالية ليست رابطا، والأسهم تشير إلى اتجاه القراءة لا إلى اتجاه لاتيني.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<nav class="k-pager" aria-label="صفحات النتائج">
+  <button class="k-pager__step" type="button" aria-label="الصفحة السابقة">
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button class="k-pager__page" type="button">1</button>
+  <button class="k-pager__page" type="button" aria-current="page">2</button>
+  <button class="k-pager__page" type="button">3</button>
+  <button class="k-pager__page k-pager__page--far" type="button">4</button>
+  <span class="k-pager__gap k-pager__page--far" aria-hidden="true">…</span>
+  <button class="k-pager__page k-pager__page--far" type="button">12</button>
+  <button class="k-pager__step" type="button" aria-label="الصفحة التالية">
+    <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="k-pager__count">48 نتيجة</span>
+</nav>
+
+<nav class="k-pager" aria-label="الصفحة الأولى">
+  <button class="k-pager__step" type="button" aria-label="الصفحة السابقة" disabled>
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button class="k-pager__page" type="button" aria-current="page">1</button>
+  <button class="k-pager__step" type="button" aria-label="الصفحة التالية">
+    <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="k-pager__count">6 نتائج</span>
+</nav>
+</div>
+<!-- demo:end -->
+<p class="k-note">سهم التالي يشير إلى اليسار هنا، لأنه إلى الأمام في القراءة العربية. والصفحة الأولى تعطّل زر السابق بدل أن تخفيه، فيبقى موضع الأزرار ثابتا.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

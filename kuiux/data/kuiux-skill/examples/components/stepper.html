@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخطوات: مكوّنات kuiux</title>
+<meta name="description" content="خطوات عربية: شريط تقدم من اليمين، واسم الخطوة، وعدّها، ورجوع لا يفقد ما كُتب.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="stepper.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الخطوات</h1>
+<p class="k-lede">إجراء من ثلاث مراحل. الشريط يتقدم من اليمين، والخطوة الحالية مكتوبة، والرجوع يحفظ ما أُدخل.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-steps" data-steps>
+  <ol class="k-steps__list" aria-label="خطوات الطلب">
+    <li class="k-steps__item" data-state="current">بياناتك</li>
+    <li class="k-steps__item">العنوان</li>
+    <li class="k-steps__item">الدفع</li>
+  </ol>
+
+  <section class="k-steps__panel" data-step-panel="0">
+    <h2 class="k-steps__title">بياناتك</h2>
+    <p class="k-steps__text">الاسم ورقم الهاتف. يُستخدم الهاتف لتأكيد الطلب فقط.</p>
+  </section>
+
+  <section class="k-steps__panel" data-step-panel="1" hidden>
+    <h2 class="k-steps__title">العنوان</h2>
+    <p class="k-steps__text">المحافظة والشارع وأقرب علامة. لا يلزم رقم المبنى إن لم يكن مكتوبا.</p>
+  </section>
+
+  <section class="k-steps__panel" data-step-panel="2" hidden>
+    <h2 class="k-steps__title">الدفع</h2>
+    <p class="k-steps__text">الدفع عند التسليم، أو بطاقة. يظهر الإجمالي مع الضريبة قبل التأكيد.</p>
+  </section>
+
+  <div class="k-steps__actions">
+    <button class="k-btn" type="button" data-step-next>التالي</button>
+    <button class="k-btn k-btn--quiet" type="button" data-step-prev disabled>السابق</button>
+    <span class="k-steps__count" aria-live="polite" data-step-count>الخطوة 1 من 3</span>
+  </div>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الشريط يبدأ من اليمين لأن التقدم يتبع القراءة. والعد يقول الخطوة من كم، لأن الشريط وحده لا يقول الباقي.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

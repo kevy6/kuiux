@@ -1,0 +1,76 @@
+/* 14 البحث. حقل ظاهر، واقتراحات تحته لا تدفع المحتوى، والهروب يمسح. */
+
+.k-search { position: relative; inline-size: 100%; max-inline-size: 420px; }
+
+.k-search__label { display: block; font-size: var(--k-fs-sm); font-weight: 600; margin-block-end: var(--k-1); }
+
+.k-search__box { position: relative; display: flex; align-items: center; }
+
+.k-search__input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: calc(var(--k-2) + 20px) var(--k-2);
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: outline-color var(--k-dur) var(--k-ease), background-color var(--k-dur) var(--k-ease);
+}
+
+.k-search__input:hover { background: var(--k-paper); }
+.k-search__input:focus-visible { outline-color: var(--k-focus); }
+
+.k-search__icon {
+  position: absolute;
+  inset-inline-start: var(--k-2);
+  display: grid;
+  place-items: center;
+  color: var(--k-muted);
+  pointer-events: none;
+}
+
+.k-search__list {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow-lift);
+  z-index: 20;
+  max-block-size: 260px;
+  overflow-y: auto;
+}
+
+.k-search__list[hidden] { display: none; }
+
+.k-search__option {
+  display: flex;
+  align-items: center;
+  gap: var(--k-1);
+  min-block-size: 40px;
+  padding-inline: var(--k-1);
+  border-radius: var(--k-r-sm);
+  font-size: var(--k-fs-sm);
+  cursor: pointer;
+}
+
+.k-search__option[aria-selected="true"] { background: var(--k-accent-soft); }
+
+.k-search__option mark { background: none; color: var(--k-accent); font-weight: 600; }
+
+.k-search__empty {
+  padding: var(--k-1);
+  font-size: var(--k-fs-xs);
+  color: var(--k-muted);
+}
+
+.k-search__hint { font-size: var(--k-fs-xs); color: var(--k-muted); }

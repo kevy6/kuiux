@@ -1,0 +1,37 @@
+/* 16 الهيكل العظمي. صفوف بمقاس الصفوف الحقيقية، فلا تقفز الصفحة عند الوصول. */
+
+.k-skeleton {
+  display: grid;
+  gap: var(--k-2);
+  inline-size: 100%;
+  max-inline-size: 460px;
+  padding: var(--k-2);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  background: var(--k-surface);
+}
+
+.k-skeleton__row { display: flex; align-items: center; gap: var(--k-2); }
+
+.k-skeleton__block {
+  block-size: 12px;
+  border-radius: var(--k-r-sm);
+  background: var(--k-line);
+  animation: k-breathe 1.6s var(--k-ease-in-out) infinite;
+}
+
+.k-skeleton__block--title { block-size: 16px; inline-size: 40%; }
+.k-skeleton__block--wide { inline-size: 100%; }
+.k-skeleton__block--mid { inline-size: 72%; }
+.k-skeleton__block--short { inline-size: 32%; }
+
+.k-skeleton__stack { display: grid; gap: var(--k-1); flex: 1 1 auto; }
+
+@keyframes k-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-skeleton__block { animation: none; }
+}

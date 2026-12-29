@@ -4,7 +4,7 @@
 
 ## المهم
 
-هذا المجلد يقرأه من يكتب تخطيطا أو خطا أو لونا أو حركة لواجهة عربية، قبل أن يكتب أول سطر. فيه ست قواعد، واثنا عشر مرجعا، ومئة نمط واجهة، وثلاث صفحات عربية مبنية حتى النهاية على أربعة عروض.
+هذا المجلد يقرأه من يكتب تخطيطا أو خطا أو لونا أو حركة لواجهة عربية، قبل أن يكتب أول سطر. فيه ست قواعد، واثنا عشر مرجعا، ومئة نمط واجهة، وثلاث صفحات عربية مبنية حتى النهاية على أربعة عروض، وعشرون مكوّنا عربيا يعمل كل واحد من ملف.
 
 <img src="docs/widths.png" width="900" alt="الواجهة العربية نفسها عند أربعة عروض: 360 و768 و1024 و1440، والتخطيط يتغيّر في كل واحد">
 
@@ -71,6 +71,50 @@ $ kuiux install /home/you/project
   kuiux-skill/examples/hero.html
   kuiux-skill/examples/hero.md
   kuiux-skill/examples/settings.html
+  kuiux-skill/examples/components/accordion.css
+  kuiux-skill/examples/components/accordion.html
+  kuiux-skill/examples/components/badge.css
+  kuiux-skill/examples/components/badge.html
+  kuiux-skill/examples/components/banner.css
+  kuiux-skill/examples/components/banner.html
+  kuiux-skill/examples/components/button.css
+  kuiux-skill/examples/components/button.html
+  kuiux-skill/examples/components/choice.css
+  kuiux-skill/examples/components/choice.html
+  kuiux-skill/examples/components/components.js
+  kuiux-skill/examples/components/date.css
+  kuiux-skill/examples/components/date.html
+  kuiux-skill/examples/components/dialog.css
+  kuiux-skill/examples/components/dialog.html
+  kuiux-skill/examples/components/empty.css
+  kuiux-skill/examples/components/empty.html
+  kuiux-skill/examples/components/field.css
+  kuiux-skill/examples/components/field.html
+  kuiux-skill/examples/components/gallery.css
+  kuiux-skill/examples/components/index.html
+  kuiux-skill/examples/components/kpi.css
+  kuiux-skill/examples/components/kpi.html
+  kuiux-skill/examples/components/otp.css
+  kuiux-skill/examples/components/otp.html
+  kuiux-skill/examples/components/pagination.css
+  kuiux-skill/examples/components/pagination.html
+  kuiux-skill/examples/components/search.css
+  kuiux-skill/examples/components/search.html
+  kuiux-skill/examples/components/select.css
+  kuiux-skill/examples/components/select.html
+  kuiux-skill/examples/components/skeleton.css
+  kuiux-skill/examples/components/skeleton.html
+  kuiux-skill/examples/components/stepper.css
+  kuiux-skill/examples/components/stepper.html
+  kuiux-skill/examples/components/switch.css
+  kuiux-skill/examples/components/switch.html
+  kuiux-skill/examples/components/table.css
+  kuiux-skill/examples/components/table.html
+  kuiux-skill/examples/components/tabs.css
+  kuiux-skill/examples/components/tabs.html
+  kuiux-skill/examples/components/toast.css
+  kuiux-skill/examples/components/toast.html
+  kuiux-skill/examples/components/tokens.css
   kuiux-skill/examples/fonts/LICENSES.md
   kuiux-skill/examples/fonts/OFL-alexandria.txt
   kuiux-skill/examples/fonts/OFL-bricolage-grotesque.txt
@@ -100,7 +144,7 @@ $ kuiux install /home/you/project
   kuiux-skill/references/patterns/forms.md
   AGENTS.md
 
-35 ملفا. ابدأ من kuiux-skill/SKILL.md.
+79 ملفا. ابدأ من kuiux-skill/SKILL.md.
 ```
 
 وفي المرة الثانية، والملفات موجودة:
@@ -202,7 +246,7 @@ $ npm test
 
 0 تم. 1 رفض، أو بحث لم يجد شيئا. 2 أمر غير موجود، أو مجلد غير موجود، أو مجلد المهارة غير موجود.
 
-## الصفحات الثلاث
+## الصفحات
 
 ثلاث صفحات عربية كاملة داخل `kuiux-skill/examples/`، كل واحدة ملف واحد وخطوطها المحلية معها، وبلا طلب شبكة واحد. تُفتح في المتصفح كما هي، ويُقرأ قبلها ملف `.md` الذي يشرح قراراتها.
 
@@ -217,6 +261,12 @@ $ npm test
 **شاشة إعدادات.** الصفحة التي تُرى فيها قواعد المكوّنات: الحقول، والمفاتيح، والجدول، ومنطقة الخطر.
 
 <img src="docs/settings.png" width="760" alt="شاشة إعدادات عربية: قائمة أقسام على اليمين، وبطاقات الحساب والتفضيلات والأجهزة المسجلة ومنطقة الخطر على اليسار">
+
+**عشرون مكوّنا.** في `kuiux-skill/examples/components/`، كل مكوّن صفحة واحدة تعمل وحدها حين تُفتح من الملف، بلا بناء ولا مكتبة، ورموزها كلها في `tokens.css`. و`index.html` يعرضها العشرين في صفحة واحدة، ولكل مكوّن منها رابط يعود إلى المعرض.
+
+العشرون هي ما يكتبه كل منتج عربي مرة على الأقل قبل أن يعمل: زر وحقل وقائمة ومفتاح واختيار، ثم تبويبات وأكورديون ونافذة وتنبيها عابرا وشريطا، ثم شارة وجدولا وترقيما وبحثا، ثم فراغا وهيكلا ومؤشرا وتاريخا وخطوات ورمز تحقق. وما بعدها من مكوّنات يُبنى من هذه، لا يُضاف إليها.
+
+الاتجاه هو نقطة البداية في كل واحد منها: أيقونة تُقلب، وشريط تقدم يبدأ من اليمين، وأسهم لوحة المفاتيح تتبع القراءة لا الاتجاه اللاتيني، وأشهر عربية وأسبوع يبدأ بالسبت، وأرقام لاتينية في كل مكان لأن العربية المصرية تقرأ بها الحساب.
 
 ## ما لا يفعله
 
@@ -244,6 +294,7 @@ $ npm test
 | `kuiux-skill/references/free-assets.md` | أصول يجوز شحنها، ورخصها، والفخاخ. |
 | `kuiux-skill/references/where-to-look.md` | من أين تدرس، بالعربية أولا. |
 | `kuiux-skill/examples/` | ثلاث صفحات عربية كاملة: واجهة منتج، وصفحة مجلة، وشاشة إعدادات. |
+| `kuiux-skill/examples/components/` | عشرون مكوّنا عربيا، كل واحد صفحة تعمل وحدها، ومعرض يعرضها كلها. |
 | `kuiux/` | سطر الأوامر: `install` و`list` و`fonts` و`search`. |
 | `node/` | نفس الأوامر بـNode، واختبار التطابق مع نسخة بايثون. |
 | `AGENTS.md` و`webdesign.md` | نسختان محمولتان، يكتبهما `build.py` من المجلد. |

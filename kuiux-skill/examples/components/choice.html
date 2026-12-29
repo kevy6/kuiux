@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مجموعة الخيارات: مكوّنات kuiux</title>
+<meta name="description" content="خيار واحد من ثلاثة في صف عربي، يبدأ من اليمين، ويُقرأ بالأسهم.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="choice.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>مجموعة الخيارات</h1>
+<p class="k-lede">قرار صغير بين خيارات قليلة. الأزرار الأصلية تحمل الاختيار والأسهم، والصف يبدأ من اليمين بلا ترتيب معكوس.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<fieldset class="k-choice">
+  <legend class="k-choice__legend">مدة الاشتراك</legend>
+  <div class="k-choice__row">
+    <input class="k-choice__input" type="radio" name="plan" id="c-1" checked>
+    <label class="k-choice__label" for="c-1">شهر</label>
+
+    <input class="k-choice__input" type="radio" name="plan" id="c-3">
+    <label class="k-choice__label" for="c-3">ثلاثة أشهر</label>
+
+    <input class="k-choice__input" type="radio" name="plan" id="c-12">
+    <label class="k-choice__label" for="c-12">سنة</label>
+  </div>
+  <p class="k-choice__note">يتجدد تلقائيا، ويمكن الإلغاء قبل نهاية المدة.</p>
+</fieldset>
+</div>
+<!-- demo:end -->
+<p class="k-note">الأول في القراءة أول في الصف، أي على اليمين، بلا <span class="k-latin">row-reverse</span>: المرن يتبع <span class="k-latin">dir</span> وحده. والأسهم تنتقل بين الخيارات لأن العنصر الأصلية باقية في التخطيط.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

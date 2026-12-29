@@ -1,0 +1,55 @@
+/* 09 الإشعار العابر. يدخل ويهبط في 220 مللي ثانية، ويقف حين يقف عليه المؤشر. */
+
+.k-toast-area {
+  position: fixed;
+  inset-block-end: var(--k-3);
+  inset-inline-start: var(--k-3);
+  display: grid;
+  gap: var(--k-1);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.k-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--k-2);
+  min-block-size: 44px;
+  max-inline-size: min(24rem, calc(100vw - 2 * var(--k-3)));
+  padding: var(--k-1) var(--k-1) var(--k-1) var(--k-2);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow-lift);
+  font-size: var(--k-fs-sm);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--k-dur-slow) var(--k-ease),
+              transform var(--k-dur-slow) var(--k-ease);
+}
+
+.k-toast[data-shown="true"] { opacity: 1; transform: translateY(0); }
+
+.k-toast__text { flex: 1 1 auto; }
+
+.k-toast__action {
+  min-block-size: 36px;
+  padding-inline: var(--k-1);
+  border: 0;
+  border-radius: var(--k-r-sm);
+  background: none;
+  color: var(--k-accent);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.k-toast__action:hover { background: var(--k-accent-soft); }
+.k-toast__action:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-toast { transition: opacity var(--k-dur) linear; transform: none; }
+}
+
+.k-toast-hint { font-size: var(--k-fs-xs); color: var(--k-muted); }

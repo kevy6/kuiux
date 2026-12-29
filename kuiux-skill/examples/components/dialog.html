@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النافذة: مكوّنات kuiux</title>
+<meta name="description" content="نافذة حوار عربية على عنصر dialog الأصلي: حصر التركيز والهروب والطبقة الخلفية من المتصفح.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="dialog.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>النافذة</h1>
+<p class="k-lede">فعل لا يُرجع ويحتاج قرارا. النافذة الأصلية تحمل حصر التركيز والهروب والخلفية، وتبقى مفتوحة على قرار واحد لا قرارين.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<button class="k-btn k-btn--danger" type="button" data-dialog-open="d-delete">احذف المشروع</button>
+
+<dialog class="k-dialog" id="d-delete" aria-labelledby="d-delete-title">
+  <div class="k-dialog__head">
+    <h2 class="k-dialog__title" id="d-delete-title">حذف المشروع</h2>
+    <button class="k-dialog__close" type="button" data-dialog-close aria-label="أغلق النافذة">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="k-dialog__body">
+    <p>يُحذف المشروع وملفاته نهائيا، ولا يمكن استرجاعه بعد التأكيد. الأعضاء الثلاثة يفقدون الوصول في الحال.</p>
+  </div>
+  <div class="k-dialog__actions">
+    <button class="k-btn k-btn--danger" type="button" data-dialog-close>احذف المشروع</button>
+    <button class="k-btn k-btn--quiet" type="button" data-dialog-close>أبقيها</button>
+  </div>
+</dialog>
+</div>
+<!-- demo:end -->
+<p class="k-note">الزر يقول ما سيحدث لا ما سيُسأل عنه: احذف المشروع، لا موافق. والتركيز يعود إلى الزر الذي فتح النافذة بعد إغلاقها، وهو ما يفعله العنصر الأصلي وحده.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* 06 التبويبات. المؤشر خط تحت الاسم، لا كبسولة تنزلق. */
+
+.k-tabs { inline-size: 100%; }
+
+.k-tabs__list {
+  display: flex;
+  gap: var(--k-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-block-end: 1px solid var(--k-line);
+  scrollbar-width: none;
+}
+
+.k-tabs__list::-webkit-scrollbar { display: none; }
+
+.k-tab {
+  flex: 0 0 auto;
+  min-block-size: 44px;
+  padding-inline: 2px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  margin-block-end: -1px;
+  background: none;
+  color: var(--k-muted);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-sm);
+  cursor: pointer;
+  transition: color var(--k-dur) var(--k-ease),
+              border-color var(--k-dur) var(--k-ease);
+}
+
+.k-tab:hover { color: var(--k-ink); }
+
+.k-tab[aria-selected="true"] {
+  color: var(--k-ink);
+  font-weight: 600;
+  border-block-end-color: var(--k-ink);
+}
+
+.k-tab:focus-visible { outline: 2px solid var(--k-focus); outline-offset: -2px; }
+
+.k-tabs__panel {
+  padding-block-start: var(--k-3);
+  font-size: var(--k-fs);
+  color: var(--k-ink-2);
+  max-inline-size: 56ch;
+}
+
+.k-tabs__panel[hidden] { display: none; }
+
+.k-tabs__panel h2 { font-size: var(--k-fs-lg); color: var(--k-ink); margin-block-end: var(--k-1); }
+
+.k-tabs__panel p + p { margin-block-start: var(--k-1); }

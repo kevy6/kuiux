@@ -1,0 +1,29 @@
+/* 11 الشارة. كلمة ولون معا، فلا تحمل الحالة باللون وحده. */
+
+.k-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+  padding-inline: var(--k-1);
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r-pill);
+  background: var(--k-surface);
+  color: var(--k-ink-2);
+  font-size: var(--k-fs-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.k-badge__dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: var(--k-r-pill);
+  background: currentColor;
+}
+
+.k-badge--paid { border-color: var(--k-accent); background: var(--k-accent-soft); color: var(--k-accent-2); }
+.k-badge--wait { border-color: var(--k-warn); background: var(--k-warn-soft); color: var(--k-warn); }
+.k-badge--late { border-color: var(--k-danger); background: var(--k-danger-soft); color: var(--k-danger); }
+
+.k-badge-row { display: flex; flex-wrap: wrap; gap: var(--k-1); }

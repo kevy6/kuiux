@@ -1,0 +1,19 @@
+/* 15 الحالة الفارغة. ثلاث جمل: ما هو فارغ، ولماذا يهم، وفعل واحد. */
+
+.k-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--k-1);
+  max-inline-size: 40ch;
+  padding: var(--k-4) 0;
+}
+
+.k-empty__mark { color: var(--k-line-2); margin-block-end: var(--k-1); }
+
+.k-empty__mark .k-icon { inline-size: 32px; block-size: 32px; }
+
+.k-empty__title { font-size: var(--k-fs-lg); font-weight: 600; }
+
+.k-empty__text { font-size: var(--k-fs-sm); color: var(--k-ink-2); }
+
+.k-empty__action { margin-block-start: var(--k-2); }

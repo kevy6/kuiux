@@ -1,0 +1,58 @@
+/* 20 رمز التحقق. ست خانات في سطر لاتيني، لأن الرمز لاتيني، والغلاف العربي يبقى عربيا. */
+
+.k-otp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-1); inline-size: 100%; max-inline-size: 336px; min-inline-size: 0; }
+
+.k-otp__label { font-size: var(--k-fs-sm); font-weight: 600; }
+
+.k-otp__boxes {
+  display: flex;
+  flex-direction: row;
+  gap: var(--k-1);
+  direction: ltr;
+  max-inline-size: 100%;
+}
+
+.k-otp__cell {
+  flex: 1 1 0;
+  min-inline-size: 34px;
+  max-inline-size: 48px;
+  block-size: 56px;
+  padding: 0;
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-lg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: outline-color var(--k-dur) var(--k-ease), background-color var(--k-dur) var(--k-ease);
+}
+
+.k-otp__cell:hover { background: var(--k-paper); }
+.k-otp__cell:focus-visible { outline-color: var(--k-focus); }
+
+.k-otp[data-state="error"] .k-otp__cell { border-color: var(--k-danger); }
+
+.k-otp__help { min-block-size: 1.5em; font-size: var(--k-fs-xs); line-height: 1.5; color: var(--k-muted); }
+.k-otp[data-state="error"] .k-otp__help { color: var(--k-danger); }
+
+.k-otp__resend {
+  justify-self: start;
+  min-block-size: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--k-accent);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.k-otp__resend:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+@media (max-width: 380px) {
+  .k-otp__cell { block-size: 52px; }
+}

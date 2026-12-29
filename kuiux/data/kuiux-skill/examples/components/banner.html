@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التنبيه: مكوّنات kuiux</title>
+<meta name="description" content="تنبيه صفحة عربي: سطر يشرح الشرط، وفعل واحد، وإغلاق حين لا يكون الشرط عائقا.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="banner.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>التنبيه</h1>
+<p class="k-lede">شرط قائم يخص الصفحة كلها: انقطاع اتصال، أو نهاية تجربة. واحد في الشاشة، ولا يغطي الزر الذي جاء القارئ من أجله.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-banner" role="status" data-banner>
+  <span class="k-banner__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+  <div class="k-banner__body">
+    <span class="k-banner__title">انقطع الاتصال</span>
+    <span class="k-banner__text">ما تكتبه يبقى على الجهاز، ويُرسل حين يعود الاتصال.</span>
+  </div>
+  <button class="k-banner__action" type="button">أعد المحاولة</button>
+</div>
+
+<div class="k-banner k-banner--info" role="status" data-banner>
+  <span class="k-banner__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v.01M12 11v5"/><circle cx="12" cy="12" r="9"/></svg></span>
+  <div class="k-banner__body">
+    <span class="k-banner__title">التجربة تنتهي بعد ثلاثة أيام</span>
+    <span class="k-banner__text">تبقى بياناتك كما هي بعد انتهائها.</span>
+  </div>
+  <button class="k-banner__action" type="button">اختر خطة</button>
+  <button class="k-banner__close" type="button" data-banner-close aria-label="أغلق التنبيه">
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">التنبيه يبقى حتى يزول سببه، فلا يختفي وحده. والإغلاق موجود حيث لا يمنع الشرط شيئا، ومحذوف حيث يكون الإغلاق إخفاء لمشكلة قائمة.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

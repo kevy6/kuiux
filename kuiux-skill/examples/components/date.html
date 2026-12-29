@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منتقي التاريخ: مكوّنات kuiux</title>
+<meta name="description" content="منتقي تاريخ عربي: أسماء أشهر عربية، وأسبوع يبدأ بالسبت، وشبكة تسير مع الاتجاه.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="date.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>منتقي التاريخ</h1>
+<p class="k-lede">تاريخ قريب يُختار من تقويم. الأسبوع يبدأ بالسبت كما في مصر، والأشهر بأسمائها العربية، والحركة بالأسهم تتبع اتجاه الشبكة.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-date" data-date-picker>
+  <div class="k-date__head">
+    <button class="k-date__nav" type="button" data-date-prev aria-label="الشهر السابق">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <span class="k-date__month" data-date-month>ديسمبر 2026</span>
+    <button class="k-date__nav" type="button" data-date-next aria-label="الشهر التالي">
+      <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="k-date__grid" role="grid" aria-label="أيام الشهر" data-date-grid></div>
+  <p class="k-date__hint">الأسبوع يبدأ بالسبت، والأيام اللاتينية لا تُختار.</p>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الأرقام لاتينية في التقويم كله، والشهر مكتوب بالعربية. والشبكة تتبع <span class="k-latin">dir</span>، فعمود السبت على اليمين بلا ترتيب معكوس.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

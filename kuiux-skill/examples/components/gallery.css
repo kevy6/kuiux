@@ -1,0 +1,75 @@
+/* المعرض. صفحة واحدة تعرض العشرين، وتقرأ من رموز المكتبة نفسها. */
+
+.k-gal {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--k-3);
+  padding-block: var(--k-5) var(--k-6);
+}
+
+.k-gal__head { display: grid; gap: var(--k-2); max-inline-size: 62ch; }
+
+.k-gal__head h1 { font-size: var(--k-fs-xl); }
+@media (min-width: 768px) { .k-gal__head h1 { font-size: 36px; } }
+
+.k-gal__head p { color: var(--k-ink-2); font-size: var(--k-fs); }
+
+.k-gal__toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--k-1) var(--k-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  padding-block: var(--k-3);
+  margin-block-start: var(--k-3);
+  border-block: 1px solid var(--k-line);
+  font-size: var(--k-fs-sm);
+}
+
+.k-gal__toc a {
+  text-decoration: none;
+  color: var(--k-ink-2);
+  display: inline-block;
+  min-block-size: 32px;
+  line-height: 32px;
+}
+.k-gal__toc a:hover { color: var(--k-accent); text-decoration: underline; text-underline-offset: 3px; }
+.k-gal__toc a:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-r-sm); }
+
+.k-gal__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-2);
+  padding-block: var(--k-5);
+  border-block-start: 1px solid var(--k-line);
+  min-inline-size: 0;
+}
+
+.k-gal__text { display: grid; gap: var(--k-1); align-content: start; }
+
+.k-gal__item h2 { font-size: var(--k-fs-lg); }
+
+.k-gal__item .k-lede { margin: 0; font-size: var(--k-fs-sm); color: var(--k-ink-2); }
+
+.k-gal__item .k-note { margin: 0; font-size: var(--k-fs-xs); color: var(--k-muted); }
+
+.k-gal__link {
+  justify-self: start;
+  font-size: var(--k-fs-xs);
+  color: var(--k-accent);
+  text-decoration: none;
+  min-block-size: 32px;
+  line-height: 32px;
+}
+.k-gal__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-gal__link:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-r-sm); }
+
+@media (min-width: 1024px) {
+  .k-gal__item {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    column-gap: var(--k-5);
+    align-items: start;
+  }
+  .k-gal__text { position: sticky; inset-block-start: var(--k-4); }
+}

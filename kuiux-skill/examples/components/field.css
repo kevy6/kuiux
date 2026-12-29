@@ -1,0 +1,68 @@
+/* 02 الحقل. التسمية فوقه، وسطر مساعدة يحفظ مكانه، وفتحة على جهة النهاية للعلامة. */
+
+.k-field { display: grid; gap: var(--k-1); inline-size: 100%; max-inline-size: 380px; }
+
+.k-field__label {
+  font-size: var(--k-fs-sm);
+  font-weight: 600;
+  color: var(--k-ink);
+}
+
+.k-field__box { position: relative; display: flex; align-items: center; }
+
+.k-input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: var(--k-2) calc(var(--k-2) + 24px);
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs);
+  line-height: 1.5;
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: background-color var(--k-dur) var(--k-ease),
+              outline-color var(--k-dur) var(--k-ease);
+}
+
+.k-input::placeholder { color: var(--k-muted); }
+
+.k-input:hover { background: var(--k-paper); }
+
+.k-input:focus-visible { outline-color: var(--k-focus); }
+
+.k-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--k-paper);
+}
+
+.k-field[data-state="error"] .k-input { border-color: var(--k-danger); }
+
+/* الفتحة محجوزة دائما، فلا يقفز النص حين تظهر علامة */
+.k-field__slot {
+  position: absolute;
+  inset-inline-end: var(--k-1);
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  color: var(--k-muted);
+  pointer-events: none;
+}
+
+.k-field[data-state="error"] .k-field__slot { color: var(--k-danger); }
+
+.k-field__help {
+  min-block-size: 1.5em;
+  font-size: var(--k-fs-xs);
+  line-height: 1.5;
+  color: var(--k-muted);
+}
+
+.k-field[data-state="error"] .k-field__help { color: var(--k-danger); }
+
+.k-fields { display: grid; gap: var(--k-3); }

@@ -1,0 +1,62 @@
+/* 07 الأكورديون. صف مغلق يشغل صفرا، وفتح يقيس بالسطر لا بالبكسل. */
+
+.k-acc {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--k-line);
+}
+
+.k-acc__item { border-block-end: 1px solid var(--k-line); }
+
+.k-acc__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--k-2);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding-block: var(--k-1);
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.k-acc__button:hover { color: var(--k-accent); }
+
+.k-acc__button:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-acc__mark {
+  flex: 0 0 auto;
+  color: var(--k-muted);
+  transition: transform var(--k-dur-slow) var(--k-ease);
+}
+
+.k-acc__button[aria-expanded="true"] .k-acc__mark { transform: rotate(180deg); }
+
+.k-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--k-dur-slow) var(--k-ease);
+}
+
+.k-acc__panel > div { overflow: hidden; }
+
+.k-acc__panel p {
+  margin-block: 0 var(--k-2);
+  padding-inline-end: var(--k-4);
+  font-size: var(--k-fs-sm);
+  color: var(--k-ink-2);
+  max-inline-size: 56ch;
+}
+
+.k-acc__item[data-open="true"] .k-acc__panel { grid-template-rows: 1fr; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-acc__panel,
+  .k-acc__mark { transition: none; }
+}

@@ -1,0 +1,57 @@
+/* 05 مجموعة الخيارات. أزرار راديو أصلية تبقى في التخطيط بعرض بكسل واحد. */
+
+.k-choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--k-1);
+}
+
+.k-choice__legend { font-size: var(--k-fs-sm); font-weight: 600; margin-block-end: var(--k-1); }
+
+.k-choice__row { display: flex; flex-wrap: wrap; gap: var(--k-1); }
+
+.k-choice__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.k-choice__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--k-1);
+  min-block-size: 44px;
+  padding-inline: var(--k-2);
+  border: 1px solid var(--k-line-2);
+  border-radius: var(--k-r);
+  background: var(--k-surface);
+  font-size: var(--k-fs-sm);
+  cursor: pointer;
+  transition: background-color var(--k-dur) var(--k-ease),
+              border-color var(--k-dur) var(--k-ease),
+              color var(--k-dur) var(--k-ease);
+}
+
+.k-choice__label:hover { border-color: var(--k-ink-2); }
+
+.k-choice__input:checked + .k-choice__label {
+  background: var(--k-ink);
+  border-color: var(--k-ink);
+  color: var(--k-surface);
+  font-weight: 600;
+}
+
+.k-choice__input:focus-visible + .k-choice__label {
+  outline: 2px solid var(--k-focus);
+  outline-offset: 2px;
+}
+
+.k-choice__input:disabled + .k-choice__label {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.k-choice__note { font-size: var(--k-fs-xs); color: var(--k-muted); }

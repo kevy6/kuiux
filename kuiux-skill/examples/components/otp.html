@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رمز التحقق: مكوّنات kuiux</title>
+<meta name="description" content="رمز تحقق من ست خانات: السطر لاتيني لأن الرمز لاتيني، والغلاف عربي.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="otp.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>رمز التحقق</h1>
+<p class="k-lede">رمز يصل في رسالة. الخانات تسير من اليسار لأن الرمز لاتيني، واللصق يملأ الست، والخطأ يقول سببه في السطر.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-otp" data-otp>
+  <span class="k-otp__label" id="otp-label">رمز التحقق</span>
+  <div class="k-otp__boxes" role="group" aria-labelledby="otp-label">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="الخانة 1 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 2 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 3 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 4 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 5 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 6 من 6">
+  </div>
+  <p class="k-otp__help" data-otp-help>أرسلناه إلى الرقم المنتهي بـ 721.</p>
+  <button class="k-otp__resend" type="button">أعد الإرسال</button>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الخانات في سطر <span class="k-latin">ltr</span> لأن الرمز لاتيني، ولو سارت مع الصفحة لقُرئ مقلوبا. واللصق يوزع الرقم على الست، والحذف يرجع خانة.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

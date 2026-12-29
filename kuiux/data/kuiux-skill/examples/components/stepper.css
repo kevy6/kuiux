@@ -1,0 +1,49 @@
+/* 19 الخطوات. التقدم من اليمين إلى اليسار، والرجوع لا يفقد ما كُتب. */
+
+.k-steps {
+  inline-size: 100%;
+  max-inline-size: 520px;
+  display: grid;
+  gap: var(--k-3);
+}
+
+.k-steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--k-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.k-steps__item {
+  display: grid;
+  gap: 6px;
+  font-size: var(--k-fs-xs);
+  color: var(--k-muted);
+}
+
+.k-steps__item::before {
+  content: "";
+  block-size: 3px;
+  border-radius: var(--k-r-pill);
+  background: var(--k-line);
+}
+
+.k-steps__item[data-state="done"]::before,
+.k-steps__item[data-state="current"]::before { background: var(--k-accent); }
+
+.k-steps__item[data-state="current"] { color: var(--k-ink); font-weight: 600; }
+
+.k-steps__panel { display: grid; gap: var(--k-1); }
+
+.k-steps__panel[hidden] { display: none; }
+
+.k-steps__title { font-size: var(--k-fs-lg); }
+
+.k-steps__text { font-size: var(--k-fs-sm); color: var(--k-ink-2); }
+
+.k-steps__actions { display: flex; gap: var(--k-1); flex-wrap: wrap; }
+
+.k-steps__count { font-size: var(--k-fs-xs); color: var(--k-muted); font-variant-numeric: tabular-nums; }

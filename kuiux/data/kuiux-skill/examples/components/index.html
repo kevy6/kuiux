@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكوّنات عربية: مكتبة kuiux</title>
+<meta name="description" content="عشرون مكوّنا عربيا جاهزا: زر، وحقل، وقائمة، ومفتاح، ومجموعة خيارات، وتبويبات، وأكورديون، ونافذة، وإشعار، وتنبيه، وشارة، وجدول، وترقيم، وبحث، وحالة فارغة، وهيكل تحميل، وبطاقة رقم، ومنتقي تاريخ، وخطوات، ورمز تحقق.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="button.css">
+<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="select.css">
+<link rel="stylesheet" href="switch.css">
+<link rel="stylesheet" href="choice.css">
+<link rel="stylesheet" href="tabs.css">
+<link rel="stylesheet" href="accordion.css">
+<link rel="stylesheet" href="dialog.css">
+<link rel="stylesheet" href="toast.css">
+<link rel="stylesheet" href="banner.css">
+<link rel="stylesheet" href="badge.css">
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="pagination.css">
+<link rel="stylesheet" href="search.css">
+<link rel="stylesheet" href="empty.css">
+<link rel="stylesheet" href="skeleton.css">
+<link rel="stylesheet" href="kpi.css">
+<link rel="stylesheet" href="date.css">
+<link rel="stylesheet" href="stepper.css">
+<link rel="stylesheet" href="otp.css">
+</head>
+<body>
+<main class="k-gal">
+  <header class="k-gal__head">
+    <h1>مكوّنات عربية</h1>
+    <p>عشرون مكوّنا يحتاجها من يبني منتجا بالعربية: علامة، ومحتوى، وتنقل، وبيانات، وحالات. كل واحد ملف صفحة وملف أنماط، يقرأ من <span class="k-latin">tokens.css</span>، ويعمل من الملف في المتصفح بلا بناء ولا مكتبة.</p>
+    <p>الأرقام لاتينية في المكتبة كلها وتأخذ أرقاما جدولية حيث تصطف في عمود، والأيقونات ترسم للاتينية وتُقلب مرة واحدة، والخصائص منطقية فلا نسخة ثانية للاتينية. المصادر التي درستها والرخصة في <span class="k-latin">CREDITS.md</span>.</p>
+  </header>
+
+  <nav aria-label="فهرس المكوّنات">
+    <ul class="k-gal__toc">
+      <li><a href="#button">الزر</a></li>
+      <li><a href="#field">الحقل</a></li>
+      <li><a href="#select">القائمة المنسدلة</a></li>
+      <li><a href="#switch">المفتاح</a></li>
+      <li><a href="#choice">مجموعة الخيارات</a></li>
+      <li><a href="#tabs">التبويبات</a></li>
+      <li><a href="#accordion">الأكورديون</a></li>
+      <li><a href="#dialog">النافذة</a></li>
+      <li><a href="#toast">الإشعار العابر</a></li>
+      <li><a href="#banner">التنبيه</a></li>
+      <li><a href="#badge">الشارة</a></li>
+      <li><a href="#table">الجدول</a></li>
+      <li><a href="#pagination">الترقيم</a></li>
+      <li><a href="#search">البحث</a></li>
+      <li><a href="#empty">الحالة الفارغة</a></li>
+      <li><a href="#skeleton">الهيكل العظمي</a></li>
+      <li><a href="#kpi">بطاقة الرقم</a></li>
+      <li><a href="#date">منتقي التاريخ</a></li>
+      <li><a href="#stepper">الخطوات</a></li>
+      <li><a href="#otp">رمز التحقق</a></li>
+    </ul>
+  </nav>
+
+<section class="k-gal__item" id="button">
+  <div class="k-gal__text">
+    <h2>الزر</h2>
+    <p class="k-lede">الفعل الذي تريده الصفحة. زر واحد أساسي في الشاشة، وما بعده هادئ. في العربية تقف الأيقونة على اليمين، أي على جهة بداية النص.</p>
+    <p class="k-note">السهم المرسوم للاتينية يُقلب بـscaleX(-1) في صفحة عربية. ولا يتحرك الزر عند المرور إلا في اللون، فالحركة في الفعل لا في الزينة. وحالة الانتظار تحفظ عرض الزر لأن مكان الأيقونة محجوز.</p>
+    <a class="k-gal__link" href="button.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-row">
+  <button class="k-btn" type="button">احفظ التغييرات</button>
+  <button class="k-btn k-btn--quiet" type="button">إلغاء</button>
+  <button class="k-btn k-btn--danger" type="button">احذف المسودة</button>
+</div>
+<div class="k-row">
+  <button class="k-btn" type="button" aria-busy="true">
+    <span class="k-btn__slot"><span class="k-btn__spin"></span></span>
+    جارٍ الحفظ
+  </button>
+  <button class="k-btn" type="button" disabled>احفظ التغييرات</button>
+</div>
+<div class="k-row">
+  <button class="k-btn" type="button">
+    <span class="k-btn__slot"><svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span>
+    الخطوة التالية
+  </button>
+  <a class="k-btn k-btn--quiet" href="#button">
+    <span class="k-btn__slot"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>
+    أضف صنفا
+  </a>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="field">
+  <div class="k-gal__text">
+    <h2>الحقل</h2>
+    <p class="k-lede">الإدخال الكتابي. التسمية فوق الحقل وتبقى، والعلامة والنص يسكنان في سطر محجوز فلا يقفز التخطيط حين يظهر خطأ.</p>
+    <p class="k-note">قيمة لاتينية داخل حقل عربي تُعزل بـ<span class="k-latin">dir=ltr</span> وإلا وقفت علامة الترقيم في طرفها الخطأ. وحدود الحقل لا تغيّر سماكتها في أي حالة: الخطأ في اللون والسطر، لا في العرض.</p>
+    <a class="k-gal__link" href="field.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-fields">
+  <div class="k-field">
+    <label class="k-field__label" for="f-mail">البريد الإلكتروني</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-mail" type="email" dir="ltr" value="salma@nuktah.example" autocomplete="email">
+    </div>
+    <p class="k-field__help" id="f-mail-help">نرسل رمز التحقق إلى هذا العنوان.</p>
+  </div>
+
+  <div class="k-field" data-state="error">
+    <label class="k-field__label" for="f-user">اسم المستخدم</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-user" type="text" value="nuktah" aria-invalid="true" aria-describedby="f-user-help">
+      <span class="k-field__slot"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+    </div>
+    <p class="k-field__help" id="f-user-help">الاسم محجوز. جرّب اسما آخر.</p>
+  </div>
+
+  <div class="k-field">
+    <label class="k-field__label" for="f-tax">الرقم الضريبي</label>
+    <div class="k-field__box">
+      <input class="k-input" id="f-tax" type="text" value="558" disabled>
+    </div>
+    <p class="k-field__help">يُملأ من بيانات الشركة، ولا يُعدّل هنا.</p>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="select">
+  <div class="k-gal__text">
+    <h2>القائمة المنسدلة</h2>
+    <p class="k-lede">خيارات كثيرة لا تظهر كلها. القائمة تبقى أصلية فيعمل البحث بالحروف ولوحة المفاتيح وقارئ الشاشة، والسهم وحده من رسمنا.</p>
+    <p class="k-note">السهم على جهة النهاية، وهي يسار الحقل في صفحة عربية. لا نسخة ثانية من القائمة بالجافاسكربت: القائمة الأصلية تحمل لوحة المفاتيح كلها بلا سطر واحد.</p>
+    <a class="k-gal__link" href="select.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-select">
+  <label class="k-select__label" for="s-gov">المحافظة</label>
+  <div class="k-select__box">
+    <select class="k-select__control" id="s-gov">
+      <option>القاهرة</option>
+      <option selected>الجيزة</option>
+      <option>الإسكندرية</option>
+      <option>أسيوط</option>
+    </select>
+    <span class="k-select__arrow"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+  <p class="k-select__help">تحدد المحافظة رسوم التوصيل.</p>
+</div>
+
+<div class="k-select">
+  <label class="k-select__label" for="s-plan">الخطة</label>
+  <div class="k-select__box">
+    <select class="k-select__control" id="s-plan" disabled>
+      <option>تُفتح بعد تأكيد الحساب</option>
+    </select>
+    <span class="k-select__arrow"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+  <p class="k-select__help">المعطّل يقول سببه في السطر تحته.</p>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="switch">
+  <div class="k-gal__text">
+    <h2>المفتاح</h2>
+    <p class="k-lede">حالة تفعيل واحدة تُحفظ في الحين. المفتاح مربع اختيار أصلي في داخله، فيعمل بالمسافة وبقارئ الشاشة بلا سطر إضافي.</p>
+    <p class="k-note">المؤشر يتحرك بـtranslateX مضروبا في متغير الاتجاه، فينزلق إلى اليسار هنا وإلى اليمين في صفحة لاتينية بلا ملف ثان. والحالة المكتوبة تحت العنوان تجعل التغيير مقروءا لا مرئيا فقط.</p>
+    <a class="k-gal__link" href="switch.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" checked id="sw-night">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">الوضع الليلي</span>
+    <span class="k-switch__desc">يتبع إعداد الجهاز ما لم تختر غيره.</span>
+    <span class="k-switch__state" aria-live="polite">مفعّل</span>
+  </span>
+</label>
+
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" id="sw-orders">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">إشعارات الطلبات</span>
+    <span class="k-switch__desc">رسالة عند كل تغيّر في حالة الطلب.</span>
+  </span>
+</label>
+
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" disabled id="sw-lock">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">التحقق بخطوتين</span>
+    <span class="k-switch__desc">يُدار من إعدادات الأمان، ولا يُغلق من هنا.</span>
+  </span>
+</label>
+  </div>
+</section>
+
+<section class="k-gal__item" id="choice">
+  <div class="k-gal__text">
+    <h2>مجموعة الخيارات</h2>
+    <p class="k-lede">قرار صغير بين خيارات قليلة. الأزرار الأصلية تحمل الاختيار والأسهم، والصف يبدأ من اليمين بلا ترتيب معكوس.</p>
+    <p class="k-note">الأول في القراءة أول في الصف، أي على اليمين، بلا <span class="k-latin">row-reverse</span>: المرن يتبع <span class="k-latin">dir</span> وحده. والأسهم تنتقل بين الخيارات لأن العنصر الأصلية باقية في التخطيط.</p>
+    <a class="k-gal__link" href="choice.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<fieldset class="k-choice">
+  <legend class="k-choice__legend">مدة الاشتراك</legend>
+  <div class="k-choice__row">
+    <input class="k-choice__input" type="radio" name="plan" id="c-1" checked>
+    <label class="k-choice__label" for="c-1">شهر</label>
+
+    <input class="k-choice__input" type="radio" name="plan" id="c-3">
+    <label class="k-choice__label" for="c-3">ثلاثة أشهر</label>
+
+    <input class="k-choice__input" type="radio" name="plan" id="c-12">
+    <label class="k-choice__label" for="c-12">سنة</label>
+  </div>
+  <p class="k-choice__note">يتجدد تلقائيا، ويمكن الإلغاء قبل نهاية المدة.</p>
+</fieldset>
+  </div>
+</section>
+
+<section class="k-gal__item" id="tabs">
+  <div class="k-gal__text">
+    <h2>التبويبات</h2>
+    <p class="k-lede">أقسام متبادلة لا يحتاج القارئ قراءتها معا. المؤشر خط، والتبويب الأول على اليمين، والأسهم تعمل بالعكس لأن القراءة بالعكس.</p>
+    <p class="k-note">السهم الأيمن ينتقل إلى التبويب السابق، لأن يمين الشاشة هو بداية القراءة هنا. واللوحة المخفية تحمل <span class="k-latin">hidden</span> فلا يقرأها قارئ الشاشة ولا تصلها علامة الجدولة.</p>
+    <a class="k-gal__link" href="tabs.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-tabs">
+  <div class="k-tabs__list" role="tablist" aria-label="تفاصيل الطلب">
+    <button class="k-tab" role="tab" id="t-details" aria-controls="p-details" aria-selected="true">التفاصيل</button>
+    <button class="k-tab" role="tab" id="t-ship" aria-controls="p-ship" aria-selected="false" tabindex="-1">الشحن</button>
+    <button class="k-tab" role="tab" id="t-back" aria-controls="p-back" aria-selected="false" tabindex="-1">المرتجعات</button>
+  </div>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-details" aria-labelledby="t-details" tabindex="0">
+    <h2>طلب رقم 4821</h2>
+    <p>أُرسل من الجيزة في 21 ديسمبر، وفيه ثلاثة أصناف.</p>
+  </section>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-ship" aria-labelledby="t-ship" tabindex="0" hidden>
+    <h2>يصل بين 27 و29 ديسمبر</h2>
+    <p>الشحن إلى العنوان المسجل، ورقم التتبع يظهر هنا بعد تسليم الشحنة للشركة.</p>
+  </section>
+
+  <section class="k-tabs__panel" role="tabpanel" id="p-back" aria-labelledby="t-back" tabindex="0" hidden>
+    <h2>الإرجاع داخل 14 يوما</h2>
+    <p>يُفتح الطلب من صفحة الطلب نفسها، ولا يحتاج اتصالا بخدمة العملاء.</p>
+  </section>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="accordion">
+  <div class="k-gal__text">
+    <h2>الأكورديون</h2>
+    <p class="k-lede">أسئلة أو شروط لا يحتاجها القارئ كلها في وقت واحد. الفتح يزيح المحتوى بدل أن يقفز، والسهم يدور إلى أعلى.</p>
+    <p class="k-note">الارتفاع يتغيّر بـgrid-<span class="k-latin">template-rows</span> من صفر إلى واحد، وهو الاستثناء المكتوب لقياس الارتفاع في الأكورديون. الصف المغلق صفر فعلا، فلا مساحة بيضاء تنقر في الفراغ.</p>
+    <a class="k-gal__link" href="accordion.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-acc">
+  <div class="k-acc__item" data-open="true">
+    <button class="k-acc__button" type="button" aria-expanded="true" aria-controls="a-1" id="a-1-btn">
+      هل يوصل إلى الصعيد
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-1" role="region" aria-labelledby="a-1-btn">
+      <div><p>نعم، إلى أسيوط والمنيا بمواعيد ثابتة يومي الثلاثاء والجمعة. المدة يومان من تاريخ الشحن.</p></div>
+    </div>
+  </div>
+
+  <div class="k-acc__item">
+    <button class="k-acc__button" type="button" aria-expanded="false" aria-controls="a-2" id="a-2-btn">
+      كيف أعدّل عنوان التسليم
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-2" role="region" aria-labelledby="a-2-btn">
+      <div><p>من صفحة الطلب قبل تسليم الشحنة للشركة. بعد التسليم يحتاج التعديل اتصالا بالدعم.</p></div>
+    </div>
+  </div>
+
+  <div class="k-acc__item">
+    <button class="k-acc__button" type="button" aria-expanded="false" aria-controls="a-3" id="a-3-btn">
+      هل السعر يشمل الضريبة
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-3" role="region" aria-labelledby="a-3-btn">
+      <div><p>يشملها، وتظهر مفصولة في صفحة الدفع قبل التأكيد.</p></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="dialog">
+  <div class="k-gal__text">
+    <h2>النافذة</h2>
+    <p class="k-lede">فعل لا يُرجع ويحتاج قرارا. النافذة الأصلية تحمل حصر التركيز والهروب والخلفية، وتبقى مفتوحة على قرار واحد لا قرارين.</p>
+    <p class="k-note">الزر يقول ما سيحدث لا ما سيُسأل عنه: احذف المشروع، لا موافق. والتركيز يعود إلى الزر الذي فتح النافذة بعد إغلاقها، وهو ما يفعله العنصر الأصلي وحده.</p>
+    <a class="k-gal__link" href="dialog.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<button class="k-btn k-btn--danger" type="button" data-dialog-open="d-delete">احذف المشروع</button>
+
+<dialog class="k-dialog" id="d-delete" aria-labelledby="d-delete-title">
+  <div class="k-dialog__head">
+    <h2 class="k-dialog__title" id="d-delete-title">حذف المشروع</h2>
+    <button class="k-dialog__close" type="button" data-dialog-close aria-label="أغلق النافذة">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="k-dialog__body">
+    <p>يُحذف المشروع وملفاته نهائيا، ولا يمكن استرجاعه بعد التأكيد. الأعضاء الثلاثة يفقدون الوصول في الحال.</p>
+  </div>
+  <div class="k-dialog__actions">
+    <button class="k-btn k-btn--danger" type="button" data-dialog-close>احذف المشروع</button>
+    <button class="k-btn k-btn--quiet" type="button" data-dialog-close>أبقيها</button>
+  </div>
+</dialog>
+  </div>
+</section>
+
+<section class="k-gal__item" id="toast">
+  <div class="k-gal__text">
+    <h2>الإشعار العابر</h2>
+    <p class="k-lede">تأكيد فعل وقع للتو، مع طريق للرجوع عنه. الإشعار لا يحمل خطأ يحتاج قراءة، ولا يبقى بعد أن يفعل فعله.</p>
+    <p class="k-note">ثماني ثوان مع زر تراجع، وأربع بلا زر. والمؤشر أو التركيز يوقف العد، لأن قارئ الإشعار يحتاج وقتا. وأربعة إشعارات في وقت واحد تعني واحدا لم يُقرأ.</p>
+    <a class="k-gal__link" href="toast.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-row">
+  <button class="k-btn k-btn--quiet" type="button" data-toast="حُفظت المسودة" data-undo="تراجع">احفظ المسودة</button>
+  <button class="k-btn k-btn--quiet" type="button" data-toast="أُرسلت الدعوة إلى سلمى" data-undo="تراجع">أرسل الدعوة</button>
+</div>
+<p class="k-toast-hint">يظهر الإشعار أسفل جهة البداية، أي يمين الشاشة.</p>
+
+<div class="k-toast-area" id="toast-area" aria-live="polite" aria-atomic="false"></div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="banner">
+  <div class="k-gal__text">
+    <h2>التنبيه</h2>
+    <p class="k-lede">شرط قائم يخص الصفحة كلها: انقطاع اتصال، أو نهاية تجربة. واحد في الشاشة، ولا يغطي الزر الذي جاء القارئ من أجله.</p>
+    <p class="k-note">التنبيه يبقى حتى يزول سببه، فلا يختفي وحده. والإغلاق موجود حيث لا يمنع الشرط شيئا، ومحذوف حيث يكون الإغلاق إخفاء لمشكلة قائمة.</p>
+    <a class="k-gal__link" href="banner.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-banner" role="status" data-banner>
+  <span class="k-banner__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+  <div class="k-banner__body">
+    <span class="k-banner__title">انقطع الاتصال</span>
+    <span class="k-banner__text">ما تكتبه يبقى على الجهاز، ويُرسل حين يعود الاتصال.</span>
+  </div>
+  <button class="k-banner__action" type="button">أعد المحاولة</button>
+</div>
+
+<div class="k-banner k-banner--info" role="status" data-banner>
+  <span class="k-banner__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v.01M12 11v5"/><circle cx="12" cy="12" r="9"/></svg></span>
+  <div class="k-banner__body">
+    <span class="k-banner__title">التجربة تنتهي بعد ثلاثة أيام</span>
+    <span class="k-banner__text">تبقى بياناتك كما هي بعد انتهائها.</span>
+  </div>
+  <button class="k-banner__action" type="button">اختر خطة</button>
+  <button class="k-banner__close" type="button" data-banner-close aria-label="أغلق التنبيه">
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="badge">
+  <div class="k-gal__text">
+    <h2>الشارة</h2>
+    <p class="k-lede">حالة قصيرة تقرأ في لمحة: مدفوع، أو قيد المراجعة، أو متأخر. الكلمة موجودة دائما، فمن لا يميز اللون يقرأ الحالة.</p>
+    <p class="k-note">النقطة ليست الحالة، بل تسريع لقراءتها. الأربع كلها تحمل كلمة، والحالة المتأخرة تقول كم تأخرت بدل أن تكتفي بلونها.</p>
+    <a class="k-gal__link" href="badge.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-badge-row">
+  <span class="k-badge k-badge--paid"><span class="k-badge__dot"></span>مدفوع</span>
+  <span class="k-badge k-badge--wait"><span class="k-badge__dot"></span>قيد المراجعة</span>
+  <span class="k-badge k-badge--late"><span class="k-badge__dot"></span>متأخر يومين</span>
+  <span class="k-badge"><span class="k-badge__dot"></span>مسودة</span>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="table">
+  <div class="k-gal__text">
+    <h2>الجدول</h2>
+    <p class="k-lede">صفوف بأعمدة تُقارن. العمود الأول هو الأول في القراءة، والأرقام تصطف على الفاصلة، وعلى الهاتف يسقط العمود الذي لا يقرر شيئا.</p>
+    <p class="k-note">الأرقام في عمود واحد بأرقام جدولية، فتصطف الفاصلة العشرية وإن اختلفت الخانات. والأسماء رؤوس صفوف لا خلايا، فيقرأ قارئ الشاشة الطلب قبل مبلغه.</p>
+    <a class="k-gal__link" href="table.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-table-wrap">
+  <table class="k-table">
+    <caption>آخر أربعة طلبات، والبيانات مثال.</caption>
+    <thead>
+      <tr>
+        <th scope="col">الطلب</th>
+        <th scope="col">الحالة</th>
+        <th scope="col">التاريخ</th>
+        <th scope="col" class="num">المبلغ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" class="order">4821<span class="k-table__date-sm">21 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--paid"><span class="k-badge__dot"></span>مدفوع</span></td>
+        <td class="when">21 ديسمبر</td>
+        <td class="num">1,240.00</td>
+      </tr>
+      <tr>
+        <th scope="row" class="order">4820<span class="k-table__date-sm">19 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--wait"><span class="k-badge__dot"></span>قيد المراجعة</span></td>
+        <td class="when">19 ديسمبر</td>
+        <td class="num">318.50</td>
+      </tr>
+      <tr>
+        <th scope="row" class="order">4817<span class="k-table__date-sm">14 ديسمبر</span></th>
+        <td><span class="k-badge k-badge--late"><span class="k-badge__dot"></span>متأخر يومين</span></td>
+        <td class="when">14 ديسمبر</td>
+        <td class="num">96.00</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="pagination">
+  <div class="k-gal__text">
+    <h2>الترقيم</h2>
+    <p class="k-lede">قائمة طويلة يعود إليها القارئ ويرسل رابطها. الصفحة الحالية ليست رابطا، والأسهم تشير إلى اتجاه القراءة لا إلى اتجاه لاتيني.</p>
+    <p class="k-note">سهم التالي يشير إلى اليسار هنا، لأنه إلى الأمام في القراءة العربية. والصفحة الأولى تعطّل زر السابق بدل أن تخفيه، فيبقى موضع الأزرار ثابتا.</p>
+    <a class="k-gal__link" href="pagination.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<nav class="k-pager" aria-label="صفحات النتائج">
+  <button class="k-pager__step" type="button" aria-label="الصفحة السابقة">
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button class="k-pager__page" type="button">1</button>
+  <button class="k-pager__page" type="button" aria-current="page">2</button>
+  <button class="k-pager__page" type="button">3</button>
+  <button class="k-pager__page k-pager__page--far" type="button">4</button>
+  <span class="k-pager__gap k-pager__page--far" aria-hidden="true">…</span>
+  <button class="k-pager__page k-pager__page--far" type="button">12</button>
+  <button class="k-pager__step" type="button" aria-label="الصفحة التالية">
+    <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="k-pager__count">48 نتيجة</span>
+</nav>
+
+<nav class="k-pager" aria-label="الصفحة الأولى">
+  <button class="k-pager__step" type="button" aria-label="الصفحة السابقة" disabled>
+    <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <button class="k-pager__page" type="button" aria-current="page">1</button>
+  <button class="k-pager__step" type="button" aria-label="الصفحة التالية">
+    <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <span class="k-pager__count">6 نتائج</span>
+</nav>
+  </div>
+</section>
+
+<section class="k-gal__item" id="search">
+  <div class="k-gal__text">
+    <h2>البحث</h2>
+    <p class="k-lede">بحث في قائمة يعرفها القارئ. الحقل ظاهر بنصه، والاقتراحات تظهر بعد حرفين، ولا تدفع الصفحة حين تظهر.</p>
+    <p class="k-note">الاقتراحات طبقة فوق المحتوى لا كتلة تحته، فلا يقفز ما تحتها حين تظهر. وحين لا يجد شيئا يقول ما بحث عنه ويعرض طريقا ثانيا، ولا يقول لا نتائج ويصمت.</p>
+    <a class="k-gal__link" href="search.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-search">
+  <label class="k-search__label" for="q-city">ابحث عن مدينة</label>
+  <div class="k-search__box">
+    <span class="k-search__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></span>
+    <input class="k-search__input" id="q-city" type="search" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" placeholder="اكتب اسم المدينة" autocomplete="off">
+  </div>
+  <ul class="k-search__list" id="q-list" role="listbox" aria-label="مدن" hidden>
+    <li class="k-search__option" role="option" id="q-o1">القاهرة</li>
+    <li class="k-search__option" role="option" id="q-o2">القليوبية</li>
+    <li class="k-search__option" role="option" id="q-o3">الإسكندرية</li>
+    <li class="k-search__option" role="option" id="q-o4">أسيوط</li>
+    <li class="k-search__option" role="option" id="q-o5">أسوان</li>
+  </ul>
+  <p class="k-search__hint">حرفان يكفيان، والأسهم تنتقل، والهروب يمسح.</p>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="empty">
+  <div class="k-gal__text">
+    <h2>الحالة الفارغة</h2>
+    <p class="k-lede">كل قائمة تبدأ فارغة. الحالة تقول ما سيظهر فيها، وزرا واحدا يملؤها، ولا تترك مستطيلا أبيض بلا كلمة.</p>
+    <p class="k-note">الفراغ يقول ما سيظهر فيه لا أنه فارغ. والفعل واحد، لأن فعلين في حالة فارغة يعنيان أن أيا منهما ليس الطريق.</p>
+    <a class="k-gal__link" href="empty.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-empty">
+  <span class="k-empty__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v12H4zM4 11h16"/><path d="M9 7V5h6v2"/></svg></span>
+  <span class="k-empty__title">لا فواتير بعد</span>
+  <span class="k-empty__text">تصدر الفاتورة الأولى بعد أول طلب مكتمل، وتُحفظ هنا للتحميل.</span>
+  <span class="k-empty__action"><button class="k-btn" type="button">أنشئ أول فاتورة</button></span>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="skeleton">
+  <div class="k-gal__text">
+    <h2>الهيكل العظمي</h2>
+    <p class="k-lede">محتوى يعرف شكله قبل أن يصل. الصفوف تأخذ مقاسات الصفوف الحقيقية، فلا يقفز التخطيط في اللحظة التي تصل البيانات.</p>
+    <p class="k-note">لا شيء يتحرك حين يكون الانتظار أقصر من 300 مللي ثانية. والهيكل يبقى حتى تصل البيانات، ثم يُزال هو، لا يبقى تحتها. والنبض شفافية وحدها، لا انزلاق.</p>
+    <a class="k-gal__link" href="skeleton.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-skeleton" role="status" aria-label="جارٍ تحميل الطلبات">
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__block k-skeleton__block--title"></span>
+  </div>
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__stack">
+      <span class="k-skeleton__block k-skeleton__block--wide"></span>
+      <span class="k-skeleton__block k-skeleton__block--mid"></span>
+    </span>
+  </div>
+  <div class="k-skeleton__row">
+    <span class="k-skeleton__stack">
+      <span class="k-skeleton__block k-skeleton__block--wide"></span>
+      <span class="k-skeleton__block k-skeleton__block--short"></span>
+    </span>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="kpi">
+  <div class="k-gal__text">
+    <h2>بطاقة الرقم</h2>
+    <p class="k-lede">رقم يقرر شيئا. معه ما يقارن به وفترته، فالقيمة وحدها لا تقول إن كانت كثيرة أم قليلة.</p>
+    <p class="k-note">الاتجاه يحمل سهما وكلمة: أعلى أو أكثر. اللون يسرّع القراءة، ولا يحمل المعنى وحده. والفترة مكتوبة تحت الرقم لا مفترضة.</p>
+    <a class="k-gal__link" href="kpi.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-kpi-row">
+  <div class="k-kpi">
+    <span class="k-kpi__label">إجمالي المبيعات</span>
+    <span class="k-kpi__value">48,120<span class="k-kpi__unit">ج.م</span></span>
+    <span class="k-kpi__delta k-kpi__delta--up">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      12% أعلى
+    </span>
+    <span class="k-kpi__period">عن الشهر الماضي، والبيانات مثال.</span>
+  </div>
+
+  <div class="k-kpi">
+    <span class="k-kpi__label">الطلبات المتأخرة</span>
+    <span class="k-kpi__value">7</span>
+    <span class="k-kpi__delta k-kpi__delta--down">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      3 أكثر
+    </span>
+    <span class="k-kpi__period">عن الأسبوع الماضي، والبيانات مثال.</span>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="date">
+  <div class="k-gal__text">
+    <h2>منتقي التاريخ</h2>
+    <p class="k-lede">تاريخ قريب يُختار من تقويم. الأسبوع يبدأ بالسبت كما في مصر، والأشهر بأسمائها العربية، والحركة بالأسهم تتبع اتجاه الشبكة.</p>
+    <p class="k-note">الأرقام لاتينية في التقويم كله، والشهر مكتوب بالعربية. والشبكة تتبع <span class="k-latin">dir</span>، فعمود السبت على اليمين بلا ترتيب معكوس.</p>
+    <a class="k-gal__link" href="date.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-date" data-date-picker>
+  <div class="k-date__head">
+    <button class="k-date__nav" type="button" data-date-prev aria-label="الشهر السابق">
+      <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <span class="k-date__month" data-date-month>ديسمبر 2026</span>
+    <button class="k-date__nav" type="button" data-date-next aria-label="الشهر التالي">
+      <svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="k-date__grid" role="grid" aria-label="أيام الشهر" data-date-grid></div>
+  <p class="k-date__hint">الأسبوع يبدأ بالسبت، والأيام اللاتينية لا تُختار.</p>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="stepper">
+  <div class="k-gal__text">
+    <h2>الخطوات</h2>
+    <p class="k-lede">إجراء من ثلاث مراحل. الشريط يتقدم من اليمين، والخطوة الحالية مكتوبة، والرجوع يحفظ ما أُدخل.</p>
+    <p class="k-note">الشريط يبدأ من اليمين لأن التقدم يتبع القراءة. والعد يقول الخطوة من كم، لأن الشريط وحده لا يقول الباقي.</p>
+    <a class="k-gal__link" href="stepper.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-steps" data-steps>
+  <ol class="k-steps__list" aria-label="خطوات الطلب">
+    <li class="k-steps__item" data-state="current">بياناتك</li>
+    <li class="k-steps__item">العنوان</li>
+    <li class="k-steps__item">الدفع</li>
+  </ol>
+
+  <section class="k-steps__panel" data-step-panel="0">
+    <h2 class="k-steps__title">بياناتك</h2>
+    <p class="k-steps__text">الاسم ورقم الهاتف. يُستخدم الهاتف لتأكيد الطلب فقط.</p>
+  </section>
+
+  <section class="k-steps__panel" data-step-panel="1" hidden>
+    <h2 class="k-steps__title">العنوان</h2>
+    <p class="k-steps__text">المحافظة والشارع وأقرب علامة. لا يلزم رقم المبنى إن لم يكن مكتوبا.</p>
+  </section>
+
+  <section class="k-steps__panel" data-step-panel="2" hidden>
+    <h2 class="k-steps__title">الدفع</h2>
+    <p class="k-steps__text">الدفع عند التسليم، أو بطاقة. يظهر الإجمالي مع الضريبة قبل التأكيد.</p>
+  </section>
+
+  <div class="k-steps__actions">
+    <button class="k-btn" type="button" data-step-next>التالي</button>
+    <button class="k-btn k-btn--quiet" type="button" data-step-prev disabled>السابق</button>
+    <span class="k-steps__count" aria-live="polite" data-step-count>الخطوة 1 من 3</span>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="k-gal__item" id="otp">
+  <div class="k-gal__text">
+    <h2>رمز التحقق</h2>
+    <p class="k-lede">رمز يصل في رسالة. الخانات تسير من اليسار لأن الرمز لاتيني، واللصق يملأ الست، والخطأ يقول سببه في السطر.</p>
+    <p class="k-note">الخانات في سطر <span class="k-latin">ltr</span> لأن الرمز لاتيني، ولو سارت مع الصفحة لقُرئ مقلوبا. واللصق يوزع الرقم على الست، والحذف يرجع خانة.</p>
+    <a class="k-gal__link" href="otp.html">الصفحة وحدها</a>
+  </div>
+  <div class="k-demo">
+<div class="k-otp" data-otp>
+  <span class="k-otp__label" id="otp-label">رمز التحقق</span>
+  <div class="k-otp__boxes" role="group" aria-labelledby="otp-label">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="الخانة 1 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 2 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 3 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 4 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 5 من 6">
+    <input class="k-otp__cell" type="text" inputmode="numeric" maxlength="1" aria-label="الخانة 6 من 6">
+  </div>
+  <p class="k-otp__help" data-otp-help>أرسلناه إلى الرقم المنتهي بـ 721.</p>
+  <button class="k-otp__resend" type="button">أعد الإرسال</button>
+</div>
+  </div>
+</section>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

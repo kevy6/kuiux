@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القائمة المنسدلة: مكوّنات kuiux</title>
+<meta name="description" content="قائمة منسدلة عربية بقائمة المتصفح الأصلية، وسهم مرسوم على جهة النهاية.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="select.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>القائمة المنسدلة</h1>
+<p class="k-lede">خيارات كثيرة لا تظهر كلها. القائمة تبقى أصلية فيعمل البحث بالحروف ولوحة المفاتيح وقارئ الشاشة، والسهم وحده من رسمنا.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-select">
+  <label class="k-select__label" for="s-gov">المحافظة</label>
+  <div class="k-select__box">
+    <select class="k-select__control" id="s-gov">
+      <option>القاهرة</option>
+      <option selected>الجيزة</option>
+      <option>الإسكندرية</option>
+      <option>أسيوط</option>
+    </select>
+    <span class="k-select__arrow"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+  <p class="k-select__help">تحدد المحافظة رسوم التوصيل.</p>
+</div>
+
+<div class="k-select">
+  <label class="k-select__label" for="s-plan">الخطة</label>
+  <div class="k-select__box">
+    <select class="k-select__control" id="s-plan" disabled>
+      <option>تُفتح بعد تأكيد الحساب</option>
+    </select>
+    <span class="k-select__arrow"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+  <p class="k-select__help">المعطّل يقول سببه في السطر تحته.</p>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">السهم على جهة النهاية، وهي يسار الحقل في صفحة عربية. لا نسخة ثانية من القائمة بالجافاسكربت: القائمة الأصلية تحمل لوحة المفاتيح كلها بلا سطر واحد.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

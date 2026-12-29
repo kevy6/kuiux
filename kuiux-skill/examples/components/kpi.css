@@ -1,0 +1,42 @@
+/* 17 بطاقة الرقم. الرقم ومعه ما يقارن به، وإلا فهو زينة. */
+
+.k-kpi {
+  display: grid;
+  gap: var(--k-1);
+  inline-size: 100%;
+  max-inline-size: 320px;
+  padding: var(--k-3);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  background: var(--k-surface);
+  box-shadow: var(--k-shadow-touch);
+}
+
+.k-kpi__label { font-size: var(--k-fs-sm); color: var(--k-muted); }
+
+.k-kpi__value {
+  font-family: var(--k-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.k-kpi__unit { font-family: var(--k-font); font-size: var(--k-fs-sm); font-weight: 400; color: var(--k-muted); margin-inline-start: 4px; }
+
+.k-kpi__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--k-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.k-kpi__delta--up { color: var(--k-accent-2); }
+.k-kpi__delta--down { color: var(--k-danger); }
+
+.k-kpi__delta svg { inline-size: 14px; block-size: 14px; }
+
+.k-kpi__period { font-size: var(--k-fs-xs); color: var(--k-muted); }
+
+.k-kpi-row { display: flex; flex-wrap: wrap; gap: var(--k-2); }

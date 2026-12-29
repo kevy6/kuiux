@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأكورديون: مكوّنات kuiux</title>
+<meta name="description" content="أكورديون عربي يفتح بارتفاع مقيس، ولا يخفي محتوى أساسيا.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="accordion.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الأكورديون</h1>
+<p class="k-lede">أسئلة أو شروط لا يحتاجها القارئ كلها في وقت واحد. الفتح يزيح المحتوى بدل أن يقفز، والسهم يدور إلى أعلى.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-acc">
+  <div class="k-acc__item" data-open="true">
+    <button class="k-acc__button" type="button" aria-expanded="true" aria-controls="a-1" id="a-1-btn">
+      هل يوصل إلى الصعيد
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-1" role="region" aria-labelledby="a-1-btn">
+      <div><p>نعم، إلى أسيوط والمنيا بمواعيد ثابتة يومي الثلاثاء والجمعة. المدة يومان من تاريخ الشحن.</p></div>
+    </div>
+  </div>
+
+  <div class="k-acc__item">
+    <button class="k-acc__button" type="button" aria-expanded="false" aria-controls="a-2" id="a-2-btn">
+      كيف أعدّل عنوان التسليم
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-2" role="region" aria-labelledby="a-2-btn">
+      <div><p>من صفحة الطلب قبل تسليم الشحنة للشركة. بعد التسليم يحتاج التعديل اتصالا بالدعم.</p></div>
+    </div>
+  </div>
+
+  <div class="k-acc__item">
+    <button class="k-acc__button" type="button" aria-expanded="false" aria-controls="a-3" id="a-3-btn">
+      هل السعر يشمل الضريبة
+      <span class="k-acc__mark"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="k-acc__panel" id="a-3" role="region" aria-labelledby="a-3-btn">
+      <div><p>يشملها، وتظهر مفصولة في صفحة الدفع قبل التأكيد.</p></div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الارتفاع يتغيّر بـgrid-<span class="k-latin">template-rows</span> من صفر إلى واحد، وهو الاستثناء المكتوب لقياس الارتفاع في الأكورديون. الصف المغلق صفر فعلا، فلا مساحة بيضاء تنقر في الفراغ.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

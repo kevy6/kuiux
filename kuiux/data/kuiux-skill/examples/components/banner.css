@@ -1,0 +1,67 @@
+/* 10 التنبيه. شرط قائم على الصفحة، لا تأكيد فعل. */
+
+.k-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--k-2);
+  inline-size: 100%;
+  padding: var(--k-2);
+  border: 1px solid var(--k-warn);
+  border-radius: var(--k-r);
+  background: var(--k-warn-soft);
+  color: var(--k-ink);
+  font-size: var(--k-fs-sm);
+}
+
+.k-banner--info {
+  border-color: var(--k-accent);
+  background: var(--k-accent-soft);
+}
+
+.k-banner__icon { flex: 0 0 auto; color: var(--k-warn); }
+.k-banner--info .k-banner__icon { color: var(--k-accent); }
+
+.k-banner__body { flex: 1 1 auto; display: grid; gap: 2px; }
+
+.k-banner__title { font-weight: 600; }
+
+.k-banner__text { color: var(--k-ink-2); font-size: var(--k-fs-xs); line-height: 1.6; }
+
+.k-banner__action {
+  flex: 0 0 auto;
+  align-self: center;
+  min-block-size: 36px;
+  padding-inline: var(--k-2);
+  border: 1px solid currentColor;
+  border-radius: var(--k-r-sm);
+  background: none;
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.k-banner__action:hover { background: rgba(23, 24, 26, 0.06); }
+.k-banner__action:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-banner__close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 0;
+  border-radius: var(--k-r-sm);
+  background: none;
+  color: var(--k-ink-2);
+  cursor: pointer;
+}
+.k-banner__close:hover { background: rgba(23, 24, 26, 0.06); }
+.k-banner__close:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .k-banner { flex-wrap: wrap; }
+  .k-banner__body { flex: 1 1 100%; order: 2; }
+  .k-banner__action { order: 3; }
+  .k-banner__close { margin-inline-start: auto; }
+}

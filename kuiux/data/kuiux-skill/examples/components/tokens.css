@@ -1,0 +1,199 @@
+/* رموز المكتبة. كل ملف مكوّن يقرأ من هنا ولا يكتب قيمة خام.
+   الأرقام لاتينية في المكتبة كلها، وتأخذ tabular-nums حيث تصطف في عمود. */
+
+@font-face {
+  font-family: "Alexandria";
+  src: url("../fonts/alexandria-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("../fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("../fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  /* المسافة: وحدة واحدة، ومقياس من مضاعفاتها */
+  --k-unit: 8px;
+  --k-1: 8px;
+  --k-2: 16px;
+  --k-3: 24px;
+  --k-4: 32px;
+  --k-5: 48px;
+  --k-6: 64px;
+
+  /* اللوحة: ورقة دافئة، سطح أبيض، لون صارخ واحد */
+  --k-paper: #f6f6f4;
+  --k-surface: #ffffff;
+  --k-ink: #17181a;
+  --k-ink-2: #4a4d52;
+  --k-muted: #6a6d72;
+  --k-line: #e3e3e0;
+  --k-line-2: #c9c9c4;
+  --k-accent: #145c4a;
+  --k-accent-2: #0e4536;
+  --k-accent-soft: #e6efeb;
+  --k-danger: #a32a2a;
+  --k-danger-soft: #fbeeec;
+  --k-warn: #7d5410;
+  --k-warn-soft: #f8f1e2;
+  --k-focus: #145c4a;
+
+  /* الاستدارة: مقياس واحد بترتيب تنازلي */
+  --k-r-sm: 6px;
+  --k-r: 8px;
+  --k-r-lg: 12px;
+  --k-r-pill: 999px;
+
+  /* ظلان يقرآن ضوءا: لمس ضيق، وعمق واسع ناعم */
+  --k-shadow-touch: 0 1px 2px rgba(23, 24, 26, 0.07);
+  --k-shadow-lift: 0 10px 24px -14px rgba(23, 24, 26, 0.22);
+
+  /* الحركة: منحنى واحد للدخول، ومدة أقصر من 300 مللي ثانية */
+  --k-dur: 160ms;
+  --k-dur-slow: 220ms;
+  --k-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* الخط: عائلتان، والثالثة للكود فقط */
+  --k-font: "Plex Arabic", "Segoe UI", system-ui, sans-serif;
+  --k-display: "Alexandria", "Plex Arabic", sans-serif;
+  --k-fs-xs: 13px;
+  --k-fs-sm: 15px;
+  --k-fs: 17px;
+  --k-fs-lg: 20px;
+  --k-fs-xl: 28px;
+  --k-lh: 1.8;
+
+  /* اتجاه النقل للأزرار والمفاتيح: موجب في صفحة لاتينية، سالب هنا */
+  --k-dir: -1;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--k-paper);
+  color: var(--k-ink);
+  font-family: var(--k-font);
+  font-size: var(--k-fs);
+  line-height: var(--k-lh);
+}
+
+h1, h2, h3 {
+  font-family: var(--k-display);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+.k-sheet {
+  max-inline-size: 720px;
+  margin-inline: auto;
+  padding-inline: var(--k-3);
+  padding-block: var(--k-5) var(--k-6);
+}
+
+/* 1024 تكوين قائم بذاته: عمود للكلام، وعمود للمكوّن، لا صفحة عريضة بعمود ضيق */
+@media (min-width: 1024px) {
+  .k-sheet {
+    max-inline-size: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--k-5);
+    align-content: start;
+  }
+  .k-sheet > .k-back { grid-column: 1 / -1; }
+  .k-sheet > h1 { grid-column: 1; grid-row: 2; align-self: end; }
+  .k-sheet > .k-lede { grid-column: 1; grid-row: 3; }
+  .k-sheet > .k-note { grid-column: 1; grid-row: 4; margin-block-start: var(--k-3); }
+  .k-sheet > .k-demo { grid-column: 2; grid-row: 2 / 5; align-self: start; }
+}
+
+.k-sheet > h1 { font-size: var(--k-fs-xl); }
+
+.k-lede {
+  color: var(--k-ink-2);
+  margin-block: var(--k-1) var(--k-4);
+  max-inline-size: 58ch;
+}
+
+.k-demo {
+  background: var(--k-surface);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  box-shadow: var(--k-shadow-touch);
+  padding: var(--k-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-3);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+/* لا شيء يوسّع البطاقة من الداخل: ما يطول يتمرر وحده */
+.k-demo > * { max-inline-size: 100%; }
+
+.k-note {
+  font-size: var(--k-fs-sm);
+  color: var(--k-muted);
+  margin-block-start: var(--k-3);
+  max-inline-size: 58ch;
+}
+
+.k-back {
+  display: inline-block;
+  font-size: var(--k-fs-sm);
+  color: var(--k-muted);
+  text-decoration: none;
+  margin-block-end: var(--k-3);
+}
+.k-back:hover { color: var(--k-ink); }
+.k-back:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; border-radius: var(--k-r-sm); }
+
+.k-latin {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  font-family: var(--k-font);
+}
+
+.k-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* أيقونة واحدة الوزن في المكتبة كلها */
+.k-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir="ltr"] { --k-dir: 1; }
+
+/* الأيقونات ترسم للاتينية وتُقلب هنا، لأن اتجاه القراءة معاكس */
+[dir="rtl"] .k-icon--flip { transform: scaleX(-1); }

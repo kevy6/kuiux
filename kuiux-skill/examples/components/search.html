@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البحث: مكوّنات kuiux</title>
+<meta name="description" content="بحث عربي باقتراحات تحت الحقل، وأسهم ولوحة مفاتيح، وحالة لا نتيجة فيها تقول ماذا يفعل القارئ.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>البحث</h1>
+<p class="k-lede">بحث في قائمة يعرفها القارئ. الحقل ظاهر بنصه، والاقتراحات تظهر بعد حرفين، ولا تدفع الصفحة حين تظهر.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-search">
+  <label class="k-search__label" for="q-city">ابحث عن مدينة</label>
+  <div class="k-search__box">
+    <span class="k-search__icon"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></span>
+    <input class="k-search__input" id="q-city" type="search" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list" placeholder="اكتب اسم المدينة" autocomplete="off">
+  </div>
+  <ul class="k-search__list" id="q-list" role="listbox" aria-label="مدن" hidden>
+    <li class="k-search__option" role="option" id="q-o1">القاهرة</li>
+    <li class="k-search__option" role="option" id="q-o2">القليوبية</li>
+    <li class="k-search__option" role="option" id="q-o3">الإسكندرية</li>
+    <li class="k-search__option" role="option" id="q-o4">أسيوط</li>
+    <li class="k-search__option" role="option" id="q-o5">أسوان</li>
+  </ul>
+  <p class="k-search__hint">حرفان يكفيان، والأسهم تنتقل، والهروب يمسح.</p>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">الاقتراحات طبقة فوق المحتوى لا كتلة تحته، فلا يقفز ما تحتها حين تظهر. وحين لا يجد شيئا يقول ما بحث عنه ويعرض طريقا ثانيا، ولا يقول لا نتائج ويصمت.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

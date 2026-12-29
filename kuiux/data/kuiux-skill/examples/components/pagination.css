@@ -1,0 +1,52 @@
+/* 13 الترقيم. الأسهم مقلوبة، والصفحة الحالية ليست رابطا. */
+
+.k-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--k-1);
+  flex-wrap: wrap;
+}
+
+.k-pager__step,
+.k-pager__page {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--k-1);
+  border: 1px solid transparent;
+  border-radius: var(--k-r);
+  background: none;
+  color: var(--k-ink-2);
+  font-family: var(--k-font);
+  font-size: var(--k-fs-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--k-dur) var(--k-ease),
+              border-color var(--k-dur) var(--k-ease),
+              color var(--k-dur) var(--k-ease);
+}
+
+.k-pager__page:hover { background: var(--k-surface); border-color: var(--k-line); }
+
+.k-pager__page[aria-current="page"] {
+  background: var(--k-ink);
+  border-color: var(--k-ink);
+  color: var(--k-surface);
+  font-weight: 600;
+}
+
+.k-pager__step:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.k-pager__step:hover:not(:disabled) { background: var(--k-surface); border-color: var(--k-line); }
+
+.k-pager__step:focus-visible,
+.k-pager__page:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-pager__gap { color: var(--k-muted); padding-inline: 4px; }
+
+.k-pager__count { font-size: var(--k-fs-xs); color: var(--k-muted); margin-inline-start: var(--k-1); }
+
+@media (max-width: 479px) {
+  .k-pager__page--far { display: none; }
+}

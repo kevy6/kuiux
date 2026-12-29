@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشارة: مكوّنات kuiux</title>
+<meta name="description" content="شارة حالة عربية: كلمة ونقطة ولون، والحالة لا تُحمل باللون وحده.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="badge.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الشارة</h1>
+<p class="k-lede">حالة قصيرة تقرأ في لمحة: مدفوع، أو قيد المراجعة، أو متأخر. الكلمة موجودة دائما، فمن لا يميز اللون يقرأ الحالة.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-badge-row">
+  <span class="k-badge k-badge--paid"><span class="k-badge__dot"></span>مدفوع</span>
+  <span class="k-badge k-badge--wait"><span class="k-badge__dot"></span>قيد المراجعة</span>
+  <span class="k-badge k-badge--late"><span class="k-badge__dot"></span>متأخر يومين</span>
+  <span class="k-badge"><span class="k-badge__dot"></span>مسودة</span>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">النقطة ليست الحالة، بل تسريع لقراءتها. الأربع كلها تحمل كلمة، والحالة المتأخرة تقول كم تأخرت بدل أن تكتفي بلونها.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

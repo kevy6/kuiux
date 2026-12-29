@@ -1,0 +1,58 @@
+/* 08 النافذة. عنصر dialog الأصلي: الحصر والهروب والخلفية بلا سطر واحد. */
+
+.k-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(28rem, calc(100vw - 2 * var(--k-3)));
+  block-size: fit-content;
+  max-block-size: min(80dvh, 40rem);
+  padding: 0;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-r-lg);
+  background: var(--k-surface);
+  color: var(--k-ink);
+  box-shadow: var(--k-shadow-lift);
+}
+
+.k-dialog::backdrop { background: rgba(23, 24, 26, 0.42); }
+
+.k-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--k-2);
+  padding: var(--k-3) var(--k-3) 0;
+}
+
+.k-dialog__title { font-size: var(--k-fs-lg); }
+
+.k-dialog__close {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--k-r);
+  background: none;
+  color: var(--k-muted);
+  cursor: pointer;
+}
+.k-dialog__close:hover { background: var(--k-paper); color: var(--k-ink); }
+.k-dialog__close:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-dialog__body {
+  padding: var(--k-2) var(--k-3) var(--k-3);
+  font-size: var(--k-fs-sm);
+  color: var(--k-ink-2);
+}
+
+.k-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--k-1);
+  padding: 0 var(--k-3) var(--k-3);
+}
+
+.k-dialog__actions .k-btn { flex: 1 1 auto; }

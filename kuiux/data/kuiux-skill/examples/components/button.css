@@ -1,0 +1,79 @@
+/* 01 الزر. حالات ثمانية، وضغطة ترتد 3%، ولا حركة على ما يُستعمل مئة مرة في اليوم. */
+
+.k-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-1);
+  min-block-size: 44px;
+  padding-inline: var(--k-2);
+  border: 1px solid var(--k-accent);
+  border-radius: var(--k-r);
+  background: var(--k-accent);
+  color: #fff;
+  font-family: var(--k-font);
+  font-size: var(--k-fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--k-dur) var(--k-ease),
+              border-color var(--k-dur) var(--k-ease),
+              transform var(--k-dur) var(--k-ease);
+}
+
+.k-btn:hover { background: var(--k-accent-2); border-color: var(--k-accent-2); }
+
+.k-btn:active { transform: scale(0.97); }
+
+.k-btn:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+
+.k-btn[disabled],
+.k-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.k-btn--quiet {
+  background: transparent;
+  border-color: var(--k-line-2);
+  color: var(--k-ink);
+}
+.k-btn--quiet:hover { background: var(--k-surface); border-color: var(--k-ink-2); }
+
+.k-btn--danger {
+  background: transparent;
+  border-color: var(--k-line-2);
+  color: var(--k-danger);
+}
+.k-btn--danger:hover { background: var(--k-danger-soft); border-color: var(--k-danger); }
+
+/* الحشوة الأولى محجوزة للأيقونة، فالنص لا يقفز حين يحلّ الدوران مكانها */
+.k-btn__slot {
+  display: grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.k-btn[aria-busy="true"] { cursor: progress; }
+
+.k-btn__spin {
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--k-r-pill);
+  animation: k-spin 700ms linear infinite;
+}
+
+@keyframes k-spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-btn { transition: background-color var(--k-dur) linear; }
+  .k-btn:active { transform: none; }
+  .k-btn__spin { animation: none; border-block-start-color: currentColor; opacity: 0.5; }
+}
+
+.k-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-2); }

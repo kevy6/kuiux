@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المفتاح: مكوّنات kuiux</title>
+<meta name="description" content="مفتاح تشغيل عربي: مربع اختيار أصلي، ومؤشر ينزلق من اليمين، ويُحفظ فورا.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="switch.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>المفتاح</h1>
+<p class="k-lede">حالة تفعيل واحدة تُحفظ في الحين. المفتاح مربع اختيار أصلي في داخله، فيعمل بالمسافة وبقارئ الشاشة بلا سطر إضافي.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" checked id="sw-night">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">الوضع الليلي</span>
+    <span class="k-switch__desc">يتبع إعداد الجهاز ما لم تختر غيره.</span>
+    <span class="k-switch__state" aria-live="polite">مفعّل</span>
+  </span>
+</label>
+
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" id="sw-orders">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">إشعارات الطلبات</span>
+    <span class="k-switch__desc">رسالة عند كل تغيّر في حالة الطلب.</span>
+  </span>
+</label>
+
+<label class="k-switch">
+  <input class="k-switch__input" type="checkbox" role="switch" disabled id="sw-lock">
+  <span class="k-switch__track"><span class="k-switch__thumb"></span></span>
+  <span class="k-switch__text">
+    <span class="k-switch__title">التحقق بخطوتين</span>
+    <span class="k-switch__desc">يُدار من إعدادات الأمان، ولا يُغلق من هنا.</span>
+  </span>
+</label>
+</div>
+<!-- demo:end -->
+<p class="k-note">المؤشر يتحرك بـtranslateX مضروبا في متغير الاتجاه، فينزلق إلى اليسار هنا وإلى اليمين في صفحة لاتينية بلا ملف ثان. والحالة المكتوبة تحت العنوان تجعل التغيير مقروءا لا مرئيا فقط.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الزر: مكوّنات kuiux</title>
+<meta name="description" content="زر عربي بحالاته الثمانية، وأيقونة في المحطة الأولى، وحشوة لا تتغير حين ينتظر.">
+<link rel="preload" href="../fonts/ibm-plex-sans-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="button.css">
+</head>
+<body>
+<main class="k-sheet">
+<a class="k-back" href="index.html">المعرض</a>
+<h1>الزر</h1>
+<p class="k-lede">الفعل الذي تريده الصفحة. زر واحد أساسي في الشاشة، وما بعده هادئ. في العربية تقف الأيقونة على اليمين، أي على جهة بداية النص.</p>
+<!-- demo:start -->
+<div class="k-demo">
+<div class="k-row">
+  <button class="k-btn" type="button">احفظ التغييرات</button>
+  <button class="k-btn k-btn--quiet" type="button">إلغاء</button>
+  <button class="k-btn k-btn--danger" type="button">احذف المسودة</button>
+</div>
+<div class="k-row">
+  <button class="k-btn" type="button" aria-busy="true">
+    <span class="k-btn__slot"><span class="k-btn__spin"></span></span>
+    جارٍ الحفظ
+  </button>
+  <button class="k-btn" type="button" disabled>احفظ التغييرات</button>
+</div>
+<div class="k-row">
+  <button class="k-btn" type="button">
+    <span class="k-btn__slot"><svg class="k-icon k-icon--flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span>
+    الخطوة التالية
+  </button>
+  <a class="k-btn k-btn--quiet" href="#button">
+    <span class="k-btn__slot"><svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span>
+    أضف صنفا
+  </a>
+</div>
+</div>
+<!-- demo:end -->
+<p class="k-note">السهم المرسوم للاتينية يُقلب بـscaleX(-1) في صفحة عربية. ولا يتحرك الزر عند المرور إلا في اللون، فالحركة في الفعل لا في الزينة. وحالة الانتظار تحفظ عرض الزر لأن مكان الأيقونة محجوز.</p>
+</main>
+<script src="components.js" defer></script>
+</body>
+</html>
