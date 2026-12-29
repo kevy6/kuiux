@@ -51,8 +51,10 @@ class Terminal(unittest.TestCase):
     def test_the_wordmark_is_six_even_lines(self):
         art = cli.wordmark(80)
         self.assertEqual(len(art), 6)
+        self.assertEqual(len({len(line) for line in art}), 1, "سطور الشعار غير متساوية")
         for line in art:
-            self.assertLessEqual(len(line), cli.ART_WIDTH)
+            self.assertEqual(len(line), cli.ART_WIDTH)
+        self.assertLessEqual(cli.ART_WIDTH, 44)
         self.assertEqual(art, list(cli.ART))
 
     def test_plain_when_the_terminal_is_too_narrow(self):
