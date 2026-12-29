@@ -31,7 +31,7 @@ This folder is what I want read before layout code gets written. Not a component
 | `webdesign-skill/references/3d.md` | Which route to use for depth, the craft of lighting and materials, the phone budget. | 99 |
 | `webdesign-skill/references/blender.md` | A custom asset from model to export, with the budgets that keep a phone happy. | 94 |
 | `webdesign-skill/references/free-assets.md` | Models, textures, icons, illustrations and fonts that are free to ship, with the licence that applies. | 58 |
-| `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 583 |
+| `webdesign-skill/examples/hero.html` | A complete hero with real depth. One file, no network requests. | 588 |
 | `webdesign-skill/examples/hero.md` | The nine decisions behind it, in order. | 62 |
 | `webdesign-skill/examples/arabic.html` | A page in Arabic, right to left, with the direction, type, number and font rules applied. | 675 |
 | `webdesign-skill/examples/arabic.md` | The idea behind it, the pairing and why, and the decisions in order. | 55 |
@@ -40,7 +40,7 @@ This folder is what I want read before layout code gets written. Not a component
 | `AGENTS.md` | The short version for a project root, built the same way. | 31 |
 | `install.md` | The four install routes, in detail. | 49 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
-| `CHANGELOG.md` | What changed in each release. | 32 |
+| `CHANGELOG.md` | What changed in each release. | 42 |
 
 Plain Markdown, three HTML files, five font files, and a build script with no dependencies.
 
@@ -111,7 +111,7 @@ The first version of this page was a manuscript facsimile: folio frame, ruled ba
 
 A settings screen for a file sync tool. The opposite kind of page to a hero: no display type, no object, no depth, nothing to look at twice. It is rows.
 
-What it demonstrates is `references/components.md`, applied: every control built from the page's tokens (36px fields, 8px radius, one accent, one focus ring), a toggle made of a checkbox and two spans with no library, a table that drops a column at 360 instead of squeezing six, a locked control that says why it is locked, a danger zone that looks different from everything else on purpose, and exactly one primary button. The only motion is 160ms on a colour.
+What it demonstrates is `references/components.md`, applied: every control built from the page's tokens (36px fields, 8px radius, one accent, one focus ring), a toggle made of a checkbox and two spans with no library, a table that drops the location column at 360 instead of squeezing four, a locked control that says why it is locked, a danger zone that looks different from everything else on purpose, and exactly one primary button. The only motion is 160ms on a colour.
 
 ## The rules
 
@@ -137,6 +137,6 @@ MIT, copyright 2026 Kevy. See `LICENSE`.
 
 The fonts in `webdesign-skill/examples/fonts/` are under the SIL Open Font License: Bricolage Grotesque by Mathieu Triay, Inter by Rasmus Andersson, Alexandria by the Alexandria Project Authors, and IBM Plex Sans Arabic by IBM. The licence table is in `examples/fonts/LICENSES.md`.
 
-Version 1.0.1, December 2026. What each release changed is in `CHANGELOG.md`.
+Version 1.0.2, December 2026. What each release changed is in `CHANGELOG.md`.
 
 `CREDITS.md` names the sources whose thinking shaped the rules, with what was taken from each and what was rewritten.

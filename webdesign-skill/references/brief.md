@@ -29,7 +29,7 @@ If they answer two of the seven, that is enough to start. Do not send a second r
 
 ## The note, before the build
 
-Seven lines, sent to the person, before any code. It is short because it has to be read.
+Seven fields and one closing offer, sent to the person, before any code. It is short because it has to be read.
 
 ```
 Direction: <one sentence on the idea, in plain words>

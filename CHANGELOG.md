@@ -2,6 +2,16 @@
 
 What changed, release by release. Dates are the day the release was tagged.
 
+## 1.0.2, 29 December 2026
+
+Four things a second read of the same files found.
+
+- `fonts.md` made the licence claim in two paragraphs. It makes it once, next to the rule it belongs to.
+- `brief.md` counted the note as seven lines when it is seven fields and a closing offer. Both are true now.
+- `README.md` and `README.ar.md` said the settings table has six columns. It has four, and the one it drops at 360 is the location column.
+- The hero's "How it works" link landed at the top of the page, where the reader already was. It lands on the spec row now, and the quiet link beside the button lands on the sheet.
+- Rendering the hero in a laptop-sized window showed the filmstrip sitting on the sheet's caption and cutting it in half. The caption steps aside when the window is short, which is what it already did below 1000px wide.
+
 ## 1.0.1, 29 December 2026
 
 Fixes from a cold read of the whole folder by someone who had not written it.
