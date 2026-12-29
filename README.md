@@ -41,7 +41,7 @@ This folder is what I want read before layout code gets written. Not a component
 | `install.md` | The four install routes, in detail. | 48 |
 | `webdesign-skill/CREDITS.md` | The sources whose thinking shaped this, and what was taken from each. | 11 |
 
-Plain Markdown, one HTML file, two font files, and a build script with no dependencies.
+Plain Markdown, three HTML files, five font files, and a build script with no dependencies.
 
 ## Install
 

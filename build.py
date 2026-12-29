@@ -173,7 +173,7 @@ def main():
         "",
         files,
         "",
-        "Generated from the folder by build.py. Edit the folder, then run build.py again.",
+        "Built from the folder by build.py. Edit the folder, then run build.py again.",
         "",
     ]
 
@@ -204,7 +204,7 @@ def main():
         "",
         "Full detail, in `webdesign-skill/references/`: taste, process, where-to-look, fonts, 3d, blender, free-assets, components, bilingual, arabic, anti-patterns.",
         "",
-        "Generated from the folder by build.py. Edit the folder, then run build.py again.",
+        "Built from the folder by build.py. Edit the folder, then run build.py again.",
         "",
     ]
 

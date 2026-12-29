@@ -111,7 +111,7 @@ Four widths, every time: 360, 768, 1024 and 1440. Each one has its own decisions
 
 **1024, the tablet on its side.**
 
-- This is where a two column layout usually breaks. Check whether the columns still earn their width, or whether the page should be one column with a wider measure.
+- A two column layout usually breaks here. Check whether the columns still earn their width, or whether the page should be one column with a wider measure.
 - A sidebar at 1024 is usually a mistake. A three card row is usually a squeeze.
 - The navigation is the other casualty: a full menu at 1024 either fits or it needs a different form, and a menu that half fits is worse than either.
 

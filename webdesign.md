@@ -115,4 +115,4 @@ Each mark, and the fix for it, is in `webdesign-skill/references/anti-patterns.m
 - `examples/arabic.html` a page in Arabic, right to left, with the direction, type, number and font rules applied, and a self hosted Arabic face.
 - `examples/settings.html` a settings interface. Same rules, different kind of page, and the place to see the component rules at work.
 
-Generated from the folder by build.py. Edit the folder, then run build.py again.
+Built from the folder by build.py. Edit the folder, then run build.py again.

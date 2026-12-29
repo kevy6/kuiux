@@ -33,7 +33,7 @@ For a tool that takes a system prompt directly.
 - If the budget is tight, paste the six rules and the two tests, and point at `webdesign-skill/SKILL.md` for the rest.
 - A system prompt that can also read files should read `webdesign-skill/SKILL.md` and use the portable file as a summary, not as the whole thing.
 
-## Keeping the two generated files in step
+## Keeping the two built files in step
 
 `webdesign.md` and `AGENTS.md` are built from the folder, so they cannot drift from it.
 

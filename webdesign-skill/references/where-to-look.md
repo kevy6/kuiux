@@ -15,7 +15,7 @@ This page is for studying. For files you can actually ship (models, textures, HD
 
 ## Product screens and flows
 
-- **https://refero.design/** real product screens grouped into flows: signing up and onboarding, logging in, subscribing, adding to cart, chatting. Take: how a real product lays out a step, a settings row, an empty state. This is where to look when the page is an interface rather than a landing page.
+- **https://refero.design/** real product screens grouped into flows: signing up and onboarding, logging in, subscribing, adding to cart, chatting. Take: how a real product lays out a step, a settings row, an empty state. Look here when the page is an interface rather than a landing page.
 
 ## Components and effects
 
