@@ -60,6 +60,13 @@ class Terminal(unittest.TestCase):
     def test_plain_when_the_terminal_is_too_narrow(self):
         self.assertEqual(cli.wordmark(30), [cli.NAME])
 
+    def test_the_art_is_only_for_the_bare_command(self):
+        _, out, _ = run("--help", COLUMNS=80)
+        self.assertNotIn("\u2557", out)
+        self.assertIn("install", out)
+        _, listed, _ = run("list", COLUMNS=80)
+        self.assertNotIn("\u2557", listed)
+
     def test_home_fits_eighty_columns(self):
         _, out, err = run(COLUMNS=80)
         self.assertEqual(err, "")

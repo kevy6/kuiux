@@ -66,12 +66,12 @@ HEADING = re.compile(r"^## (.+)$", re.M)
 # سنة (ANSI Shadow). ستة أسطر، وكل سطر 42 حرفا بالضبط، وآخر سطر هو خط
 # القاعدة. المسافات في آخر السطر لا تُحذف، وإلا اختلفت الأطوال واختلّ الاصطفاف.
 ART = (
-    "██╗  ██╗ ██╗   ██╗ ██╗  ██╗   ██╗ ██╗  ██╗",
-    "██║ ██╔╝ ██║   ██║ ╚═╝  ██║   ██║ ╚██╗██╔╝",
-    "█████╔╝  ██║   ██║ ██╗  ██║   ██║  ╚███╔╝ ",
-    "██╔═██╗  ██║   ██║ ██║  ██║   ██║  ██╔██╗ ",
-    "██║ ╚██╗ ╚██████╔╝ ██║  ╚██████╔╝ ██╔╝╚██╗",
-    "╚═╝  ╚═╝  ╚═════╝  ╚═╝   ╚═════╝  ╚═╝  ╚═╝",
+    "██╗  ██╗  ██╗  ██╗  ██╗   ██╗  ██╗  ██╗  ██╗",
+    "██║ ██╔╝  ██║  ██║  ╚═╝   ██║  ██║  ╚██╗██╔╝",
+    "█████╔╝   ██║  ██║  ██╗   ██║  ██║   ╚███╔╝ ",
+    "██╔═██╗   ██║  ██║  ██║   ██║  ██║   ██╔██╗ ",
+    "██║ ╚██╗  ╚█████╔╝  ██║   ╚█████╔╝  ██╔╝╚██╗",
+    "╚═╝  ╚═╝   ╚════╝   ╚═╝    ╚════╝   ╚═╝  ╚═╝",
 )
 
 ART_WIDTH = len(ART[0])
@@ -124,11 +124,12 @@ def count_of(number, one, two, few, many):
     return "%d %s" % (number, many)
 
 
-def home():
+def home(with_art=True):
     columns = width()
-    for line in wordmark(columns):
-        say(line)
-    say()
+    if with_art:
+        for line in wordmark(columns):
+            say(line)
+        say()
     for line in textwrap.wrap(TAGLINE, columns):
         say(line)
     say()
@@ -378,8 +379,10 @@ def command_install(argv):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if not argv or argv[0] in ("-h", "--help", "مساعدة"):
+    if not argv:
         return home()
+    if argv[0] in ("-h", "--help", "مساعدة"):
+        return home(with_art=False)
     if argv[0] in ("-V", "--version", "إصدار"):
         say("kuiux %s" % __version__)
         return OK
